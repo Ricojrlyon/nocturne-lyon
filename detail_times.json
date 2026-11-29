@@ -753,7 +753,7 @@
     ]
   },
   "https://maisondeladanse.com/programmation/saison2026-2027/mermaids-sweat-your-prayers": {
-    "fetched_at": "2026-11-25",
+    "fetched_at": "2026-11-29",
     "lieu": "Maison de la danse - Grande salle",
     "seances": [
       [
@@ -1649,7 +1649,7 @@
     "time": "20:30"
   },
   "https://radiant-bellevue.fr/spectacles/camille-tissot/": {
-    "fetched_at": "2026-11-25",
+    "fetched_at": "2026-11-29",
     "seances": [
       [
         "2027-05-12",
@@ -2778,6 +2778,16 @@
     ],
     "time": "20:30"
   },
+  "https://radiant-bellevue.fr/spectacles/noga-erez/": {
+    "fetched_at": "2026-11-29",
+    "seances": [
+      [
+        "2027-05-28",
+        "20:00"
+      ]
+    ],
+    "time": "20:00"
+  },
   "https://radiant-bellevue.fr/spectacles/oldelaf/": {
     "fetched_at": "2026-11-26",
     "seances": [
@@ -3611,7 +3621,7 @@
     ]
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/jeunes-talents/eleves-du-cnsmd-lyon-12-nov-26": {
-    "fetched_at": "2026-11-25",
+    "fetched_at": "2026-11-29",
     "lieu": "Auditorium de Lyon / Salle Proton-de-la-Chapelle",
     "seances": [
       [
@@ -5873,7 +5883,7 @@
   },
   "https://www.mba-lyon.fr/fr/fiche-programmation/conference-le-roi-du-festin-le-chocolat": {
     "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-11/grand-traite-du-chocolat.jpg?h=0313f242&itok=Pxlswfvw",
-    "fetched_at": "2026-11-25",
+    "fetched_at": "2026-11-29",
     "seances": [
       [
         "2026-12-12",
@@ -5954,7 +5964,7 @@
   },
   "https://www.mba-lyon.fr/fr/fiche-programmation/fete-des-lumieres": {
     "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-11/fdl-2026.jpg?h=a4e82a0f&itok=Si4qqvq8",
-    "fetched_at": "2026-11-25",
+    "fetched_at": "2026-11-29",
     "seances": [
       [
         "2026-12-05",
@@ -6172,7 +6182,7 @@
   },
   "https://www.mba-lyon.fr/fr/fiche-programmation/spectacle-la-cuisine-musicale": {
     "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-11/la-cuisine-musicale.jpg?h=ec063885&itok=JP7kTJ0o",
-    "fetched_at": "2026-11-25",
+    "fetched_at": "2026-11-29",
     "seances": [
       [
         "2026-12-13",
@@ -6272,7 +6282,7 @@
   },
   "https://www.mba-lyon.fr/fr/fiche-programmation/week-end-festin": {
     "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-09/daniel-spoerri-visiteur.jpg?h=0adfcc7c&itok=dIjuPsem",
-    "fetched_at": "2026-11-25",
+    "fetched_at": "2026-11-29",
     "seances": [
       [
         "2026-12-12",
@@ -6672,7 +6682,7 @@
     "time": null
   },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/conference/go-maestro-26": {
-    "fetched_at": "2026-11-25",
+    "fetched_at": "2026-11-29",
     "lieu": "Amphi de l'Opéra de Lyon",
     "seances": [
       [
@@ -6716,7 +6726,7 @@
     "time": "18:30"
   },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/conference/peer-gynt-reflet-dune-adolescence": {
-    "fetched_at": "2026-11-25",
+    "fetched_at": "2026-11-29",
     "lieu": "Amphi de l'Opéra de Lyon",
     "seances": [
       [
@@ -7971,18 +7981,6 @@
     "fetched_at": "2026-10-01",
     "time": null
   },
-  "https://www.tng-lyon.fr/evenement/la-fabrique-des-souvenirs-lenfant-ocean/": {
-    "fetched_at": "2026-09-29",
-    "time": null
-  },
-  "https://www.tng-lyon.fr/evenement/lenfant-ocean/": {
-    "fetched_at": "2026-09-29",
-    "time": null
-  },
-  "https://www.tng-lyon.fr/evenement/rdv-popcorn-evidences-inconnues/": {
-    "fetched_at": "2026-09-29",
-    "time": null
-  },
   "https://www.tng-lyon.fr/evenement/traversee/": {
     "fetched_at": "2026-10-01",
     "time": null
@@ -8641,11 +8639,6 @@
     "image": "https://www.transbordeur.fr/wp-content/uploads/2026/06/a-minitel.jpeg",
     "time": "19:00"
   },
-  "https://www.transbordeur.fr/evenement/miossec-yann-ponthus-02102026/": {
-    "fetched_at": "2026-09-29",
-    "image": "https://www.transbordeur.fr/wp-content/uploads/2026/06/a-miossec.jpeg",
-    "time": "19:00"
-  },
   "https://www.transbordeur.fr/evenement/naika-07022027/": {
     "affiche": "https://www.transbordeur.fr/wp-content/uploads/2026/09/a-naika-768x960.jpg",
     "fetched_at": "2026-11-05",
@@ -8695,8 +8688,8 @@
     "time": "18:30"
   },
   "https://www.transbordeur.fr/evenement/peaches-26022027/": {
-    "affiche": "https://www.transbordeur.fr/wp-content/uploads/2026/10/a-peaches-768x577.jpg",
-    "fetched_at": "2026-10-29",
+    "affiche": "https://www.transbordeur.fr/wp-content/uploads/2026/10/a-peaches2-768x576.jpg",
+    "fetched_at": "2026-11-29",
     "image": null,
     "time": "18:30"
   },
