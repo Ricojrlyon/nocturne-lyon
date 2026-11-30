@@ -13,7 +13,6 @@ parent block then search the whole block's text for the date.
 from typing import List, Optional
 from datetime import date as Date
 import re
-import sys
 from bs4 import BeautifulSoup, Tag
 
 from .base import annee_probable, Event, iso, FR_MONTHS, get as base_get
@@ -164,17 +163,21 @@ def fetch() -> List[Event]:
         ))
 
     if not events:
-        print("=" * 60, file=sys.stderr)
-        print("DIAGNOSTIC: Le Petit Salon - 0 events", file=sys.stderr)
-        print(f"  h2 count: {len(h2_list)}", file=sys.stderr)
-        for h2 in h2_list[:5]:
-            block = _find_event_block(h2)
-            block_info = f"block={block.name if block else None}"
-            if block:
-                block_info += f" text[:80]={block.get_text(' ', strip=True)[:80]!r}"
-            print(f"    h2={h2.get_text(strip=True)[:60]!r} | {block_info}",
-                  file=sys.stderr)
-        print("=" * 60, file=sys.stderr)
+        # Aucune soirée lue : la page reçue n'est pas, ou plus, celle du
+        # programme. Le collecteur le DIT au lieu de rendre une liste vide :
+        # le garde-fou reprend la veille, et l'alerte de la salle affiche ce
+        # que le site a renvoyé. Du 27 au 29 novembre 2026, GitHub a reçu
+        # trois nuits de suite une page sans aucun titre (« h2 count: 0 »),
+        # quand la même adresse, lue d'un poste, donnait ses 13 soirées ;
+        # l'alerte ne pouvait dire que « n'a rien rendu ».
+        cartes = soup.select("article.card-event")
+        titre = soup.title.get_text(" ", strip=True)[:60] if soup.title else "sans titre"
+        debut = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))[:100]
+        ailleurs = "" if resp.url == URL else ", renvoyée vers %s" % resp.url
+        raise RuntimeError(
+            "page reçue sans programme : HTTP %d, %d octets%s, %d carte(s), %d titre(s), "
+            "titre « %s », début « %s »"
+            % (resp.status_code, len(resp.content), ailleurs, len(cartes), len(h2_list), titre, debut))
 
     events.sort(key=lambda e: (e.date_start, e.time or "00:00"))
     return events

@@ -73,6 +73,29 @@ class Programmation(unittest.TestCase):
                           "HALLOWEEN 31 OCT : RAVE": "2026-10-31"})
         self.assertEqual({e.url for e in lu.values()}, {RESERVER})
 
+    def test_une_page_sans_programme_le_dit(self):
+        # Du 27 au 29/11/2026, GitHub a reçu une page sans aucun titre ; le
+        # collecteur rendait une liste vide, et l'alerte ne savait dire que
+        # « n'a rien rendu ». Il lève désormais, avec ce que le site a
+        # renvoyé : le garde-fou reprend la veille, l'alerte le montre.
+        site = FauxSite({PROGRAMMATION: "<html><head><title>Accès bloqué</title></head>"
+                                        "<body><p>Votre connexion a été bloquée.</p></body></html>"})
+        with mock.patch.object(petit_salon, "Date", date_figee(date(2026, 10, 2))), \
+                mock.patch("requests.request", site.request):
+            with self.assertRaises(RuntimeError) as e:
+                petit_salon.fetch()
+        message = str(e.exception)
+        for morceau in ("page reçue sans programme", "HTTP 200", "0 carte(s)", "0 titre(s)",
+                        "titre « Accès bloqué »", "Votre connexion a été bloquée"):
+            self.assertIn(morceau, message)
+
+    def test_des_cartes_illisibles_le_disent_aussi(self):
+        # Des cartes dont la date ne se lit plus (le site a changé) : même
+        # chose, avec le nombre de cartes trouvées.
+        with self.assertRaises(RuntimeError) as e:
+            self.lire(carte("bientôt", "SOIRÉE SANS DATE"))
+        self.assertIn("1 carte(s), 1 titre(s)", str(e.exception))
+
 
 if __name__ == "__main__":
     unittest.main()
