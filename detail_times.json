@@ -52,20 +52,36 @@
     "time": "11:00"
   },
   "https://h-eat.eu/events/s-festival-christmas-market/": {
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2026-12-03",
     "time": "12:00"
   },
   "https://h-eat.eu/events/s-festival-le-circuit/": {
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2026-12-03",
     "time": "18:00"
   },
+  "https://h-eat.eu/events/s-festival-masterclass-with-a-tatyana-jane/": {
+    "fetched_at": "2026-12-03",
+    "time": "16:00"
+  },
+  "https://h-eat.eu/events/s-festival-masterclass/": {
+    "fetched_at": "2026-12-03",
+    "time": "16:00"
+  },
   "https://h-eat.eu/events/s-festival-s-christmas-market/": {
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2026-12-03",
     "time": "12:00"
+  },
+  "https://h-eat.eu/events/s-festival-table-ronde/": {
+    "fetched_at": "2026-12-03",
+    "time": "17:30"
   },
   "https://h-eat.eu/events/tango-tnt/": {
     "fetched_at": "2026-10-09",
     "time": "18:00"
+  },
+  "https://h-eat.eu/events/times-video-club/": {
+    "fetched_at": "2026-12-03",
+    "time": "14:30"
   },
   "https://h-eat.eu/events/velour-heat-the-bass/": {
     "fetched_at": "2026-10-13",
@@ -143,7 +159,7 @@
     "time": "23:00"
   },
   "https://le-sucre.eu/events/club-62/": {
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2026-12-03",
     "time": "23:00"
   },
   "https://le-sucre.eu/events/club-64/": {
@@ -198,8 +214,16 @@
     "fetched_at": "2026-10-31",
     "time": "23:00"
   },
+  "https://le-sucre.eu/events/club-x-crush-2/": {
+    "fetched_at": "2026-12-03",
+    "time": null
+  },
   "https://le-sucre.eu/events/club-x-monochrome/": {
     "fetched_at": "2026-11-30",
+    "time": "23:00"
+  },
+  "https://le-sucre.eu/events/club-x-tssrct/": {
+    "fetched_at": "2026-12-03",
     "time": "23:00"
   },
   "https://le-sucre.eu/events/concert-10/": {
@@ -219,7 +243,7 @@
     "time": "18:30"
   },
   "https://le-sucre.eu/events/concert-14/": {
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2026-12-03",
     "time": "18:30"
   },
   "https://le-sucre.eu/events/concert-15/": {
@@ -236,6 +260,14 @@
   },
   "https://le-sucre.eu/events/concert-18/": {
     "fetched_at": "2026-11-30",
+    "time": "18:30"
+  },
+  "https://le-sucre.eu/events/concert-19/": {
+    "fetched_at": "2026-12-03",
+    "time": "18:30"
+  },
+  "https://le-sucre.eu/events/concert-20/": {
+    "fetched_at": "2026-12-03",
     "time": "18:30"
   },
   "https://le-sucre.eu/events/concert-4/": {
@@ -266,9 +298,21 @@
     "fetched_at": "2026-10-13",
     "time": "18:30"
   },
+  "https://le-sucre.eu/events/nuits-sonores-concert-special/": {
+    "fetched_at": "2026-12-03",
+    "time": "18:30"
+  },
   "https://le-sucre.eu/events/s-festival-2/": {
     "fetched_at": "2026-11-30",
     "time": "23:00"
+  },
+  "https://le-sucre.eu/events/s-festival-saturday-society/": {
+    "fetched_at": "2026-12-03",
+    "time": "16:00"
+  },
+  "https://le-sucre.eu/events/s-festival-sunday-society/": {
+    "fetched_at": "2026-12-03",
+    "time": "16:00"
   },
   "https://le-sucre.eu/events/s-festival/": {
     "fetched_at": "2026-11-30",
@@ -326,6 +370,14 @@
     "fetched_at": "2026-12-01",
     "time": "18:00"
   },
+  "https://le-sucre.eu/events/s-society-174/": {
+    "fetched_at": "2026-12-03",
+    "time": "18:00"
+  },
+  "https://le-sucre.eu/events/s-society-175/": {
+    "fetched_at": "2026-12-03",
+    "time": "18:00"
+  },
   "https://le-sucre.eu/events/skream-opent-to-close/": {
     "fetched_at": "2026-12-01",
     "time": "23:00"
@@ -335,7 +387,7 @@
     "time": "23:00"
   },
   "https://le-sucre.eu/events/sublime-club/": {
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2026-12-03",
     "time": "23:00"
   },
   "https://le-sucre.eu/events/views-10-ans/": {
@@ -713,7 +765,7 @@
     ]
   },
   "https://maisondeladanse.com/programmation/saison2026-2027/mermaids-sweat-your-prayers": {
-    "fetched_at": "2026-11-29",
+    "fetched_at": "2026-12-03",
     "lieu": "Maison de la danse - Grande salle",
     "seances": [
       [
@@ -1478,16 +1530,6 @@
     ],
     "time": "20:30"
   },
-  "https://radiant-bellevue.fr/spectacles/alex-ramires/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-10",
-        "20:30"
-      ]
-    ],
-    "time": "20:30"
-  },
   "https://radiant-bellevue.fr/spectacles/alexis-le-rossignol/": {
     "fetched_at": "2026-11-30",
     "seances": [
@@ -1592,16 +1634,6 @@
     ],
     "time": "20:00"
   },
-  "https://radiant-bellevue.fr/spectacles/brunch-hip-hop/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-04",
-        "11:00"
-      ]
-    ],
-    "time": null
-  },
   "https://radiant-bellevue.fr/spectacles/camille-chamoux-2/": {
     "fetched_at": "2026-11-30",
     "seances": [
@@ -1613,7 +1645,7 @@
     "time": "20:30"
   },
   "https://radiant-bellevue.fr/spectacles/camille-tissot/": {
-    "fetched_at": "2026-11-29",
+    "fetched_at": "2026-12-03",
     "seances": [
       [
         "2027-05-12",
@@ -1622,53 +1654,11 @@
     ],
     "time": "20:30"
   },
-  "https://radiant-bellevue.fr/spectacles/camille-tu-dors/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-12-07",
-        "10:00"
-      ],
-      [
-        "2026-12-07",
-        "14:30"
-      ],
-      [
-        "2026-12-08",
-        "10:00"
-      ],
-      [
-        "2026-12-08",
-        "14:30"
-      ]
-    ],
-    "time": "14:30"
-  },
   "https://radiant-bellevue.fr/spectacles/camp-claude-kill-me-dont-panic/": {
     "fetched_at": "2026-11-30",
     "seances": [
       [
         "2027-04-12",
-        "20:00"
-      ]
-    ],
-    "time": "20:00"
-  },
-  "https://radiant-bellevue.fr/spectacles/cat-power/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-24",
-        "20:00"
-      ]
-    ],
-    "time": "20:00"
-  },
-  "https://radiant-bellevue.fr/spectacles/celeste-barber/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-23",
         "20:00"
       ]
     ],
@@ -1683,36 +1673,6 @@
       ]
     ],
     "time": "20:30"
-  },
-  "https://radiant-bellevue.fr/spectacles/cheminotes/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-11-02",
-        "09:30"
-      ],
-      [
-        "2026-11-02",
-        "10:45"
-      ],
-      [
-        "2026-11-02",
-        "14:30"
-      ],
-      [
-        "2026-11-03",
-        "09:30"
-      ],
-      [
-        "2026-11-03",
-        "10:45"
-      ],
-      [
-        "2026-11-03",
-        "14:30"
-      ]
-    ],
-    "time": "14:30"
   },
   "https://radiant-bellevue.fr/spectacles/christelle-chollet/": {
     "fetched_at": "2026-11-30",
@@ -1812,16 +1772,6 @@
     ],
     "time": "20:30"
   },
-  "https://radiant-bellevue.fr/spectacles/edgar-yves-jr/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-25",
-        "18:00"
-      ]
-    ],
-    "time": "18:00"
-  },
   "https://radiant-bellevue.fr/spectacles/elie-semoun/": {
     "fetched_at": "2026-11-03",
     "seances": [
@@ -1896,36 +1846,12 @@
     ],
     "time": "20:00"
   },
-  "https://radiant-bellevue.fr/spectacles/fat-freddys-drop/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-06",
-        "20:00"
-      ]
-    ],
-    "time": "20:00"
-  },
   "https://radiant-bellevue.fr/spectacles/fatals-picards/": {
     "fetched_at": "2026-11-30",
     "seances": [
       [
         "2027-04-17",
         "20:00"
-      ]
-    ],
-    "time": "20:00"
-  },
-  "https://radiant-bellevue.fr/spectacles/festival-karavel-20-2/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-03",
-        "20:00"
-      ],
-      [
-        "2026-10-04",
-        "16:00"
       ]
     ],
     "time": "20:00"
@@ -1939,16 +1865,6 @@
       ]
     ],
     "time": "20:30"
-  },
-  "https://radiant-bellevue.fr/spectacles/geoffrey-secco/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-15",
-        "20:00"
-      ]
-    ],
-    "time": "20:00"
   },
   "https://radiant-bellevue.fr/spectacles/greg-duth/": {
     "fetched_at": "2026-11-30",
@@ -2054,36 +1970,6 @@
     ],
     "time": "20:30"
   },
-  "https://radiant-bellevue.fr/spectacles/jeremy-hababou/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-29",
-        "20:30"
-      ]
-    ],
-    "time": "20:30"
-  },
-  "https://radiant-bellevue.fr/spectacles/jesse/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-17",
-        "20:30"
-      ]
-    ],
-    "time": "20:30"
-  },
-  "https://radiant-bellevue.fr/spectacles/joe-jackson/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-13",
-        "20:30"
-      ]
-    ],
-    "time": "20:30"
-  },
   "https://radiant-bellevue.fr/spectacles/jukebox/": {
     "fetched_at": "2026-11-30",
     "seances": [
@@ -2093,16 +1979,6 @@
       ]
     ],
     "time": "20:00"
-  },
-  "https://radiant-bellevue.fr/spectacles/kyle-eastwood/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-09",
-        "20:30"
-      ]
-    ],
-    "time": "20:30"
   },
   "https://radiant-bellevue.fr/spectacles/la-folle-journee-ou-le-mariage-de-figaro/": {
     "fetched_at": "2026-11-30",
@@ -2382,35 +2258,11 @@
     ],
     "time": "17:00"
   },
-  "https://radiant-bellevue.fr/spectacles/lecoledes-femmes/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-20",
-        "20:30"
-      ],
-      [
-        "2026-10-21",
-        "20:30"
-      ]
-    ],
-    "time": "20:30"
-  },
   "https://radiant-bellevue.fr/spectacles/leman-2/": {
     "fetched_at": "2026-11-30",
     "seances": [
       [
         "2026-12-17",
-        "20:00"
-      ]
-    ],
-    "time": "20:00"
-  },
-  "https://radiant-bellevue.fr/spectacles/leman/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-23",
         "20:00"
       ]
     ],
@@ -2486,16 +2338,6 @@
     ],
     "time": "17:00"
   },
-  "https://radiant-bellevue.fr/spectacles/les-wriggles/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-16",
-        "20:00"
-      ]
-    ],
-    "time": "20:00"
-  },
   "https://radiant-bellevue.fr/spectacles/lets-twist-again/": {
     "fetched_at": "2026-11-30",
     "seances": [
@@ -2560,16 +2402,6 @@
     ],
     "time": "20:00"
   },
-  "https://radiant-bellevue.fr/spectacles/louis-cattelat/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-07",
-        "20:30"
-      ]
-    ],
-    "time": "20:30"
-  },
   "https://radiant-bellevue.fr/spectacles/lp/": {
     "fetched_at": "2026-11-03",
     "seances": [
@@ -2579,20 +2411,6 @@
       ]
     ],
     "time": "20:00"
-  },
-  "https://radiant-bellevue.fr/spectacles/lumieres/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2027-01-25",
-        "10:00"
-      ],
-      [
-        "2027-01-25",
-        "14:30"
-      ]
-    ],
-    "time": "14:30"
   },
   "https://radiant-bellevue.fr/spectacles/made-in-france/": {
     "fetched_at": "2026-11-03",
@@ -2613,16 +2431,6 @@
       ]
     ],
     "time": "20:30"
-  },
-  "https://radiant-bellevue.fr/spectacles/marathon-de-la-danse-3/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-05",
-        "09:00"
-      ]
-    ],
-    "time": null
   },
   "https://radiant-bellevue.fr/spectacles/marc-lavoine/": {
     "fetched_at": "2026-11-30",
@@ -2763,7 +2571,7 @@
     "time": "20:30"
   },
   "https://radiant-bellevue.fr/spectacles/noga-erez/": {
-    "fetched_at": "2026-11-29",
+    "fetched_at": "2026-12-03",
     "seances": [
       [
         "2027-05-28",
@@ -2801,16 +2609,6 @@
       ]
     ],
     "time": "20:30"
-  },
-  "https://radiant-bellevue.fr/spectacles/philippe-lellouche-3/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-18",
-        "18:00"
-      ]
-    ],
-    "time": "18:00"
   },
   "https://radiant-bellevue.fr/spectacles/philippine-delaire/": {
     "fetched_at": "2026-11-30",
@@ -2912,16 +2710,6 @@
     ],
     "time": "20:00"
   },
-  "https://radiant-bellevue.fr/spectacles/saint-levant/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-11-01",
-        "20:00"
-      ]
-    ],
-    "time": "20:00"
-  },
   "https://radiant-bellevue.fr/spectacles/sans-regrets-2/": {
     "fetched_at": "2026-11-14",
     "seances": [
@@ -2941,16 +2729,6 @@
       ]
     ],
     "time": "20:00"
-  },
-  "https://radiant-bellevue.fr/spectacles/secrets-medical/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-08",
-        "20:30"
-      ]
-    ],
-    "time": "20:30"
   },
   "https://radiant-bellevue.fr/spectacles/serge-papagalli/": {
     "fetched_at": "2026-11-30",
@@ -2982,20 +2760,6 @@
     ],
     "time": "20:30"
   },
-  "https://radiant-bellevue.fr/spectacles/stephan-eicher-2/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-30",
-        "20:30"
-      ],
-      [
-        "2026-10-31",
-        "20:30"
-      ]
-    ],
-    "time": "20:30"
-  },
   "https://radiant-bellevue.fr/spectacles/thais/": {
     "fetched_at": "2026-11-30",
     "seances": [
@@ -3011,16 +2775,6 @@
     "seances": [
       [
         "2026-12-18",
-        "20:00"
-      ]
-    ],
-    "time": "20:00"
-  },
-  "https://radiant-bellevue.fr/spectacles/the-hu-2/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-28",
         "20:00"
       ]
     ],
@@ -3066,31 +2820,11 @@
     ],
     "time": "20:30"
   },
-  "https://radiant-bellevue.fr/spectacles/tina-arena/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-22",
-        "20:30"
-      ]
-    ],
-    "time": "20:30"
-  },
   "https://radiant-bellevue.fr/spectacles/toute-la-famille-que-jaime/": {
     "fetched_at": "2026-11-30",
     "seances": [
       [
         "2027-04-28",
-        "20:30"
-      ]
-    ],
-    "time": "20:30"
-  },
-  "https://radiant-bellevue.fr/spectacles/tristan-lopin/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-27",
         "20:30"
       ]
     ],
@@ -3135,16 +2869,6 @@
       ]
     ],
     "time": "18:00"
-  },
-  "https://radiant-bellevue.fr/spectacles/worlds-apart/": {
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-11",
-        "17:00"
-      ]
-    ],
-    "time": "17:00"
   },
   "https://www.auditorium-lyon.com/fr/ca-joue-auditorium": {
     "fetched_at": "2026-11-30",
@@ -3570,6 +3294,11 @@
       ]
     ]
   },
+  "https://www.auditorium-lyon.com/fr/saison-2026-27/hors-murs/onl-opera-dijon": {
+    "fetched_at": "2026-12-03",
+    "lieu": "Opéra de Dijon (21)",
+    "seances": []
+  },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/jazz/melody-gardot": {
     "fetched_at": "2026-12-02",
     "lieu": "Grande Salle",
@@ -3663,6 +3392,36 @@
         "20:00"
       ]
     ]
+  },
+  "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/beethoven-quatuors-cordes-1-13": {
+    "fetched_at": "2026-12-03",
+    "lieu": "Grande Salle",
+    "seances": []
+  },
+  "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/beethoven-quatuors-cordes-2-11-14": {
+    "fetched_at": "2026-12-03",
+    "lieu": "Grande Salle",
+    "seances": []
+  },
+  "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/beethoven-quatuors-cordes-3-16-8": {
+    "fetched_at": "2026-12-03",
+    "lieu": "Grande Salle",
+    "seances": []
+  },
+  "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/beethoven-quatuors-cordes-4-10-7": {
+    "fetched_at": "2026-12-03",
+    "lieu": "Grande Salle",
+    "seances": []
+  },
+  "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/beethoven-quatuors-cordes-5-9-12": {
+    "fetched_at": "2026-12-03",
+    "lieu": "Grande Salle",
+    "seances": []
+  },
+  "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/beethoven-quatuors-cordes-6-15": {
+    "fetched_at": "2026-12-03",
+    "lieu": "Grande Salle",
+    "seances": []
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/berg-webern": {
     "fetched_at": "2026-12-02",
@@ -3804,6 +3563,11 @@
       ]
     ]
   },
+  "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/quintette-contrebasse": {
+    "fetched_at": "2026-12-03",
+    "lieu": "Salle Molière (20 quai de Bondy 69005 Lyon)",
+    "seances": []
+  },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/reicha-janacek": {
     "fetched_at": "2026-12-02",
     "lieu": "Salle Molière (20 quai de Bondy 69005 Lyon)",
@@ -3941,6 +3705,11 @@
         "16:00"
       ]
     ]
+  },
+  "https://www.auditorium-lyon.com/fr/saison-2026-27/orgue/petit-concert-orgue-3": {
+    "fetched_at": "2026-12-03",
+    "lieu": "Grande Salle",
+    "seances": []
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/orgue/wayne-marshall": {
     "fetched_at": "2026-12-02",
@@ -4212,6 +3981,11 @@
       ]
     ]
   },
+  "https://www.auditorium-lyon.com/fr/saison-2026-27/symphonique/mahler-symphonie-9": {
+    "fetched_at": "2026-12-03",
+    "lieu": "Grande Salle",
+    "seances": []
+  },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/symphonique/mozart-chostakovitch": {
     "fetched_at": "2026-12-02",
     "lieu": "Grande Salle",
@@ -4314,6 +4088,11 @@
       ]
     ]
   },
+  "https://www.auditorium-lyon.com/fr/saison-2026-27/symphonique/strauss-elektra": {
+    "fetched_at": "2026-12-03",
+    "lieu": "Grande Salle",
+    "seances": []
+  },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/symphonique/tableaux-exposition": {
     "fetched_at": "2026-12-02",
     "lieu": "Grande Salle",
@@ -4375,6 +4154,11 @@
         "14:00"
       ]
     ]
+  },
+  "https://www.auditorium-lyon.com/fr/saison-2026-27/visite-guidee-1": {
+    "fetched_at": "2026-12-03",
+    "lieu": "Auditorium de Lyon",
+    "seances": []
   },
   "https://www.comedieodeon.com/spectacle/jovany-le-dernier-saltimbanque/": {
     "defaut": null,
@@ -5552,6 +5336,10 @@
     "affiche": "https://www.croix-rousse.com/wp-content/uploads/2026/05/29.-Folies-furieuses-1080x1080-1-768x768.png.webp",
     "fetched_at": "2026-12-01"
   },
+  "https://www.croix-rousse.com/wp-content/uploads/2026/05/32.-Chapitelles-1080x1080-1-768x768.png": {
+    "affiche": "https://www.croix-rousse.com/wp-content/uploads/2026/05/32.-Chapitelles-1080x1080-1-768x768.png.webp",
+    "fetched_at": "2026-12-03"
+  },
   "https://www.croix-rousse.com/wp-content/uploads/2026/05/Affaires-familiales-1080x1080-1-768x768.png": {
     "affiche": "https://www.croix-rousse.com/wp-content/uploads/2026/05/Affaires-familiales-1080x1080-1-768x768.png.webp",
     "fetched_at": "2026-12-01"
@@ -5708,6 +5496,10 @@
     "affiche": "https://www.croix-rousse.com/wp-content/uploads/2026/06/Soirée-afro-électro-2-1.png.webp",
     "fetched_at": "2026-12-01"
   },
+  "https://www.croix-rousse.com/wp-content/uploads/2026/06/Soirée-afro-électro-3-1.png": {
+    "affiche": "https://www.croix-rousse.com/wp-content/uploads/2026/06/Soirée-afro-électro-3-1.png.webp",
+    "fetched_at": "2026-12-03"
+  },
   "https://www.croix-rousse.com/wp-content/uploads/2026/06/Table-ronde-faire-famille-768x768.png": {
     "affiche": "https://www.croix-rousse.com/wp-content/uploads/2026/06/Table-ronde-faire-famille-768x768.png.webp",
     "fetched_at": "2026-12-01"
@@ -5851,6 +5643,17 @@
     ],
     "titre": "Carte blanche à Jean-François Sivadier"
   },
+  "https://www.mba-lyon.fr/fr/fiche-programmation/carte-blanche-macha-makeieff": {
+    "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-07/zone-dattente.jpg?h=11343d86&itok=7A28uTY9",
+    "fetched_at": "2026-12-03",
+    "seances": [
+      [
+        "2027-01-23",
+        "11:00"
+      ]
+    ],
+    "titre": "Carte blanche à Macha Makeieff"
+  },
   "https://www.mba-lyon.fr/fr/fiche-programmation/colloque-la-revolution-de-la-couleur-de-delacroix-aux-freres-lumiere": {
     "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/content/medias/images/2020-02/delacroix_femme_caressant_perroquet.jpg?h=10e40b76&itok=GhfipWj7",
     "fetched_at": "2026-11-30",
@@ -5875,7 +5678,7 @@
   },
   "https://www.mba-lyon.fr/fr/fiche-programmation/conference-le-roi-du-festin-le-chocolat": {
     "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-11/grand-traite-du-chocolat.jpg?h=0313f242&itok=Pxlswfvw",
-    "fetched_at": "2026-11-29",
+    "fetched_at": "2026-12-03",
     "seances": [
       [
         "2026-12-12",
@@ -5956,7 +5759,7 @@
   },
   "https://www.mba-lyon.fr/fr/fiche-programmation/fete-des-lumieres": {
     "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-11/fdl-2026.jpg?h=a4e82a0f&itok=Si4qqvq8",
-    "fetched_at": "2026-11-29",
+    "fetched_at": "2026-12-03",
     "seances": [
       [
         "2026-12-05",
@@ -6174,7 +5977,7 @@
   },
   "https://www.mba-lyon.fr/fr/fiche-programmation/spectacle-la-cuisine-musicale": {
     "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-11/la-cuisine-musicale.jpg?h=ec063885&itok=JP7kTJ0o",
-    "fetched_at": "2026-11-29",
+    "fetched_at": "2026-12-03",
     "seances": [
       [
         "2026-12-13",
@@ -6186,17 +5989,6 @@
       ]
     ],
     "titre": "Spectacle : La Cuisine Musicale"
-  },
-  "https://www.mba-lyon.fr/fr/fiche-programmation/spectacle-la-petite-boite-gant": {
-    "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-09/la-petite-boite-a-gant-2.jpg?h=8beaa2b8&itok=lpl4k-lm",
-    "fetched_at": "2026-10-03",
-    "seances": [
-      [
-        "2026-10-10",
-        "15:00"
-      ]
-    ],
-    "titre": "Spectacle : La petite boîte à gant"
   },
   "https://www.mba-lyon.fr/fr/fiche-programmation/une-icone-moderne-le-portrait-de-la-princesse-cantacuzene-par-pierre-puvis-de": {
     "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-07/cantacuzene.jpg?h=d83465b5&itok=xMfoTQVW",
@@ -6274,7 +6066,7 @@
   },
   "https://www.mba-lyon.fr/fr/fiche-programmation/week-end-festin": {
     "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-09/daniel-spoerri-visiteur.jpg?h=0adfcc7c&itok=dIjuPsem",
-    "fetched_at": "2026-11-29",
+    "fetched_at": "2026-12-03",
     "seances": [
       [
         "2026-12-12",
@@ -6685,7 +6477,7 @@
     "time": null
   },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/conference/go-maestro-26": {
-    "fetched_at": "2026-11-29",
+    "fetched_at": "2026-12-03",
     "lieu": "Amphi de l'Opéra de Lyon",
     "seances": [
       [
@@ -6729,7 +6521,7 @@
     "time": "18:30"
   },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/conference/peer-gynt-reflet-dune-adolescence": {
-    "fetched_at": "2026-11-29",
+    "fetched_at": "2026-12-03",
     "lieu": "Amphi de l'Opéra de Lyon",
     "seances": [
       [
@@ -7041,17 +6833,6 @@
     ],
     "time": "20:00"
   },
-  "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/compagnie-kotekan-tiga": {
-    "fetched_at": "2026-10-03",
-    "lieu": "Amphi de l'Opéra de Lyon",
-    "seances": [
-      [
-        "2026-10-28",
-        "20:00"
-      ]
-    ],
-    "time": "20:00"
-  },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/concerts-du-cnsmd-40": {
     "fetched_at": "2026-10-11",
     "lieu": "Amphi de l'Opéra de Lyon",
@@ -7130,17 +6911,6 @@
     ],
     "time": null
   },
-  "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/crimi-meli": {
-    "fetched_at": "2026-10-03",
-    "lieu": "Amphi de l'Opéra de Lyon",
-    "seances": [
-      [
-        "2026-10-21",
-        "20:00"
-      ]
-    ],
-    "time": "20:00"
-  },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/discobole-orchestra-invite-christine-salem-dj-sets": {
     "fetched_at": "2026-11-12",
     "lieu": "Amphi de l'Opéra de Lyon",
@@ -7207,17 +6977,6 @@
       ]
     ],
     "time": "20:00"
-  },
-  "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/giovanna-marini-la-voix-des-invisibles": {
-    "fetched_at": "2026-10-03",
-    "lieu": "Amphi de l'Opéra de Lyon",
-    "seances": [
-      [
-        "2026-10-19",
-        "18:30"
-      ]
-    ],
-    "time": "18:30"
   },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/heroiques-fantaisistes": {
     "fetched_at": "2026-12-01",
@@ -7324,17 +7083,6 @@
       ],
       [
         "2027-04-21",
-        "20:00"
-      ]
-    ],
-    "time": "20:00"
-  },
-  "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/maria-chivu": {
-    "fetched_at": "2026-10-03",
-    "lieu": "Amphi de l'Opéra de Lyon",
-    "seances": [
-      [
-        "2026-10-31",
         "20:00"
       ]
     ],
@@ -7557,17 +7305,6 @@
     ],
     "time": "20:00"
   },
-  "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/simon-jeffes-et-le-penguin-cafe-orchestra": {
-    "fetched_at": "2026-10-03",
-    "lieu": "Amphi de l'Opéra de Lyon",
-    "seances": [
-      [
-        "2026-10-29",
-        "18:30"
-      ]
-    ],
-    "time": "18:30"
-  },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/soiree-de-presentation-opera-underground-janvier-juin": {
     "fetched_at": "2026-12-01",
     "lieu": "Amphi de l'Opéra de Lyon",
@@ -7635,17 +7372,6 @@
     ],
     "time": "20:00"
   },
-  "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/theo-girard-stephane-hoareau-invite-e-s-les-capsules-discobole": {
-    "fetched_at": "2026-10-03",
-    "lieu": "Amphi de l'Opéra de Lyon",
-    "seances": [
-      [
-        "2026-11-10",
-        "20:00"
-      ]
-    ],
-    "time": "20:00"
-  },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/titi-robin-sika-fakambi-prelude-a-lappel-des-lisieres": {
     "fetched_at": "2026-12-01",
     "lieu": "Amphi de l'Opéra de Lyon",
@@ -7689,17 +7415,6 @@
       ]
     ],
     "time": "20:00"
-  },
-  "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/un-americain-en-italie-plongee-dans-la-fabuleuse-collection-sonore-dalan-lomax": {
-    "fetched_at": "2026-10-03",
-    "lieu": "Amphi de l'Opéra de Lyon",
-    "seances": [
-      [
-        "2026-10-21",
-        "12:30"
-      ]
-    ],
-    "time": "12:30"
   },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera/chiens": {
     "fetched_at": "2026-12-02",
@@ -8511,6 +8226,12 @@
     "image": null,
     "time": "19:00"
   },
+  "https://www.transbordeur.fr/evenement/kas-product-kirara-23012027/": {
+    "affiche": "https://www.transbordeur.fr/wp-content/uploads/2026/11/a-kasproduct3-768x516.jpg",
+    "fetched_at": "2026-12-03",
+    "image": null,
+    "time": "19:00"
+  },
   "https://www.transbordeur.fr/evenement/kemmler-11032027/": {
     "affiche": "https://www.transbordeur.fr/wp-content/uploads/2026/06/a-kemmler-768x1152.jpeg",
     "fetched_at": "2026-11-05",
@@ -8811,6 +8532,12 @@
     "image": null,
     "time": "23:30"
   },
+  "https://www.transbordeur.fr/evenement/schnautzi-killa-p-lauravioli-farah-mouataz-mensonges-29012027/": {
+    "affiche": "https://www.transbordeur.fr/wp-content/uploads/2026/01/a-schnautzi-768x514.jpg",
+    "fetched_at": "2026-12-03",
+    "image": null,
+    "time": "23:30"
+  },
   "https://www.transbordeur.fr/evenement/schur-jeanie-11112026/": {
     "affiche": "https://www.transbordeur.fr/wp-content/uploads/2026/05/nb-schur-768x1152.jpg",
     "fetched_at": "2026-11-05",
@@ -8948,6 +8675,12 @@
     "fetched_at": "2026-11-17",
     "image": null,
     "time": "19:00"
+  },
+  "https://www.transbordeur.fr/evenement/wayne-barrett-27052027/": {
+    "affiche": "https://www.transbordeur.fr/wp-content/uploads/2026/11/Wayne_Barett_sans_rideau.jpg",
+    "fetched_at": "2026-12-03",
+    "image": null,
+    "time": "18:30"
   },
   "https://www.transbordeur.fr/evenement/witch-club-satan-otayonii-kroyer-25042027/": {
     "affiche": "https://www.transbordeur.fr/wp-content/uploads/2026/11/a-wcs-02-768x576.jpg",
