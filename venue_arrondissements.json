@@ -1097,11 +1097,27 @@
     ],
     "seen_at": "2026-11-12"
   },
+  "Le Sacré Coeur des Pentes": {
+    "arr": null,
+    "checked_at": "2026-12-11",
+    "confidence": "failed",
+    "seen_at": "2026-12-11"
+  },
   "Le Sémaphore - Théâtre d'Irigny": {
     "arr": null,
     "checked_at": "2026-11-13",
     "confidence": "failed",
-    "seen_at": "2026-12-04"
+    "seen_at": "2026-12-11"
+  },
+  "Le Taille-Crayon": {
+    "arr": "Villeurbanne",
+    "checked_at": "2026-12-11",
+    "confidence": "high",
+    "pos": [
+      45.76963,
+      4.88997
+    ],
+    "seen_at": "2026-12-11"
   },
   "Le Toboggan": {
     "arr": "Autre",
@@ -1161,7 +1177,7 @@
       45.75382,
       4.84218
     ],
-    "seen_at": "2026-12-04"
+    "seen_at": "2026-12-11"
   },
   "Les Grandes Voisines": {
     "arr": "Autre",
@@ -2036,9 +2052,9 @@
   },
   "Théâtre François Ponsard": {
     "arr": null,
-    "checked_at": "2026-11-10",
+    "checked_at": "2026-12-11",
     "confidence": "failed",
-    "seen_at": "2026-12-08"
+    "seen_at": "2026-12-11"
   },
   "Théâtre La Mouche": {
     "arr": "7e",
