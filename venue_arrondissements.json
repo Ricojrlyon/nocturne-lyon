@@ -1018,7 +1018,7 @@
       45.77358,
       4.82251
     ],
-    "seen_at": "2026-12-07"
+    "seen_at": "2026-12-14"
   },
   "La Trinité": {
     "arr": "8e",
@@ -1104,10 +1104,15 @@
     "seen_at": "2026-12-11"
   },
   "Le Sémaphore - Théâtre d'Irigny": {
-    "arr": null,
-    "checked_at": "2026-11-13",
-    "confidence": "failed",
-    "seen_at": "2026-12-11"
+    "arr": "Autre",
+    "checked_at": "2026-12-14",
+    "commune": "Irigny",
+    "confidence": "low",
+    "pos": [
+      45.66917,
+      4.81131
+    ],
+    "seen_at": "2026-12-14"
   },
   "Le Taille-Crayon": {
     "arr": "Villeurbanne",
@@ -1877,7 +1882,7 @@
       45.76871,
       4.82956
     ],
-    "seen_at": "2026-12-07"
+    "seen_at": "2026-12-14"
   },
   "Rita-Plage": {
     "arr": "Villeurbanne",
@@ -1887,7 +1892,7 @@
       45.76313,
       4.87613
     ],
-    "seen_at": "2026-12-07"
+    "seen_at": "2026-12-14"
   },
   "Rontalon": {
     "arr": "Autre",
@@ -2006,7 +2011,7 @@
     "arr": null,
     "checked_at": "2026-09-21",
     "confidence": "failed",
-    "seen_at": "2026-12-07"
+    "seen_at": "2026-12-14"
   },
   "Studio de danse du CCNR": {
     "arr": null,
@@ -2232,7 +2237,7 @@
       45.74969,
       4.82832
     ],
-    "seen_at": "2026-12-07"
+    "seen_at": "2026-12-14"
   },
   "Trokson": {
     "arr": "1er",
