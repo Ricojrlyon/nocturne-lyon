@@ -155,7 +155,7 @@
       45.76044,
       4.85733
     ],
-    "seen_at": "2026-12-05"
+    "seen_at": "2026-12-16"
   },
   "Bibliothèque du 3e Lacassagne": {
     "arr": "3e",
@@ -693,7 +693,7 @@
       45.76553,
       4.87965
     ],
-    "seen_at": "2026-12-09"
+    "seen_at": "2026-12-16"
   },
   "Groom": {
     "arr": "1er",
@@ -806,7 +806,7 @@
       45.74237,
       4.90885
     ],
-    "seen_at": "2026-12-09"
+    "seen_at": "2026-12-16"
   },
   "Jardin Gilibert (géré par la MJC Confluence)": {
     "arr": null,
@@ -1378,7 +1378,7 @@
       45.7669,
       4.83554
     ],
-    "seen_at": "2026-11-26"
+    "seen_at": "2026-12-16"
   },
   "Lieu Privé": {
     "arr": null,
@@ -1598,6 +1598,16 @@
       4.82073
     ],
     "seen_at": "2026-08-12"
+  },
+  "Médiathèque du Bachut": {
+    "arr": "8e",
+    "checked_at": "2026-12-16",
+    "confidence": "high",
+    "pos": [
+      45.73721,
+      4.86804
+    ],
+    "seen_at": "2026-12-16"
   },
   "Médiathèque du Bachut, Lyon 8e": {
     "arr": "8e",
@@ -2086,7 +2096,7 @@
     "arr": null,
     "checked_at": "2026-11-18",
     "confidence": "failed",
-    "seen_at": "2026-12-09"
+    "seen_at": "2026-12-16"
   },
   "Théâtre de l'Iris": {
     "arr": "Villeurbanne",
@@ -2422,6 +2432,6 @@
     "arr": null,
     "checked_at": "2026-09-16",
     "confidence": "failed",
-    "seen_at": "2026-12-09"
+    "seen_at": "2026-12-16"
   }
 }
