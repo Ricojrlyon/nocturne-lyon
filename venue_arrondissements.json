@@ -195,7 +195,7 @@
       45.76791,
       4.88354
     ],
-    "seen_at": "2026-11-21"
+    "seen_at": "2026-12-19"
   },
   "Bizarre!": {
     "arr": "Autre",
@@ -661,7 +661,7 @@
       45.76209,
       4.84177
     ],
-    "seen_at": "2026-12-12"
+    "seen_at": "2026-12-19"
   },
   "Galerie Masurel": {
     "arr": null,
@@ -805,7 +805,7 @@
     "arr": null,
     "checked_at": "2026-11-28",
     "confidence": "failed",
-    "seen_at": "2026-12-12"
+    "seen_at": "2026-12-19"
   },
   "Jack Jack": {
     "arr": "Autre",
@@ -881,7 +881,7 @@
       45.76972,
       4.83271
     ],
-    "seen_at": "2026-12-12"
+    "seen_at": "2026-12-19"
   },
   "L'attrape-couleurs": {
     "arr": null,
@@ -926,13 +926,23 @@
     "arr": null,
     "checked_at": "2026-12-03",
     "confidence": "failed",
-    "seen_at": "2026-12-10"
+    "seen_at": "2026-12-19"
   },
   "La Ferme du Vinatier": {
     "arr": null,
     "checked_at": "2026-09-18",
     "confidence": "failed",
     "seen_at": "2026-10-09"
+  },
+  "La Filature": {
+    "arr": "Villeurbanne",
+    "checked_at": "2026-12-19",
+    "confidence": "high",
+    "pos": [
+      45.77668,
+      4.87804
+    ],
+    "seen_at": "2026-12-19"
   },
   "La Galerie de BosKop": {
     "arr": "7e",
@@ -942,7 +952,7 @@
       45.75101,
       4.84257
     ],
-    "seen_at": "2026-12-12"
+    "seen_at": "2026-12-19"
   },
   "La Galerue": {
     "arr": "4e",
@@ -1565,7 +1575,7 @@
     "arr": null,
     "checked_at": "2026-09-01",
     "confidence": "failed",
-    "seen_at": "2026-10-06"
+    "seen_at": "2026-12-19"
   },
   "Momie Romance": {
     "arr": null,
@@ -2013,7 +2023,7 @@
     "arr": null,
     "checked_at": "2026-11-28",
     "confidence": "failed",
-    "seen_at": "2026-12-12"
+    "seen_at": "2026-12-19"
   },
   "Spacejunk": {
     "arr": "1er",
@@ -2124,9 +2134,9 @@
   },
   "Théâtre de La Renaissance": {
     "arr": null,
-    "checked_at": "2026-11-18",
+    "checked_at": "2026-12-19",
     "confidence": "failed",
-    "seen_at": "2026-12-16"
+    "seen_at": "2026-12-19"
   },
   "Théâtre de l'Iris": {
     "arr": "Villeurbanne",
@@ -2463,5 +2473,15 @@
     "checked_at": "2026-09-16",
     "confidence": "failed",
     "seen_at": "2026-12-16"
+  },
+  "île Égalité": {
+    "arr": "Villeurbanne",
+    "checked_at": "2026-12-19",
+    "confidence": "high",
+    "pos": [
+      45.7643,
+      4.90525
+    ],
+    "seen_at": "2026-12-19"
   }
 }
