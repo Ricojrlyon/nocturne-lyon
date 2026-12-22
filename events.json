@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T05:55:40.463064+00:00",
-  "count": 2424,
+  "generated_at": "2026-12-22T06:56:50.094015+00:00",
+  "count": 2429,
   "sources": 37,
   "events": [
     {
@@ -102,272 +102,6 @@
       "id": "8c5a2b2de3c8"
     },
     {
-      "venue": "La Commune",
-      "venue_slug": "la-commune",
-      "title": "Phonograffiti de Noël",
-      "subtitle": null,
-      "category": "atelier",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": null,
-      "url": "https://lacommune.co/event/phonograffiti-5/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/11/21-1-768x960.png",
-      "offsite_venue": null,
-      "id": "841ad3dcf9d6"
-    },
-    {
-      "venue": "Musée des Beaux-Arts",
-      "venue_slug": "musee-des-beaux-arts",
-      "title": "Musée sentimental",
-      "subtitle": "André Breton, Daniel Spoerri, Joseph Cornell, Annette Messager, Marcel Duchamp, Ben…",
-      "category": "exposition",
-      "date_start": "2026-12-21",
-      "date_end": "2027-03-14",
-      "time": null,
-      "url": "https://www.mba-lyon.fr/fr/fiche-programmation/musee-sentimental",
-      "image": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/content/medias/images/2020-05/cornell-andromeda_ss-crop.jpg?itok=qrynuHoA",
-      "offsite_venue": null,
-      "id": "2b5788376001"
-    },
-    {
-      "venue": "Musée des Confluences",
-      "venue_slug": "musee-des-confluences",
-      "title": "Corée du Nord",
-      "subtitle": "par Stéphan Gladieu",
-      "category": "exposition",
-      "date_start": "2026-12-21",
-      "date_end": "2028-01-02",
-      "time": null,
-      "url": "https://museedesconfluences.fr/expositions/expositions-temporaires/coree-du-nord-expo",
-      "image": "https://museedesconfluences.fr/sites/default/files/styles/card_desktop_2x/public/uploads/2025-06/une-expo-coree.png",
-      "offsite_venue": null,
-      "id": "6071df467dd8"
-    },
-    {
-      "venue": "Musée des Confluences",
-      "venue_slug": "musee-des-confluences",
-      "title": "Au Mali, quand les animaux dansent",
-      "subtitle": "Donation Sonia et Albert Loeb",
-      "category": "exposition",
-      "date_start": "2026-12-21",
-      "date_end": "2027-02-07",
-      "time": null,
-      "url": "https://museedesconfluences.fr/expositions/expositions-temporaires/au-mali",
-      "image": "https://museedesconfluences.fr/sites/default/files/styles/card_desktop_2x/public/uploads/2026-04/photo_exposition_mali-animaux-dansent_museedesconfluences2.jpg",
-      "offsite_venue": null,
-      "id": "647e7af92e38"
-    },
-    {
-      "venue": "Musée des Confluences",
-      "venue_slug": "musee-des-confluences",
-      "title": "Animal culte",
-      "subtitle": null,
-      "category": "exposition",
-      "date_start": "2026-12-21",
-      "date_end": "2027-08-15",
-      "time": null,
-      "url": "https://museedesconfluences.fr/expositions/expositions-temporaires/animal-culte",
-      "image": "https://museedesconfluences.fr/sites/default/files/styles/card_desktop_2x/public/uploads/2026-10/animal-culte_hor_sans-logo_v3_0.png",
-      "offsite_venue": null,
-      "id": "c7ed4829d129"
-    },
-    {
-      "venue": "Musée des Confluences",
-      "venue_slug": "musee-des-confluences",
-      "title": "Papillons",
-      "subtitle": "Nouvelle exposition !",
-      "category": "exposition",
-      "date_start": "2026-12-21",
-      "date_end": "2028-10-22",
-      "time": null,
-      "url": "https://museedesconfluences.fr/expositions/expositions-temporaires/papillons",
-      "image": "https://museedesconfluences.fr/sites/default/files/styles/card_desktop_2x/public/uploads/2026-12/sw-mdc_img_tetiere_expo_papillons_20261218.png",
-      "offsite_venue": null,
-      "id": "1168382f07f2"
-    },
-    {
-      "venue": "Au Rikiki",
-      "venue_slug": "au-rikiki",
-      "title": "Le Noël de Léo le petit robot",
-      "subtitle": null,
-      "category": "Théâtre",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "10:30",
-      "url": "https://www.petit-bulletin.fr/agenda-308080-le-no-l-de-l-o-le-petit-robot.html",
-      "image": null,
-      "offsite_venue": null,
-      "id": "d93addedee4a"
-    },
-    {
-      "venue": "Au Rikiki",
-      "venue_slug": "au-rikiki",
-      "title": "Martin et la voleuse de Noël",
-      "subtitle": null,
-      "category": "Théâtre",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "14:30",
-      "url": "https://www.petit-bulletin.fr/agenda-320220-martin-et-la-voleuse-de-no-l.html",
-      "image": null,
-      "offsite_venue": null,
-      "id": "923347a5efaa"
-    },
-    {
-      "venue": "Comédie Odéon",
-      "venue_slug": "comedie-odeon",
-      "title": "Au lit ! Demain c’est Noël !",
-      "subtitle": null,
-      "category": "spectacle jeune public",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "15:00",
-      "url": "https://www.comedieodeon.com/spectacle/au-lit-demain-cest-noel/",
-      "image": "https://www.comedieodeon.com/wp-content/uploads/2026/07/ALDN-Affiche_BD-768x1076.jpg",
-      "offsite_venue": null,
-      "id": "4276a4d88a18"
-    },
-    {
-      "venue": "Le Complexe café-théâtre",
-      "venue_slug": "le-complexe",
-      "title": "IMPRO'MINOTS",
-      "subtitle": null,
-      "category": "café-théâtre",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "15:30",
-      "url": "https://www.lecomplexelyon.com/programme/improminots/",
-      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/improminots.jpg",
-      "offsite_venue": null,
-      "id": "f39ec8f99b2f"
-    },
-    {
-      "venue": "Théâtre du Lyon",
-      "venue_slug": "theatre-du-lyon",
-      "title": "La pastorale des santons de Provence",
-      "subtitle": null,
-      "category": "Théâtre",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "15:30",
-      "url": "https://www.petit-bulletin.fr/agenda-320246-la-pastorale-des-santons-de-provence.html",
-      "image": null,
-      "offsite_venue": null,
-      "id": "f285f2eb1032"
-    },
-    {
-      "venue": "Improvidence",
-      "venue_slug": "improvidence",
-      "title": "The Art Of Proces",
-      "subtitle": null,
-      "category": "café-théâtre",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "19:30",
-      "url": "https://improvidence.mapado.com/event/855157-the-art-of-proces",
-      "image": "https://img.mapado.net/2026/9/29/6abbbe9515141-sarasolo-photo-erik-contreras-mencinger-1.jpeg_thumbs/600-600.jpeg",
-      "offsite_venue": null,
-      "id": "41aa689b6ff3"
-    },
-    {
-      "venue": "Big White",
-      "venue_slug": "big-white",
-      "title": "Big Comedy Club - Stand-up au chapeau tous les lundi",
-      "subtitle": null,
-      "category": "théâtre",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "20:00",
-      "url": "https://agenda.villemorte.fr/event/big-comedy-club-stand-up-au-chapeau-tous-les-lundi-14",
-      "image": "https://agenda.villemorte.fr/media/thumb/d91ed24231be344def011cc719322417.jpg",
-      "offsite_venue": null,
-      "id": "18bebb8da26b"
-    },
-    {
-      "venue": "Radiant-Bellevue",
-      "venue_slug": "radiant-bellevue",
-      "title": "Fabrice Luchini",
-      "subtitle": null,
-      "category": "théâtre",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "20:00",
-      "url": "https://radiant-bellevue.fr/spectacles/fabrice-luchini-3/",
-      "image": "https://radiant-bellevue.fr/wp-content/uploads/2025/04/Fabrice-Luchini-Hugo-Photo58-©StephanieGuertin-500x500.jpg",
-      "offsite_venue": null,
-      "id": "58910d345ccc"
-    },
-    {
-      "venue": "Au Rikiki",
-      "venue_slug": "au-rikiki",
-      "title": "La véritable fausse histoire de Jack l'Éventreur",
-      "subtitle": null,
-      "category": "Théâtre",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "20:30",
-      "url": "https://www.petit-bulletin.fr/agenda-313821-la-v-ritable-fausse-histoire-de-jack-l-ventreur.html",
-      "image": null,
-      "offsite_venue": null,
-      "id": "3e516e540ea1"
-    },
-    {
-      "venue": "Espace Gerson",
-      "venue_slug": "espace-gerson",
-      "title": "Emilie Chasles #2",
-      "subtitle": null,
-      "category": "café-théâtre",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "20:30",
-      "url": "https://espacegerson.mapado.com/event/853925-emilie-chasles-2",
-      "image": "https://img.mapado.net/2026/9/25/6ab68bf932ee4-emilie-chasles.png_thumbs/600-600.png",
-      "offsite_venue": null,
-      "id": "6d91b5b72fb8"
-    },
-    {
-      "venue": "Le Complexe café-théâtre",
-      "venue_slug": "le-complexe",
-      "title": "Un grand cri d'amour",
-      "subtitle": null,
-      "category": "café-théâtre",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "20:30",
-      "url": "https://www.lecomplexelyon.com/programme/un-grand-cri-damour/",
-      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/un-grand-cri-damour-540x800.jpg",
-      "offsite_venue": null,
-      "id": "d02382eab185"
-    },
-    {
-      "venue": "Le Complexe café-théâtre",
-      "venue_slug": "le-complexe",
-      "title": "\"À la fin il meurt\"",
-      "subtitle": null,
-      "category": "café-théâtre",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "20:30",
-      "url": "https://www.lecomplexelyon.com/programme/a-la-fin-il-meurt/",
-      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/11/a-la-fin-il-meurt-540x800.jpg",
-      "offsite_venue": null,
-      "id": "e22ddd31748d"
-    },
-    {
-      "venue": "Improvidence",
-      "venue_slug": "improvidence",
-      "title": "En plein coeur",
-      "subtitle": null,
-      "category": "café-théâtre",
-      "date_start": "2026-12-21",
-      "date_end": null,
-      "time": "21:00",
-      "url": "https://improvidence.mapado.com/event/881371-en-plein-coeur",
-      "image": "https://img.mapado.net/2026/12/9/6b192a822cc61-whatsapp-image-2026-12-04-at-16-18-32-1.jpeg_thumbs/600-600.jpeg",
-      "offsite_venue": null,
-      "id": "13bcfe0c6ff1"
-    },
-    {
       "venue": "Bourse du Travail",
       "venue_slug": "bourse-du-travail",
       "title": "Le Lac Des Cygnes - International Classical Ballet Of Ukraine - Tournée",
@@ -391,9 +125,79 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/karaoke-live-cherry-chap-concert-karaoke-avec-musiciens/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2026/04/22-1-4-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2026/04/22-1-4-768x960.png",
       "offsite_venue": null,
       "id": "4281b717f3c4"
+    },
+    {
+      "venue": "Musée des Beaux-Arts",
+      "venue_slug": "musee-des-beaux-arts",
+      "title": "Musée sentimental",
+      "subtitle": "André Breton, Daniel Spoerri, Joseph Cornell, Annette Messager, Marcel Duchamp, Ben…",
+      "category": "exposition",
+      "date_start": "2026-12-22",
+      "date_end": "2027-03-14",
+      "time": null,
+      "url": "https://www.mba-lyon.fr/fr/fiche-programmation/musee-sentimental",
+      "image": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/content/medias/images/2020-05/cornell-andromeda_ss-crop.jpg?itok=qrynuHoA",
+      "offsite_venue": null,
+      "id": "b49f6bbaa8bc"
+    },
+    {
+      "venue": "Musée des Confluences",
+      "venue_slug": "musee-des-confluences",
+      "title": "Corée du Nord",
+      "subtitle": "par Stéphan Gladieu",
+      "category": "exposition",
+      "date_start": "2026-12-22",
+      "date_end": "2028-01-02",
+      "time": null,
+      "url": "https://museedesconfluences.fr/expositions/expositions-temporaires/coree-du-nord-expo",
+      "image": "https://museedesconfluences.fr/sites/default/files/styles/card_desktop_2x/public/uploads/2025-06/une-expo-coree.png",
+      "offsite_venue": null,
+      "id": "27fdbf042427"
+    },
+    {
+      "venue": "Musée des Confluences",
+      "venue_slug": "musee-des-confluences",
+      "title": "Au Mali, quand les animaux dansent",
+      "subtitle": "Donation Sonia et Albert Loeb",
+      "category": "exposition",
+      "date_start": "2026-12-22",
+      "date_end": "2027-02-07",
+      "time": null,
+      "url": "https://museedesconfluences.fr/expositions/expositions-temporaires/au-mali",
+      "image": "https://museedesconfluences.fr/sites/default/files/styles/card_desktop_2x/public/uploads/2026-04/photo_exposition_mali-animaux-dansent_museedesconfluences2.jpg",
+      "offsite_venue": null,
+      "id": "50a1b9f33d91"
+    },
+    {
+      "venue": "Musée des Confluences",
+      "venue_slug": "musee-des-confluences",
+      "title": "Animal culte",
+      "subtitle": null,
+      "category": "exposition",
+      "date_start": "2026-12-22",
+      "date_end": "2027-08-15",
+      "time": null,
+      "url": "https://museedesconfluences.fr/expositions/expositions-temporaires/animal-culte",
+      "image": "https://museedesconfluences.fr/sites/default/files/styles/card_desktop_2x/public/uploads/2026-10/animal-culte_hor_sans-logo_v3_0.png",
+      "offsite_venue": null,
+      "id": "5449c71255bd"
+    },
+    {
+      "venue": "Musée des Confluences",
+      "venue_slug": "musee-des-confluences",
+      "title": "Papillons",
+      "subtitle": "Nouvelle exposition !",
+      "category": "exposition",
+      "date_start": "2026-12-22",
+      "date_end": "2028-10-22",
+      "time": null,
+      "url": "https://museedesconfluences.fr/expositions/expositions-temporaires/papillons",
+      "image": "https://museedesconfluences.fr/sites/default/files/styles/card_desktop_2x/public/uploads/2026-12/sw-mdc_img_tetiere_expo_papillons_20261218.png",
+      "offsite_venue": null,
+      "id": "8e828f34b9eb"
     },
     {
       "venue": "Au Rikiki",
@@ -578,20 +382,6 @@
       "id": "1970301c642f"
     },
     {
-      "venue": "Radiant-Bellevue",
-      "venue_slug": "radiant-bellevue",
-      "title": "Fabrice Luchini",
-      "subtitle": null,
-      "category": "théâtre",
-      "date_start": "2026-12-22",
-      "date_end": null,
-      "time": "20:00",
-      "url": "https://radiant-bellevue.fr/spectacles/fabrice-luchini-3/",
-      "image": "https://radiant-bellevue.fr/wp-content/uploads/2025/04/Fabrice-Luchini-Hugo-Photo58-©StephanieGuertin-500x500.jpg",
-      "offsite_venue": null,
-      "id": "a2b62383b630"
-    },
-    {
       "venue": "Au Rikiki",
       "venue_slug": "au-rikiki",
       "title": "La véritable fausse histoire de Jack l'Éventreur",
@@ -622,20 +412,6 @@
     {
       "venue": "Le Complexe café-théâtre",
       "venue_slug": "le-complexe",
-      "title": "LE COMPLEXE COMEDY CLUB - Un plateau d'humoristes !",
-      "subtitle": null,
-      "category": "café-théâtre",
-      "date_start": "2026-12-22",
-      "date_end": null,
-      "time": "20:30",
-      "url": "https://www.lecomplexelyon.com/programme/le-complexe-comedy-club-4-humoristes/",
-      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/complexe-comedy-club-540x800.jpg",
-      "offsite_venue": null,
-      "id": "4de028a261a0"
-    },
-    {
-      "venue": "Le Complexe café-théâtre",
-      "venue_slug": "le-complexe",
       "title": "Dessine-moi une impro !",
       "subtitle": null,
       "category": "café-théâtre",
@@ -646,6 +422,20 @@
       "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/dessine-moi-une-impro-540x800.jpg",
       "offsite_venue": null,
       "id": "a212c6a8d87d"
+    },
+    {
+      "venue": "Le Complexe café-théâtre",
+      "venue_slug": "le-complexe",
+      "title": "LE COMPLEXE COMEDY CLUB - Un plateau d'humoristes !",
+      "subtitle": null,
+      "category": "café-théâtre",
+      "date_start": "2026-12-22",
+      "date_end": null,
+      "time": "20:30",
+      "url": "https://www.lecomplexelyon.com/programme/le-complexe-comedy-club-4-humoristes/",
+      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/complexe-comedy-club-540x800.jpg",
+      "offsite_venue": null,
+      "id": "4de028a261a0"
     },
     {
       "venue": "Improvidence",
@@ -1014,20 +804,6 @@
     {
       "venue": "Le Complexe café-théâtre",
       "venue_slug": "le-complexe",
-      "title": "Bonne fête des mères",
-      "subtitle": null,
-      "category": "café-théâtre",
-      "date_start": "2026-12-24",
-      "date_end": null,
-      "time": "18:30",
-      "url": "https://www.lecomplexelyon.com/programme/bonne-fete-des-meres/",
-      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/bonne-fete-des-meres.jpg",
-      "offsite_venue": null,
-      "id": "bb5d384baf25"
-    },
-    {
-      "venue": "Le Complexe café-théâtre",
-      "venue_slug": "le-complexe",
       "title": "Sous le sapin les emmerdes !",
       "subtitle": null,
       "category": "café-théâtre",
@@ -1038,6 +814,20 @@
       "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/sous-le-sapin-les-emmerdes-540x800.jpg",
       "offsite_venue": null,
       "id": "3bb2fbf6c548"
+    },
+    {
+      "venue": "Le Complexe café-théâtre",
+      "venue_slug": "le-complexe",
+      "title": "Bonne fête des mères",
+      "subtitle": null,
+      "category": "café-théâtre",
+      "date_start": "2026-12-24",
+      "date_end": null,
+      "time": "18:30",
+      "url": "https://www.lecomplexelyon.com/programme/bonne-fete-des-meres/",
+      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/bonne-fete-des-meres.jpg",
+      "offsite_venue": null,
+      "id": "bb5d384baf25"
     },
     {
       "venue": "Improvidence",
@@ -1084,16 +874,16 @@
     {
       "venue": "Le Petit Salon",
       "venue_slug": "petit-salon",
-      "title": "THIS IS RAVE : SUNT, VTEK",
+      "title": "THIS IS RAVE : SUNT, P H OE N I X",
       "subtitle": null,
       "category": "club",
       "date_start": "2026-12-26",
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/this-is-rave-sunt-vtek",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2028-1797645604.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2028-1797904803.webp",
       "offsite_venue": null,
-      "id": "7038d11e90af"
+      "id": "38fb78d56af6"
     },
     {
       "venue": "Au Rikiki",
@@ -1600,6 +1390,20 @@
       "id": "d3d2723bc25d"
     },
     {
+      "venue": "Big White",
+      "venue_slug": "big-white",
+      "title": "Big Comedy Club - Stand-up au chapeau tous les lundi",
+      "subtitle": null,
+      "category": "théâtre",
+      "date_start": "2026-12-28",
+      "date_end": null,
+      "time": "20:00",
+      "url": "https://agenda.villemorte.fr/event/big-comedy-club-stand-up-au-chapeau-tous-les-lundi-15",
+      "image": "https://agenda.villemorte.fr/media/thumb/d91ed24231be344def011cc719322417.jpg",
+      "offsite_venue": null,
+      "id": "83bd97250ab0"
+    },
+    {
       "venue": "Célestins, théâtre de Lyon",
       "venue_slug": "celestins",
       "title": "COUP FATAL",
@@ -2004,6 +1808,20 @@
       "image": "https://www.bourse-du-travail.com/img/evenement/le-grand-soir-de-lannee--plateau-dhumoristes-pour-le-reveillon.jpg",
       "offsite_venue": null,
       "id": "516f7ea7a2fb"
+    },
+    {
+      "venue": "Le Petit Salon",
+      "venue_slug": "petit-salon",
+      "title": "THIS IS 2027 : OWENRUGA, NO2T & MORE",
+      "subtitle": null,
+      "category": "club",
+      "date_start": "2026-12-31",
+      "date_end": null,
+      "time": null,
+      "url": "https://shotgun.live/events/this-is-2027-owenruga-no2t-and-more",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2002-1797904803.webp",
+      "offsite_venue": null,
+      "id": "a7a8328c0276"
     },
     {
       "venue": "Au Rikiki",
@@ -2538,20 +2356,6 @@
       "id": "8737ce67a549"
     },
     {
-      "venue": "Le Petit Salon",
-      "venue_slug": "petit-salon",
-      "title": "THIS IS 2027 : OWENRUGA, NO2T & MORE",
-      "subtitle": null,
-      "category": "club",
-      "date_start": "2027-01-01",
-      "date_end": null,
-      "time": null,
-      "url": "https://shotgun.live/events/this-is-2027-owenruga-no2t-and-more",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2002-1797645604.webp",
-      "offsite_venue": null,
-      "id": "ad146bcdc9e4"
-    },
-    {
       "venue": "Au Rikiki",
       "venue_slug": "au-rikiki",
       "title": "Riquiquis",
@@ -2603,7 +2407,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/vinyl-bar-jukebox-live-soiree-vinyles-lyon/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/01/2-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/01/2-1-768x960.png",
       "offsite_venue": null,
       "id": "cbbb10ed9821"
     },
@@ -2617,7 +2421,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/this-is-rave-escuro-mauve-and-more",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2253-1797559206.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2253-1797904804.webp",
       "offsite_venue": null,
       "id": "a9d5be728dc9"
     },
@@ -2883,7 +2687,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/atelier-bingo-2027-lyon/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2026/08/3-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2026/08/3-1-768x960.png",
       "offsite_venue": null,
       "id": "c9b7fab452f0"
     },
@@ -2981,7 +2785,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/la-commune-comedy-club-lyon/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/06/4-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/06/4-1-768x960.png",
       "offsite_venue": null,
       "id": "d621f5dd9f40"
     },
@@ -3065,7 +2869,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/conference-histoire-art/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/12/5-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/12/5-1-768x960.png",
       "offsite_venue": null,
       "id": "1ccc92baf079"
     },
@@ -3086,16 +2890,16 @@
     {
       "venue": "Les Clameurs",
       "venue_slug": "les-clameurs",
-      "title": "STAND UP POLITIQUE",
+      "title": "Stand up politique",
       "subtitle": null,
       "category": "humour",
       "date_start": "2027-01-05",
       "date_end": null,
       "time": "20:00",
-      "url": "https://agenda.villemorte.fr/event/stand-up-politique-16",
+      "url": "https://agenda.villemorte.fr/event/stand-up-politique-15",
       "image": null,
       "offsite_venue": null,
-      "id": "e03996a24904"
+      "id": "acc73f3b7947"
     },
     {
       "venue": "Toï Toï le Zinc",
@@ -3177,7 +2981,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/quiz-drag-halloween-la-commune/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/11/6-2-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/11/6-2-768x960.png",
       "offsite_venue": null,
       "id": "f8b12db12431"
     },
@@ -3281,17 +3085,17 @@
     },
     {
       "venue": "Opéra national de Lyon",
-      "venue_slug": "amphitheatre-de-l-opera",
-      "title": "Concert du CNSMD",
-      "subtitle": null,
-      "category": "Classique et Lyrique",
+      "venue_slug": "opera-lyon",
+      "title": "Concerts du CNSMD",
+      "subtitle": "Etudiants et étudiantes du CNSMD de Lyon",
+      "category": "concert",
       "date_start": "2027-01-06",
       "date_end": null,
       "time": "18:30",
-      "url": "https://www.petit-bulletin.fr/agenda-320373-concert-du-cnsmd.html",
-      "image": null,
+      "url": "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/concerts-du-cnsmd-43",
+      "image": "https://api.opera-lyon.com/assets/q80-w634-c330x393/71f15a1a/concerts_cnsmd_c_hugosainterose_1160x1472px.jpg",
       "offsite_venue": null,
-      "id": "d2829016499c"
+      "id": "8b36a15588e7"
     },
     {
       "venue": "Boskop",
@@ -3331,7 +3135,7 @@
       "date_end": null,
       "time": "19:30",
       "url": "https://www.theatredescelestins.com/fr/programmation/2026-2027/grande-salle/mahabharata-une-histoire-de-la-violence",
-      "image": "https://www.theatredescelestins.com/assets/q75-w600/19450a14/mahabharata_christophe_raynaud_de_lage_14_.jpg",
+      "image": "https://www.theatredescelestins.com/assets/q75-w600/812223f5/mahabharata_christophe_raynaud_de_lage_1_.jpg",
       "offsite_venue": null,
       "id": "ff7a7a60cc69"
     },
@@ -3505,17 +3309,17 @@
     },
     {
       "venue": "Opéra national de Lyon",
-      "venue_slug": "amphitheatre-de-l-opera",
-      "title": "Concert du CNSMD",
-      "subtitle": null,
-      "category": "Classique et Lyrique",
+      "venue_slug": "opera-lyon",
+      "title": "Concerts du CNSMD",
+      "subtitle": "Etudiants et étudiantes du CNSMD de Lyon",
+      "category": "concert",
       "date_start": "2027-01-07",
       "date_end": null,
       "time": "12:30",
-      "url": "https://www.petit-bulletin.fr/agenda-320373-concert-du-cnsmd.html",
-      "image": null,
+      "url": "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/concerts-du-cnsmd-46",
+      "image": "https://api.opera-lyon.com/assets/q80-w634-c330x393/71f15a1a/concerts_cnsmd_c_hugosainterose_1160x1472px.jpg",
       "offsite_venue": null,
-      "id": "bcd68cf43a55"
+      "id": "a624d1e3975f"
     },
     {
       "venue": "Auditorium de Lyon",
@@ -3611,7 +3415,7 @@
       "date_end": null,
       "time": "19:30",
       "url": "https://www.theatredescelestins.com/fr/programmation/2026-2027/grande-salle/mahabharata-une-histoire-de-la-violence",
-      "image": "https://www.theatredescelestins.com/assets/q75-w600/19450a14/mahabharata_christophe_raynaud_de_lage_14_.jpg",
+      "image": "https://www.theatredescelestins.com/assets/q75-w600/812223f5/mahabharata_christophe_raynaud_de_lage_1_.jpg",
       "offsite_venue": null,
       "id": "48ea74a575b0"
     },
@@ -3765,7 +3569,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/philtre-amour-glace-soiree-drag-lyon/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/03/8-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/03/8-1-768x960.png",
       "offsite_venue": null,
       "id": "3d0b72917678"
     },
@@ -3779,7 +3583,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/2359-paracek-the-jakob-sister-jeff-bisous-and-more",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2428-1797645605.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2428-1797904804.webp",
       "offsite_venue": null,
       "id": "f1a23cbf6964"
     },
@@ -3905,7 +3709,7 @@
       "date_end": null,
       "time": "19:30",
       "url": "https://www.theatredescelestins.com/fr/programmation/2026-2027/grande-salle/mahabharata-une-histoire-de-la-violence",
-      "image": "https://www.theatredescelestins.com/assets/q75-w600/19450a14/mahabharata_christophe_raynaud_de_lage_14_.jpg",
+      "image": "https://www.theatredescelestins.com/assets/q75-w600/812223f5/mahabharata_christophe_raynaud_de_lage_1_.jpg",
       "offsite_venue": null,
       "id": "bafe0cdccfdd"
     },
@@ -3989,7 +3793,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/goldmen-concert-100-goldman",
-      "image": "https://www.htg.fr/storage/150195/conversions/2027-01-08-GOLDMEN-CONCERT-100-GOLDMAN-goldmen-carre-copi-20250411-144142-square.jpg",
+      "image": "https://www.htg.fr/storage/150381/conversions/2027-01-08-GOLDMEN-CONCERT-100-GOLDMAN-goldmen-carre-copi-20250411-144142-square.jpg",
       "offsite_venue": null,
       "id": "9cae03700f3c"
     },
@@ -4213,7 +4017,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/this-is-disco-vyktor-nova-and-more-4",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-2743-1797645605.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-2743-1797904805.webp",
       "offsite_venue": null,
       "id": "a8434c02c221"
     },
@@ -4367,7 +4171,7 @@
       "date_end": null,
       "time": "19:00",
       "url": "https://www.theatredescelestins.com/fr/programmation/2026-2027/grande-salle/mahabharata-une-histoire-de-la-violence",
-      "image": "https://www.theatredescelestins.com/assets/q75-w600/19450a14/mahabharata_christophe_raynaud_de_lage_14_.jpg",
+      "image": "https://www.theatredescelestins.com/assets/q75-w600/812223f5/mahabharata_christophe_raynaud_de_lage_1_.jpg",
       "offsite_venue": null,
       "id": "c74953be988d"
     },
@@ -4423,7 +4227,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/harry-potter-et-le-prince-de-sang-mele",
-      "image": "https://www.htg.fr/storage/150196/conversions/2027-01-09-HARRY-POTTER-ET-LE-PRINCE-DE-SANG-MELE-hp6-artwor-20260105-143104-square.jpg",
+      "image": "https://www.htg.fr/storage/150382/conversions/2027-01-09-HARRY-POTTER-ET-LE-PRINCE-DE-SANG-MELE-hp6-artwor-20260105-143104-square.jpg",
       "offsite_venue": null,
       "id": "91fd5b35b1a0"
     },
@@ -4605,7 +4409,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/pimp-my-vinyl/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/11/10-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/11/10-1-768x960.png",
       "offsite_venue": null,
       "id": "8b656d8b0648"
     },
@@ -4675,7 +4479,7 @@
       "date_end": null,
       "time": "16:00",
       "url": "https://www.theatredescelestins.com/fr/programmation/2026-2027/grande-salle/mahabharata-une-histoire-de-la-violence",
-      "image": "https://www.theatredescelestins.com/assets/q75-w600/19450a14/mahabharata_christophe_raynaud_de_lage_14_.jpg",
+      "image": "https://www.theatredescelestins.com/assets/q75-w600/812223f5/mahabharata_christophe_raynaud_de_lage_1_.jpg",
       "offsite_venue": null,
       "id": "6ae8d2188e07"
     },
@@ -4815,7 +4619,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/conference-participative-sortir-polarisation-societe-lyon/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2026/04/11-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2026/04/11-1-768x960.png",
       "offsite_venue": null,
       "id": "1ce41cd062c0"
     },
@@ -4885,7 +4689,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/workshop-ableton-la-commune/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/06/12-1-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/06/12-1-1-768x960.png",
       "offsite_venue": null,
       "id": "c14ed5ed0bf3"
     },
@@ -4969,7 +4773,7 @@
       "date_end": null,
       "time": "19:30",
       "url": "https://www.theatredescelestins.com/fr/programmation/2026-2027/grande-salle/mahabharata-une-histoire-de-la-violence",
-      "image": "https://www.theatredescelestins.com/assets/q75-w600/19450a14/mahabharata_christophe_raynaud_de_lage_14_.jpg",
+      "image": "https://www.theatredescelestins.com/assets/q75-w600/812223f5/mahabharata_christophe_raynaud_de_lage_1_.jpg",
       "offsite_venue": null,
       "id": "288577a9f3ef"
     },
@@ -5123,7 +4927,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/grand-defi-star-academy-la-commune/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/12/13-1-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/12/13-1-1-768x960.png",
       "offsite_venue": null,
       "id": "ae25bc82e645"
     },
@@ -5235,7 +5039,7 @@
       "date_end": null,
       "time": "19:30",
       "url": "https://www.theatredescelestins.com/fr/programmation/2026-2027/grande-salle/mahabharata-une-histoire-de-la-violence",
-      "image": "https://www.theatredescelestins.com/assets/q75-w600/19450a14/mahabharata_christophe_raynaud_de_lage_14_.jpg",
+      "image": "https://www.theatredescelestins.com/assets/q75-w600/812223f5/mahabharata_christophe_raynaud_de_lage_1_.jpg",
       "offsite_venue": null,
       "id": "b4a53fbc0eff"
     },
@@ -5319,7 +5123,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/one-night-of-queen-2",
-      "image": "https://www.htg.fr/storage/150197/conversions/2027-01-13-ONE-NIGHT-OF-QUEEN-onoq-1080-lyo-20250507-141114-square.jpg",
+      "image": "https://www.htg.fr/storage/150383/conversions/2027-01-13-ONE-NIGHT-OF-QUEEN-onoq-1080-lyo-20250507-141114-square.jpg",
       "offsite_venue": null,
       "id": "d36fa43e7d82"
     },
@@ -5473,7 +5277,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/tremplin-musical-24h-insa-lyon/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/02/14-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/02/14-1-768x960.png",
       "offsite_venue": null,
       "id": "f50a123765bf"
     },
@@ -5487,7 +5291,7 @@
       "date_end": null,
       "time": null,
       "url": "https://www.periscope-lyon.com/concerts/youssra-khechai-sylvain-durantet/",
-      "image": "https://www.periscope-lyon.com/wp-content/uploads/2026/11/20260113-Empreintes-WEB-c-JulieCherki-45-650x433.jpg",
+      "image": "https://www.periscope-lyon.com/wp-content/uploads/2026/11/20260113-Empreintes-WEB-c-JulieCherki-45-2-650x433.jpg",
       "offsite_venue": null,
       "id": "d7a6adc04ab6"
     },
@@ -5641,7 +5445,7 @@
       "date_end": null,
       "time": "19:30",
       "url": "https://www.theatredescelestins.com/fr/programmation/2026-2027/grande-salle/mahabharata-une-histoire-de-la-violence",
-      "image": "https://www.theatredescelestins.com/assets/q75-w600/19450a14/mahabharata_christophe_raynaud_de_lage_14_.jpg",
+      "image": "https://www.theatredescelestins.com/assets/q75-w600/812223f5/mahabharata_christophe_raynaud_de_lage_1_.jpg",
       "offsite_venue": null,
       "id": "14fb0ecd6e11"
     },
@@ -5756,20 +5560,6 @@
       "image": null,
       "offsite_venue": null,
       "id": "cb44f19cc81d"
-    },
-    {
-      "venue": "La Halle Tony Garnier",
-      "venue_slug": "halle-tony-garnier",
-      "title": "Les Chevaliers Du Fiel",
-      "subtitle": null,
-      "category": "spectacle",
-      "date_start": "2027-01-14",
-      "date_end": null,
-      "time": "20:00",
-      "url": "https://www.htg.fr/fr/programmation/les-chevaliers-du-fiel-2",
-      "image": "https://www.htg.fr/storage/150198/conversions/2027-01-14-LES-CHEVALIERS-DU-FIEL-header-event-carre-20260710-150605-square.jpg",
-      "offsite_venue": null,
-      "id": "5265d5dc149c"
     },
     {
       "venue": "TNP - Théâtre National Populaire",
@@ -5963,7 +5753,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/trax-club-kickheart/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/11/15-1-768x960.jpg",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/11/15-1-768x960.jpg",
       "offsite_venue": null,
       "id": "0fe96eea6205"
     },
@@ -5977,7 +5767,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/encore-davyboi-paralich-zadix-and-more",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2417-1797645606.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2417-1797904805.webp",
       "offsite_venue": null,
       "id": "c610c712368c"
     },
@@ -5994,20 +5784,6 @@
       "image": "https://www.auditorium-lyon.com/sites/default/files/styles/vignette_teaser_xl/public/upload/images/Azur_Asmar_c_2006_Nord-Ouest_Production-1920.jpg?h=59270fba&itok=wHBtPWgk",
       "offsite_venue": null,
       "id": "ded427d2344a"
-    },
-    {
-      "venue": "Cinéma Comoedia",
-      "venue_slug": "cinema-comoedia",
-      "title": "Mutoscope",
-      "subtitle": null,
-      "category": null,
-      "date_start": "2027-01-15",
-      "date_end": "2027-01-17",
-      "time": "19:00",
-      "url": "https://agenda.villemorte.fr/event/mutoscope-1",
-      "image": "https://agenda.villemorte.fr/media/thumb/01177cfaca5bc462c6896f65f7c43ea3.jpg",
-      "offsite_venue": null,
-      "id": "f0cde9ef6b7d"
     },
     {
       "venue": "Comédie Odéon",
@@ -6075,7 +5851,7 @@
       "date_end": null,
       "time": "19:30",
       "url": "https://www.theatredescelestins.com/fr/programmation/2026-2027/grande-salle/mahabharata-une-histoire-de-la-violence",
-      "image": "https://www.theatredescelestins.com/assets/q75-w600/19450a14/mahabharata_christophe_raynaud_de_lage_14_.jpg",
+      "image": "https://www.theatredescelestins.com/assets/q75-w600/812223f5/mahabharata_christophe_raynaud_de_lage_1_.jpg",
       "offsite_venue": null,
       "id": "640ba8d870f9"
     },
@@ -6136,6 +5912,20 @@
       "id": "480336298a62"
     },
     {
+      "venue": "Cinéma Comoedia",
+      "venue_slug": "cinema-comoedia",
+      "title": "Mutoscope",
+      "subtitle": null,
+      "category": null,
+      "date_start": "2027-01-15",
+      "date_end": "2027-01-17",
+      "time": "20:00",
+      "url": "https://agenda.villemorte.fr/event/mutoscope-1",
+      "image": "https://agenda.villemorte.fr/media/thumb/01177cfaca5bc462c6896f65f7c43ea3.jpg",
+      "offsite_venue": null,
+      "id": "90825aac41a7"
+    },
+    {
       "venue": "Célestins, théâtre de Lyon",
       "venue_slug": "celestins",
       "title": "Rumba",
@@ -6187,7 +5977,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/la-soiree-drolement-bien",
-      "image": "https://www.htg.fr/storage/150199/conversions/2027-01-15-LA-SOIREE-DROLEMENT-BIEN-droleb-carre-769-500x500-20261120-091821-square.jpg",
+      "image": "https://www.htg.fr/storage/150385/conversions/2027-01-15-LA-SOIREE-DROLEMENT-BIEN-droleb-carre-769-500x500-20261120-091821-square.jpg",
       "offsite_venue": null,
       "id": "7b7b260927be"
     },
@@ -6509,7 +6299,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/this-is-rave-eder-krn-and-more",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2419-1797645606.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2419-1797904806.webp",
       "offsite_venue": null,
       "id": "0bf3e07e3b14"
     },
@@ -6579,7 +6369,7 @@
       "date_end": null,
       "time": "15:00",
       "url": "https://www.htg.fr/fr/programmation/lion-le-roi-est-de-retour",
-      "image": "https://www.htg.fr/storage/150200/conversions/2027-01-16-LION-LE-ROI-EST-DE-RETOUR-lion-1080x1080-copie-20260409-104932-square.jpg",
+      "image": "https://www.htg.fr/storage/150386/conversions/2027-01-16-LION-LE-ROI-EST-DE-RETOUR-lion-1080x1080-copie-20260409-104932-square.jpg",
       "offsite_venue": null,
       "id": "91d9dd9e0953"
     },
@@ -6775,7 +6565,7 @@
       "date_end": null,
       "time": "19:00",
       "url": "https://www.theatredescelestins.com/fr/programmation/2026-2027/grande-salle/mahabharata-une-histoire-de-la-violence",
-      "image": "https://www.theatredescelestins.com/assets/q75-w600/19450a14/mahabharata_christophe_raynaud_de_lage_14_.jpg",
+      "image": "https://www.theatredescelestins.com/assets/q75-w600/812223f5/mahabharata_christophe_raynaud_de_lage_1_.jpg",
       "offsite_venue": null,
       "id": "761d70c4ec58"
     },
@@ -6999,7 +6789,7 @@
       "date_end": null,
       "time": "20:30",
       "url": "https://www.htg.fr/fr/programmation/olivier-de-benoist",
-      "image": "https://www.htg.fr/storage/150201/conversions/2027-01-16-OLIVIER-DE-BENOIST-odb-ledroitaubonheur-tournee-carre-copi-20260423-100914-square.jpg",
+      "image": "https://www.htg.fr/storage/150387/conversions/2027-01-16-OLIVIER-DE-BENOIST-odb-ledroitaubonheur-tournee-carre-copi-20260423-100914-square.jpg",
       "offsite_venue": null,
       "id": "da6add811841"
     },
@@ -7167,7 +6957,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/atelier-customisation-cadre-polaroid-lyon/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/08/1080x1350_JANVIER-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/08/1080x1350_JANVIER-768x960.png",
       "offsite_venue": null,
       "id": "b41b9fb8c36a"
     },
@@ -7377,7 +7167,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/happy-hour-la-commune/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/08/18-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/08/18-1-768x960.png",
       "offsite_venue": null,
       "id": "472557ebaf09"
     },
@@ -7517,7 +7307,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/phonograffiti-6/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/06/19-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/06/19-1-768x960.png",
       "offsite_venue": null,
       "id": "e55cd9ccf4e6"
     },
@@ -7685,7 +7475,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/clement-viktorovitch",
-      "image": "https://www.htg.fr/storage/150202/conversions/2027-01-19-CLEMENT-VIKTOROVITCH-cviktor-carre-lyo-20260417-103157-square.jpg",
+      "image": "https://www.htg.fr/storage/150388/conversions/2027-01-19-CLEMENT-VIKTOROVITCH-cviktor-carre-lyo-20260417-103157-square.jpg",
       "offsite_venue": null,
       "id": "bba5ebee3dbe"
     },
@@ -7788,6 +7578,20 @@
       "id": "cb5538767567"
     },
     {
+      "venue": "La Commune",
+      "venue_slug": "la-commune",
+      "title": "Salsa et Bachata",
+      "subtitle": null,
+      "category": "danse",
+      "date_start": "2027-01-20",
+      "date_end": null,
+      "time": null,
+      "url": "https://lacommune.co/event/salsa-bachata-lyon/",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/11/20-1-768x960.png",
+      "offsite_venue": null,
+      "id": "88c1dfb9e91d"
+    },
+    {
       "venue": "Le Périscope",
       "venue_slug": "periscope",
       "title": "Living Pseudographics + Tutoriel + Mélinite",
@@ -7797,7 +7601,7 @@
       "date_end": null,
       "time": null,
       "url": "https://www.periscope-lyon.com/concerts/living-pseudographics-tutoriel-melinite/",
-      "image": "https://www.periscope-lyon.com/wp-content/uploads/2026/12/living_pseudographics-scaled-e1796205443852-650x433.jpg",
+      "image": "https://www.periscope-lyon.com/wp-content/uploads/2026/12/living_pseudographics-2-650x433.jpg",
       "offsite_venue": null,
       "id": "732e63cf7c21"
     },
@@ -8094,6 +7898,20 @@
       "image": "https://www.periscope-lyon.com/wp-content/uploads/2026/11/Copie-de-DSC07307-copie-e1793893569851-650x434.jpg",
       "offsite_venue": null,
       "id": "48466232e8f6"
+    },
+    {
+      "venue": "La Commune",
+      "venue_slug": "la-commune",
+      "title": "Happy Children",
+      "subtitle": null,
+      "category": "dj set",
+      "date_start": "2027-01-21",
+      "date_end": null,
+      "time": null,
+      "url": "https://lacommune.co/event/happy-children-melopee-records-soiree-electro-lyon/",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2026/06/21-1-768x960.png",
+      "offsite_venue": null,
+      "id": "9d0749a7b9a2"
     },
     {
       "venue": "Opéra national de Lyon",
@@ -8413,7 +8231,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/la-bigoonerie-soiree-club-madeen-bigoon-lyon/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/05/22-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/05/22-1-768x960.png",
       "offsite_venue": null,
       "id": "b5bae8457a97"
     },
@@ -8427,7 +8245,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/juicy-eargasm-god-lola-cerise-area-one-an-more",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-3414-1797645606.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-3414-1797904806.webp",
       "offsite_venue": null,
       "id": "12012ac6a48c"
     },
@@ -8861,7 +8679,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/market-la-tu-sap-friperie-ephemere-lyon/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/07/1080x1350_JANVIER-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/07/1080x1350_JANVIER-768x960.png",
       "offsite_venue": null,
       "id": "018359d36e69"
     },
@@ -8875,7 +8693,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/this-is-rave-papa-sucre-mc-jul-and-more",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2616-1797559207.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/11/shotgun-cover-2616-1797904806.webp",
       "offsite_venue": null,
       "id": "c64fc7fa4642"
     },
@@ -9379,7 +9197,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/market-la-tu-sap/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/07/1080x1350_JANVIER-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/07/1080x1350_JANVIER-768x960.png",
       "offsite_venue": null,
       "id": "a73a6d9a7fbb"
     },
@@ -9561,7 +9379,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/yoga-solidaire-lyon/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2026/02/25-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2026/02/25-1-768x960.png",
       "offsite_venue": null,
       "id": "4be59a24a0de"
     },
@@ -9631,7 +9449,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/piano-bar-lyon/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/11/26-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/11/26-1-768x960.png",
       "offsite_venue": null,
       "id": "db7eefcb6b5c"
     },
@@ -9911,7 +9729,7 @@
       "date_end": null,
       "time": "17:30",
       "url": "https://www.htg.fr/fr/programmation/disney-sur-glace-le-voyage-enchante-2",
-      "image": "https://www.htg.fr/storage/150203/conversions/2027-01-27-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-160137-square.jpg",
+      "image": "https://www.htg.fr/storage/150389/conversions/2027-01-27-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-160137-square.jpg",
       "offsite_venue": null,
       "id": "4595c3a3c14a"
     },
@@ -10499,7 +10317,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/house-party/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2026/01/1080x1350_JANVIER-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2026/01/1080x1350_JANVIER-768x960.png",
       "offsite_venue": null,
       "id": "88c3e1a16c16"
     },
@@ -10513,7 +10331,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/monochromi-cera-khin-botl-night-owl-dsprnc-and-more",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-3104-1797559208.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-3104-1797904807.webp",
       "offsite_venue": null,
       "id": "a4b916c27bdf"
     },
@@ -10583,7 +10401,7 @@
       "date_end": null,
       "time": "19:30",
       "url": "https://www.htg.fr/fr/programmation/disney-sur-glace-le-voyage-enchante-3",
-      "image": "https://www.htg.fr/storage/150204/conversions/2027-01-29-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-160502-square.jpg",
+      "image": "https://www.htg.fr/storage/150390/conversions/2027-01-29-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-160502-square.jpg",
       "offsite_venue": null,
       "id": "2ebfe953dfc1"
     },
@@ -10905,7 +10723,7 @@
       "date_end": null,
       "time": null,
       "url": "https://lacommune.co/event/make-and-meet-apres-midi-creative-diy-lyon/",
-      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-e7663d3/lacommune.co/wp-content/uploads/2025/02/30-1-1-768x960.png",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/02/30-1-1-768x960.png",
       "offsite_venue": null,
       "id": "4378a775010a"
     },
@@ -10919,7 +10737,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/then-greggio-tome-evy-joy-and-more",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-3350-1797559208.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-3350-1797818406.webp",
       "offsite_venue": null,
       "id": "82dc6a1e46de"
     },
@@ -10989,7 +10807,7 @@
       "date_end": null,
       "time": "10:15",
       "url": "https://www.htg.fr/fr/programmation/disney-sur-glace-le-voyage-enchante-4",
-      "image": "https://www.htg.fr/storage/150205/conversions/2027-01-30-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-160802-square.jpg",
+      "image": "https://www.htg.fr/storage/150391/conversions/2027-01-30-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-160802-square.jpg",
       "offsite_venue": null,
       "id": "960700e6646d"
     },
@@ -11059,7 +10877,7 @@
       "date_end": null,
       "time": "14:00",
       "url": "https://www.htg.fr/fr/programmation/disney-sur-glace-le-voyage-enchante-5",
-      "image": "https://www.htg.fr/storage/150206/conversions/2027-01-30-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-160958-square.jpg",
+      "image": "https://www.htg.fr/storage/150392/conversions/2027-01-30-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-160958-square.jpg",
       "offsite_venue": null,
       "id": "7e76c60d891c"
     },
@@ -11185,7 +11003,7 @@
       "date_end": null,
       "time": "17:30",
       "url": "https://www.htg.fr/fr/programmation/disney-sur-glace-le-voyage-enchante-6",
-      "image": "https://www.htg.fr/storage/150207/conversions/2027-01-30-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-161133-square.jpg",
+      "image": "https://www.htg.fr/storage/150393/conversions/2027-01-30-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-161133-square.jpg",
       "offsite_venue": null,
       "id": "3693d238ea58"
     },
@@ -11540,6 +11358,20 @@
       "id": "69550a4c73b8"
     },
     {
+      "venue": "La Commune",
+      "venue_slug": "la-commune",
+      "title": "Bingo Drag",
+      "subtitle": null,
+      "category": "drag",
+      "date_start": "2027-01-31",
+      "date_end": null,
+      "time": null,
+      "url": "https://lacommune.co/event/bingo-drag-lyon/",
+      "image": "https://cdn-ilchkjh.nitrocdn.com/gohSAQIvPXRxVnCrOMzXdhxFQyClcfyS/assets/images/optimized/rev-fd627df/lacommune.co/wp-content/uploads/2025/12/31-1-768x960.png",
+      "offsite_venue": null,
+      "id": "46f7951a146a"
+    },
+    {
       "venue": "La Rayonne",
       "venue_slug": "la-rayonne",
       "title": "VINYL POP MARKET #9",
@@ -11577,7 +11409,7 @@
       "date_end": null,
       "time": "10:15",
       "url": "https://www.htg.fr/fr/programmation/disney-sur-glace-le-voyage-enchante-7",
-      "image": "https://www.htg.fr/storage/150208/conversions/2027-01-31-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-161311-square.jpg",
+      "image": "https://www.htg.fr/storage/150394/conversions/2027-01-31-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-161311-square.jpg",
       "offsite_venue": null,
       "id": "9b8c4c1badaf"
     },
@@ -11605,7 +11437,7 @@
       "date_end": null,
       "time": "14:00",
       "url": "https://www.htg.fr/fr/programmation/disney-sur-glace-le-voyage-enchante-8",
-      "image": "https://www.htg.fr/storage/150209/conversions/2027-01-31-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-161449-square.jpg",
+      "image": "https://www.htg.fr/storage/150395/conversions/2027-01-31-DISNEY-SUR-GLACE-LE-VOYAGE-ENCHANTE-d36-lyon-1080x108-20260424-161449-square.jpg",
       "offsite_venue": null,
       "id": "b56d26a893dd"
     },
@@ -11913,7 +11745,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/forever-tribute-to-michael-jackson",
-      "image": "https://www.htg.fr/storage/150210/conversions/2027-02-02-FOREVER-TRIBUTE-MICHAEL-JACKSON-forever-carre-lyo-20250828-084343-square.jpg",
+      "image": "https://www.htg.fr/storage/150396/conversions/2027-02-02-FOREVER-TRIBUTE-MICHAEL-JACKSON-forever-carre-lyo-20250828-084343-square.jpg",
       "offsite_venue": null,
       "id": "e0e286eea7c5"
     },
@@ -12613,7 +12445,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/this-is-rave-y2k-edition-dj-salle-defaite-bst-and-more",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-2764-1797386409.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-2764-1797861605.webp",
       "offsite_venue": null,
       "id": "44e23f37d338"
     },
@@ -12977,7 +12809,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/2359-vendex-coil-kickheart-meya",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-2959-1797645607.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-2959-1797904808.webp",
       "offsite_venue": null,
       "id": "ae330cd4ca7e"
     },
@@ -13019,7 +12851,7 @@
       "date_end": null,
       "time": "15:00",
       "url": "https://www.htg.fr/fr/programmation/aldebert-3",
-      "image": "https://www.htg.fr/storage/150211/conversions/2027-02-06-1.-ALDEBERT-LDC-carre-lyon-copie-20260121-150153-square.jpg",
+      "image": "https://www.htg.fr/storage/150397/conversions/2027-02-06-1.-ALDEBERT-LDC-carre-lyon-copie-20260121-150153-square.jpg",
       "offsite_venue": null,
       "id": "21397db5a6f9"
     },
@@ -13276,6 +13108,20 @@
       "id": "b523fc2fb655"
     },
     {
+      "venue": "Grrrnd Zero",
+      "venue_slug": "grrrnd-zero",
+      "title": "La nuix",
+      "subtitle": null,
+      "category": "musique",
+      "date_start": "2027-02-06",
+      "date_end": null,
+      "time": "20:00",
+      "url": "https://agenda.villemorte.fr/event/la-nuix",
+      "image": null,
+      "offsite_venue": null,
+      "id": "c0dc4521b5e2"
+    },
+    {
       "venue": "Le Complexe café-théâtre",
       "venue_slug": "le-complexe",
       "title": "LE COMPLEXE COMEDY CLUB - Un plateau d'humoristes !",
@@ -13523,7 +13369,7 @@
       "date_end": null,
       "time": "18:00",
       "url": "https://www.htg.fr/fr/programmation/the-music-of-square-enix",
-      "image": "https://www.htg.fr/storage/150212/conversions/2027-02-07-SQUARE-ENIX-kv-3000x3000-lyo-20251205-091514-square.jpg",
+      "image": "https://www.htg.fr/storage/150398/conversions/2027-02-07-SQUARE-ENIX-kv-3000x3000-lyo-20251205-091514-square.jpg",
       "offsite_venue": null,
       "id": "18287b744766"
     },
@@ -14027,7 +13873,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/nawell-madani",
-      "image": "https://www.htg.fr/storage/150213/conversions/2027-02-10-NAWELL-MADANI-carre-9568-u-20260127-113850-square.jpg",
+      "image": "https://www.htg.fr/storage/150399/conversions/2027-02-10-NAWELL-MADANI-carre-9568-u-20260127-113850-square.jpg",
       "offsite_venue": null,
       "id": "1e43f410343a"
     },
@@ -14606,6 +14452,20 @@
       "id": "c3dd7622dcaf"
     },
     {
+      "venue": "Grrrnd Zero",
+      "venue_slug": "grrrnd-zero",
+      "title": "Courts expépunk de Yves-Marie Mahé + Medianoche + Le Renard + Michaël Grébil Liberg",
+      "subtitle": null,
+      "category": "musique",
+      "date_start": "2027-02-12",
+      "date_end": null,
+      "time": "20:00",
+      "url": "https://agenda.villemorte.fr/event/courts-expepunk-de-yves-marie-mahe-medianoche-le-renard-michael-grebil-liberg",
+      "image": null,
+      "offsite_venue": null,
+      "id": "7091b9152e48"
+    },
+    {
       "venue": "Le Complexe café-théâtre",
       "venue_slug": "le-complexe",
       "title": "Faites l'apéro pas la guerre",
@@ -14741,7 +14601,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/this-is-hit-machine-no2t-vyktor-nova-and-more-4",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-3327-1797386410.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/12/shotgun-cover-3327-1797856697.webp",
       "offsite_venue": null,
       "id": "7885334ef25b"
     },
@@ -15049,7 +14909,7 @@
       "date_end": null,
       "time": "21:30",
       "url": "https://www.htg.fr/fr/programmation/teletech-3",
-      "image": "https://www.htg.fr/storage/150214/conversions/2027-02-13-TELETECH-2027-02-13-teletech-lyon-square-20261002-152202-square.jpg",
+      "image": "https://www.htg.fr/storage/150400/conversions/2027-02-13-TELETECH-2027-02-13-teletech-lyon-square-20261002-152202-square.jpg",
       "offsite_venue": null,
       "id": "f188d50f5fa9"
     },
@@ -15819,7 +15679,7 @@
       "date_end": null,
       "time": "19:30",
       "url": "https://www.htg.fr/fr/programmation/holiday-on-ice-cinema-of-dreams",
-      "image": "https://www.htg.fr/storage/150215/conversions/2027-02-19-HOLIDAY-ON-ICE-CINEMA-OF-DREAMS-02-1080x1080-hoi-cod-lyo-20260311-145844-square.jpg",
+      "image": "https://www.htg.fr/storage/150401/conversions/2027-02-19-HOLIDAY-ON-ICE-CINEMA-OF-DREAMS-02-1080x1080-hoi-cod-lyo-20260311-145844-square.jpg",
       "offsite_venue": null,
       "id": "2352ed756750"
     },
@@ -15959,7 +15819,7 @@
       "date_end": null,
       "time": "14:00",
       "url": "https://www.htg.fr/fr/programmation/holiday-on-ice-cinema-of-dreams-2",
-      "image": "https://www.htg.fr/storage/150216/conversions/2027-02-20-HOLIDAY-ON-ICE-CINEMA-OF-DREAMS-02-1080x1080-hoi-cod-lyo-20260311-150100-square.jpg",
+      "image": "https://www.htg.fr/storage/150402/conversions/2027-02-20-HOLIDAY-ON-ICE-CINEMA-OF-DREAMS-02-1080x1080-hoi-cod-lyo-20260311-150100-square.jpg",
       "offsite_venue": null,
       "id": "b2618ecfeaa6"
     },
@@ -16015,7 +15875,7 @@
       "date_end": null,
       "time": "17:30",
       "url": "https://www.htg.fr/fr/programmation/holiday-on-ice-cinema-of-dreams-3",
-      "image": "https://www.htg.fr/storage/150217/conversions/2027-02-20-HOLIDAY-ON-ICE-CINEMA-OF-DREAMS-02-1080x1080-hoi-cod-lyo-20260311-150224-square.jpg",
+      "image": "https://www.htg.fr/storage/150403/conversions/2027-02-20-HOLIDAY-ON-ICE-CINEMA-OF-DREAMS-02-1080x1080-hoi-cod-lyo-20260311-150224-square.jpg",
       "offsite_venue": null,
       "id": "9b73f68acc52"
     },
@@ -16116,6 +15976,20 @@
       "image": "https://agendarts.wordpress.com/wp-content/uploads/2026/11/jeremie-mignotte_v.chochon2big.jpg?w=1024",
       "offsite_venue": null,
       "id": "95fc4dff6c26"
+    },
+    {
+      "venue": "Grrrnd Zero",
+      "venue_slug": "grrrnd-zero",
+      "title": "Balladur + Générique Mardi + Amlou",
+      "subtitle": null,
+      "category": "musique",
+      "date_start": "2027-02-20",
+      "date_end": null,
+      "time": "20:00",
+      "url": "https://agenda.villemorte.fr/event/balladur-generique-mardi-amlou",
+      "image": null,
+      "offsite_venue": null,
+      "id": "1d57ad5d42a2"
     },
     {
       "venue": "Le Complexe café-théâtre",
@@ -16225,7 +16099,7 @@
       "date_end": null,
       "time": "13:00",
       "url": "https://www.htg.fr/fr/programmation/holiday-on-ice-cinema-of-dreams-4",
-      "image": "https://www.htg.fr/storage/150218/conversions/2027-02-21-HOLIDAY-ON-ICE-CINEMA-OF-DREAMS-02-1080x1080-hoi-cod-lyo-20260311-150331-square.jpg",
+      "image": "https://www.htg.fr/storage/150404/conversions/2027-02-21-HOLIDAY-ON-ICE-CINEMA-OF-DREAMS-02-1080x1080-hoi-cod-lyo-20260311-150331-square.jpg",
       "offsite_venue": null,
       "id": "f6ae54e9ebe7"
     },
@@ -16281,7 +16155,7 @@
       "date_end": null,
       "time": "16:30",
       "url": "https://www.htg.fr/fr/programmation/holiday-on-ice-cinema-of-dreams-5",
-      "image": "https://www.htg.fr/storage/150219/conversions/2027-02-21-HOLIDAY-ON-ICE-CINEMA-OF-DREAMS-02-1080x1080-hoi-cod-lyo-20260311-150434-square.jpg",
+      "image": "https://www.htg.fr/storage/150405/conversions/2027-02-21-HOLIDAY-ON-ICE-CINEMA-OF-DREAMS-02-1080x1080-hoi-cod-lyo-20260311-150434-square.jpg",
       "offsite_venue": null,
       "id": "9333db6e2bca"
     },
@@ -16592,6 +16466,20 @@
       "image": "https://img.mapado.net/2024/10/11/6708ec4423da3-vignette-elle.jpeg_thumbs/600-600.jpeg",
       "offsite_venue": null,
       "id": "36cd86117c58"
+    },
+    {
+      "venue": "Grrrnd Zero",
+      "venue_slug": "grrrnd-zero",
+      "title": "Bitume + Truck Lips",
+      "subtitle": null,
+      "category": "musique",
+      "date_start": "2027-02-24",
+      "date_end": null,
+      "time": "20:00",
+      "url": "https://agenda.villemorte.fr/event/bitume-truck-lips",
+      "image": null,
+      "offsite_venue": null,
+      "id": "a780eee8e479"
     },
     {
       "venue": "La Rayonne",
@@ -16911,7 +16799,7 @@
       "date_end": null,
       "time": "11:00",
       "url": "https://www.htg.fr/fr/programmation/rencontres-primevere",
-      "image": "https://www.htg.fr/storage/150220/conversions/2027-02-26-RENCONTRES-PRIMEVERE-2027-affiche-rs-1080x108-20261130-160114-square.jpg",
+      "image": "https://www.htg.fr/storage/150406/conversions/2027-02-26-RENCONTRES-PRIMEVERE-2027-affiche-rs-1080x108-20261130-160114-square.jpg",
       "offsite_venue": null,
       "id": "b456bf61f9e3"
     },
@@ -17012,6 +16900,20 @@
       "image": "https://agendarts.wordpress.com/wp-content/uploads/2026/11/samantha-et-mikael.png?w=1024",
       "offsite_venue": null,
       "id": "c231caeb3220"
+    },
+    {
+      "venue": "Grrrnd Zero",
+      "venue_slug": "grrrnd-zero",
+      "title": "Devon Rexi + Nora Sigue + Refus d'obtempérer + Daya",
+      "subtitle": null,
+      "category": "musique",
+      "date_start": "2027-02-26",
+      "date_end": null,
+      "time": "20:00",
+      "url": "https://agenda.villemorte.fr/event/devon-rexi-nora-sigue-refus-dobtemperer-daya",
+      "image": null,
+      "offsite_venue": null,
+      "id": "2d40610ff623"
     },
     {
       "venue": "Le Complexe café-théâtre",
@@ -17121,7 +17023,7 @@
       "date_end": null,
       "time": "10:00",
       "url": "https://www.htg.fr/fr/programmation/rencontres-primevere-2",
-      "image": "https://www.htg.fr/storage/150221/conversions/2027-02-27-RENCONTRES-PRIMEVERE-2027-affiche-rs-1080x108-20261130-160302-square.jpg",
+      "image": "https://www.htg.fr/storage/150407/conversions/2027-02-27-RENCONTRES-PRIMEVERE-2027-affiche-rs-1080x108-20261130-160302-square.jpg",
       "offsite_venue": null,
       "id": "ed5c21143232"
     },
@@ -17345,7 +17247,7 @@
       "date_end": null,
       "time": "10:00",
       "url": "https://www.htg.fr/fr/programmation/rencontres-primevere-3",
-      "image": "https://www.htg.fr/storage/150222/conversions/2027-02-28-RENCONTRES-PRIMEVERE-2027-affiche-rs-1080x108-20261130-160357-square.jpg",
+      "image": "https://www.htg.fr/storage/150408/conversions/2027-02-28-RENCONTRES-PRIMEVERE-2027-affiche-rs-1080x108-20261130-160357-square.jpg",
       "offsite_venue": null,
       "id": "295287223c17"
     },
@@ -17376,6 +17278,20 @@
       "image": "https://radiant-bellevue.fr/wp-content/uploads/2026/04/leon-500x500.jpg",
       "offsite_venue": null,
       "id": "9a7aae63523b"
+    },
+    {
+      "venue": "Grrrnd Zero",
+      "venue_slug": "grrrnd-zero",
+      "title": "Mòr + Mandibula",
+      "subtitle": null,
+      "category": "musique",
+      "date_start": "2027-02-28",
+      "date_end": null,
+      "time": "20:00",
+      "url": "https://agenda.villemorte.fr/event/mor-mandibula",
+      "image": null,
+      "offsite_venue": null,
+      "id": "f110bd7cb8e0"
     },
     {
       "venue": "La Rayonne",
@@ -18283,7 +18199,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/marine",
-      "image": "https://www.htg.fr/storage/150223/conversions/2027-03-05-MARINE-marine-tournee-2026-carr-20251218-093105-square.jpg",
+      "image": "https://www.htg.fr/storage/150409/conversions/2027-03-05-MARINE-marine-tournee-2026-carr-20251218-093105-square.jpg",
       "offsite_venue": null,
       "id": "74b78cf742fb"
     },
@@ -18745,7 +18661,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/les-annees-80-2",
-      "image": "https://www.htg.fr/storage/150224/conversions/2027-03-06-LES-ANNEES-80-la80-carre-lyo-20251212-115951-square.jpg",
+      "image": "https://www.htg.fr/storage/150410/conversions/2027-03-06-LES-ANNEES-80-la80-carre-lyo-20251212-115951-square.jpg",
       "offsite_venue": null,
       "id": "a094e7839744"
     },
@@ -19730,6 +19646,20 @@
       "id": "a85a4b384be7"
     },
     {
+      "venue": "Le Complexe café-théâtre",
+      "venue_slug": "le-complexe",
+      "title": "\"Surbooking\"",
+      "subtitle": null,
+      "category": "café-théâtre",
+      "date_start": "2027-03-11",
+      "date_end": null,
+      "time": "20:30",
+      "url": "https://www.lecomplexelyon.com/programme/surbooking/",
+      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/surbooking-540x800.jpg",
+      "offsite_venue": null,
+      "id": "8dcefcd0297a"
+    },
+    {
       "venue": "Maison de la Danse",
       "venue_slug": "maison-de-la-danse",
       "title": "Piracema / Parabelo",
@@ -19980,6 +19910,20 @@
       "image": "https://www.lecomplexelyon.com/wp-content/uploads/2026/07/madame-meuf-540x800.jpeg",
       "offsite_venue": null,
       "id": "ca57085f63a1"
+    },
+    {
+      "venue": "Le Complexe café-théâtre",
+      "venue_slug": "le-complexe",
+      "title": "\"Surbooking\"",
+      "subtitle": null,
+      "category": "café-théâtre",
+      "date_start": "2027-03-12",
+      "date_end": null,
+      "time": "20:00",
+      "url": "https://www.lecomplexelyon.com/programme/surbooking/",
+      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/surbooking-540x800.jpg",
+      "offsite_venue": null,
+      "id": "4d4c354ecce5"
     },
     {
       "venue": "Marché Gare",
@@ -20344,6 +20288,20 @@
       "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/complexe-comedy-club-540x800.jpg",
       "offsite_venue": null,
       "id": "0b15b47af03b"
+    },
+    {
+      "venue": "Le Complexe café-théâtre",
+      "venue_slug": "le-complexe",
+      "title": "\"Surbooking\"",
+      "subtitle": null,
+      "category": "café-théâtre",
+      "date_start": "2027-03-13",
+      "date_end": null,
+      "time": "20:00",
+      "url": "https://www.lecomplexelyon.com/programme/surbooking/",
+      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/surbooking-540x800.jpg",
+      "offsite_venue": null,
+      "id": "0b9e111743e5"
     },
     {
       "venue": "Marché Gare",
@@ -20803,7 +20761,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/bernard-lavilliers",
-      "image": "https://www.htg.fr/storage/150225/conversions/2027-03-17-BERNARD-LAVILLIERS-b.-lavilliers-carre-ldc-copie-20260915-164104-square.jpg",
+      "image": "https://www.htg.fr/storage/150411/conversions/2027-03-17-BERNARD-LAVILLIERS-b.-lavilliers-carre-ldc-copie-20260915-164104-square.jpg",
       "offsite_venue": null,
       "id": "66b581d45da6"
     },
@@ -21391,7 +21349,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/michele-laroque-kad-merad-l-age-bete",
-      "image": "https://www.htg.fr/storage/150226/conversions/2027-03-19-MICHELE-LAROQUE-KAD-MERAD-L-AGE-BETE-lagebete-ecommerce-1080x108-20251017-104323-square.jpg",
+      "image": "https://www.htg.fr/storage/150412/conversions/2027-03-19-MICHELE-LAROQUE-KAD-MERAD-L-AGE-BETE-lagebete-ecommerce-1080x108-20251017-104323-square.jpg",
       "offsite_venue": null,
       "id": "e108ea3962f2"
     },
@@ -21797,7 +21755,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/500-voix-pour-johnny",
-      "image": "https://www.htg.fr/storage/150227/conversions/2027-03-20-500-VOIX-POUR-JOHNNY-affiche-johnny-officielle-2-20260707-171745-square.jpg",
+      "image": "https://www.htg.fr/storage/150413/conversions/2027-03-20-500-VOIX-POUR-JOHNNY-affiche-johnny-officielle-2-20260707-171745-square.jpg",
       "offsite_venue": null,
       "id": "f227e3726650"
     },
@@ -22721,7 +22679,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://museedesconfluences.fr/agenda/immersive-maqam-un-echo-sonore-au-moyen-orient",
-      "image": "https://museedesconfluences.fr/sites/default/files/styles/card_desktop_2x/public/uploads/2026-06/images_siteweb_mdc_1080-1080_maqamimmersive.jpg",
+      "image": "https://museedesconfluences.fr/sites/default/files/styles/card_desktop_2x/public/uploads/2026-12/immersive-maqam_ps21_scena_credit-matthew-max-fass.jpg",
       "offsite_venue": null,
       "id": "23f723c25dcb"
     },
@@ -22847,7 +22805,7 @@
       "date_end": null,
       "time": null,
       "url": "https://shotgun.live/events/vladimir-cauchemar-tess-kamu-shyko-and-more",
-      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/10/shotgun-cover-1302-1797645607.webp",
+      "image": "https://www.lpslyon.fr/wp-content/uploads/2026/10/shotgun-cover-1302-1797904808.webp",
       "offsite_venue": null,
       "id": "b076d6ed5a01"
     },
@@ -23639,7 +23597,7 @@
       "venue": "Le Périscope",
       "venue_slug": "periscope",
       "title": "Ak’chamel",
-      "subtitle": "En partenariat avec le festival Rage Sacrée",
+      "subtitle": "Festival Rage Sacrée",
       "category": "musique",
       "date_start": "2027-03-31",
       "date_end": null,
@@ -24485,7 +24443,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/patrick-fiori-2",
-      "image": "https://www.htg.fr/storage/150228/conversions/2027-04-03-PATRICK-FIORI-patrick-fiori-carre-270403-lyo-20261204-094119-square.jpg",
+      "image": "https://www.htg.fr/storage/150414/conversions/2027-04-03-PATRICK-FIORI-patrick-fiori-carre-270403-lyo-20261204-094119-square.jpg",
       "offsite_venue": null,
       "id": "93411b98f25b"
     },
@@ -24695,7 +24653,7 @@
       "date_end": null,
       "time": "18:00",
       "url": "https://www.htg.fr/fr/programmation/glorious",
-      "image": "https://www.htg.fr/storage/150229/conversions/2027-04-04-GLORIOUS-500x500-lyon-glorious-20260415-121947-square.jpg",
+      "image": "https://www.htg.fr/storage/150415/conversions/2027-04-04-GLORIOUS-500x500-lyon-glorious-20260415-121947-square.jpg",
       "offsite_venue": null,
       "id": "ba9cb766b04c"
     },
@@ -25227,7 +25185,7 @@
       "date_end": null,
       "time": "19:00",
       "url": "https://www.htg.fr/fr/programmation/megadeth",
-      "image": "https://www.htg.fr/storage/150230/conversions/2027-04-08-MEGADETH-megadeth-2027-visuelweb-post-1080x1080-lyo-20261019-103210-square.jpg",
+      "image": "https://www.htg.fr/storage/150416/conversions/2027-04-08-MEGADETH-megadeth-2027-visuelweb-post-1080x1080-lyo-20261019-103210-square.jpg",
       "offsite_venue": null,
       "id": "8aa2f77da146"
     },
@@ -25356,6 +25314,20 @@
       "image": "https://img.mapado.net/2026/10/22/6ad9fec6d1ea3-jumeaux.jpeg_thumbs/600-600.jpeg",
       "offsite_venue": null,
       "id": "bff5b711c227"
+    },
+    {
+      "venue": "Le Complexe café-théâtre",
+      "venue_slug": "le-complexe",
+      "title": "LE COMPLEXE COMEDY CLUB - Un plateau d'humoristes !",
+      "subtitle": null,
+      "category": "café-théâtre",
+      "date_start": "2027-04-08",
+      "date_end": null,
+      "time": "20:30",
+      "url": "https://www.lecomplexelyon.com/programme/le-complexe-comedy-club-4-humoristes/",
+      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/complexe-comedy-club-540x800.jpg",
+      "offsite_venue": null,
+      "id": "fc803f6b8e5c"
     },
     {
       "venue": "Le Complexe café-théâtre",
@@ -25899,7 +25871,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/star-wars-in-concert-un-nouvel-espoir",
-      "image": "https://www.htg.fr/storage/150231/conversions/2027-04-10-STAR-WARS-star-wars-carre-lyo-20260428-160425-square.jpg",
+      "image": "https://www.htg.fr/storage/150417/conversions/2027-04-10-STAR-WARS-star-wars-carre-lyo-20260428-160425-square.jpg",
       "offsite_venue": null,
       "id": "7015d6516327"
     },
@@ -26319,7 +26291,7 @@
       "date_end": null,
       "time": "15:00",
       "url": "https://radiant-bellevue.fr/spectacles/la-cage-aux-folles-lyon/",
-      "image": "https://radiant-bellevue.fr/wp-content/uploads/2025/04/Fabrice-Luchini-Hugo-Photo58-©StephanieGuertin-500x500.jpg",
+      "image": "https://radiant-bellevue.fr/wp-content/uploads/2026/09/etienne-daho-500x500.jpg",
       "offsite_venue": null,
       "id": "b7687ba1ff65"
     },
@@ -26515,7 +26487,7 @@
       "date_end": null,
       "time": "15:00",
       "url": "https://radiant-bellevue.fr/spectacles/la-cage-aux-folles-lyon/",
-      "image": "https://radiant-bellevue.fr/wp-content/uploads/2025/04/Fabrice-Luchini-Hugo-Photo58-©StephanieGuertin-500x500.jpg",
+      "image": "https://radiant-bellevue.fr/wp-content/uploads/2026/09/etienne-daho-500x500.jpg",
       "offsite_venue": null,
       "id": "632ab5779ace"
     },
@@ -26669,7 +26641,7 @@
       "date_end": null,
       "time": "15:00",
       "url": "https://radiant-bellevue.fr/spectacles/la-cage-aux-folles-lyon/",
-      "image": "https://radiant-bellevue.fr/wp-content/uploads/2025/04/Fabrice-Luchini-Hugo-Photo58-©StephanieGuertin-500x500.jpg",
+      "image": "https://radiant-bellevue.fr/wp-content/uploads/2026/09/etienne-daho-500x500.jpg",
       "offsite_venue": null,
       "id": "fb3abdd1894a"
     },
@@ -26739,7 +26711,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/mosimann",
-      "image": "https://www.htg.fr/storage/150232/conversions/2027-04-16-MOSIMANN-carre-mosi1-20260824-164020-square.jpg",
+      "image": "https://www.htg.fr/storage/150418/conversions/2027-04-16-MOSIMANN-carre-mosi1-20260824-164020-square.jpg",
       "offsite_venue": null,
       "id": "da506224d7eb"
     },
@@ -28573,7 +28545,7 @@
       "date_end": null,
       "time": "18:00",
       "url": "https://www.htg.fr/fr/programmation/rocky-in-concert",
-      "image": "https://www.htg.fr/storage/150233/conversions/2027-05-02-ROCKY-IN-CONCERT-rocky-500x50-20260929-145725-square.jpg",
+      "image": "https://www.htg.fr/storage/150419/conversions/2027-05-02-ROCKY-IN-CONCERT-rocky-500x50-20260929-145725-square.jpg",
       "offsite_venue": null,
       "id": "0e0640014237"
     },
@@ -29805,7 +29777,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/suzane",
-      "image": "https://www.htg.fr/storage/150234/conversions/2027-05-18-SUZANE-2000x2000-suzane-zenithstour-lyo-20260331-151852-square.jpg",
+      "image": "https://www.htg.fr/storage/150420/conversions/2027-05-18-SUZANE-2000x2000-suzane-zenithstour-lyo-20260331-151852-square.jpg",
       "offsite_venue": null,
       "id": "113efc2897c8"
     },
@@ -33543,7 +33515,7 @@
       "date_end": null,
       "time": "20:00",
       "url": "https://www.htg.fr/fr/programmation/marilyn-manson",
-      "image": "https://www.htg.fr/storage/150235/conversions/2027-06-15-MARYLIN-MANSON-marilyn-manson1x-20261216-101855-square.jpg",
+      "image": "https://www.htg.fr/storage/150421/conversions/2027-06-15-MARYLIN-MANSON-marilyn-manson1x-20261216-101855-square.jpg",
       "offsite_venue": null,
       "id": "45c2c72eed52"
     },
@@ -33800,6 +33772,20 @@
       "id": "96058258863b"
     },
     {
+      "venue": "Le Complexe café-théâtre",
+      "venue_slug": "le-complexe",
+      "title": "LE COMPLEXE COMEDY CLUB - Un plateau d'humoristes !",
+      "subtitle": null,
+      "category": "café-théâtre",
+      "date_start": "2027-06-18",
+      "date_end": null,
+      "time": "20:00",
+      "url": "https://www.lecomplexelyon.com/programme/le-complexe-comedy-club-4-humoristes/",
+      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/complexe-comedy-club-540x800.jpg",
+      "offsite_venue": null,
+      "id": "9685d604e9e6"
+    },
+    {
       "venue": "TNP - Théâtre National Populaire",
       "venue_slug": "tnp",
       "title": "Archives of Feelings",
@@ -33898,6 +33884,20 @@
       "id": "7ff1fa081960"
     },
     {
+      "venue": "Le Complexe café-théâtre",
+      "venue_slug": "le-complexe",
+      "title": "LE COMPLEXE COMEDY CLUB - Un plateau d'humoristes !",
+      "subtitle": null,
+      "category": "café-théâtre",
+      "date_start": "2027-06-19",
+      "date_end": null,
+      "time": "20:00",
+      "url": "https://www.lecomplexelyon.com/programme/le-complexe-comedy-club-4-humoristes/",
+      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/complexe-comedy-club-540x800.jpg",
+      "offsite_venue": null,
+      "id": "42ba4ba9c382"
+    },
+    {
       "venue": "TNP - Théâtre National Populaire",
       "venue_slug": "tnp",
       "title": "Archives of Feelings",
@@ -33938,12 +33938,79 @@
       "image": "https://img.mapado.net/2026/11/30/6b0d95d3c697d-les-4-verites.png_thumbs/600-600.png",
       "offsite_venue": null,
       "id": "a583b831f898"
+    },
+    {
+      "venue": "Le Complexe café-théâtre",
+      "venue_slug": "le-complexe",
+      "title": "LE COMPLEXE COMEDY CLUB - Un plateau d'humoristes !",
+      "subtitle": null,
+      "category": "café-théâtre",
+      "date_start": "2027-06-19",
+      "date_end": null,
+      "time": "22:00",
+      "url": "https://www.lecomplexelyon.com/programme/le-complexe-comedy-club-4-humoristes/",
+      "image": "https://www.lecomplexelyon.com/wp-content/uploads/2025/09/complexe-comedy-club-540x800.jpg",
+      "offsite_venue": null,
+      "id": "b5ed437b9f81"
+    },
+    {
+      "venue": "Opéra national de Lyon",
+      "venue_slug": "opera-lyon",
+      "title": "Cătălin Pop",
+      "subtitle": "Récital de chant du Lyon Opéra Studio",
+      "category": "concert",
+      "date_start": "2027-06-20",
+      "date_end": null,
+      "time": null,
+      "url": "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/concert/catalin-pop",
+      "image": "https://api.opera-lyon.com/assets/q80-w634-c330x393/f251203f/catalin_pop_visuel_principal.jpg",
+      "offsite_venue": null,
+      "id": "154f99d3e302"
+    },
+    {
+      "venue": "Agend'arts",
+      "venue_slug": "agend-arts",
+      "title": "Carte blanche Chose",
+      "subtitle": null,
+      "category": null,
+      "date_start": "2027-06-20",
+      "date_end": null,
+      "time": "18:00",
+      "url": "https://agendarts.wordpress.com/2026/12/01/carte-blanche-chose/",
+      "image": "https://agendarts.wordpress.com/wp-content/uploads/2025/03/chose-3-1.jpg?w=1024",
+      "offsite_venue": null,
+      "id": "42933377c30b"
+    },
+    {
+      "venue": "Le Transbordeur",
+      "venue_slug": "transbordeur",
+      "title": "WILCO",
+      "subtitle": null,
+      "category": "concert",
+      "date_start": "2027-06-20",
+      "date_end": null,
+      "time": "18:30",
+      "url": "https://www.transbordeur.fr/evenement/wilco-20062027/",
+      "image": "https://www.transbordeur.fr/wp-content/uploads/2026/11/a-wilco-768x576.jpg",
+      "offsite_venue": null,
+      "id": "02aab7f11e34"
+    },
+    {
+      "venue": "TNP - Théâtre National Populaire",
+      "venue_slug": "tnp",
+      "title": "Archives of Feelings",
+      "subtitle": null,
+      "category": "théâtre",
+      "date_start": "2027-06-20",
+      "date_end": null,
+      "time": "20:00",
+      "url": "https://www.tnp-villeurbanne.com/spectacle/archives-of-feelings/",
+      "image": "https://www.tnp-villeurbanne.com/app/uploads/2026/12/1_Archives_of_Feelings_cEstelle_Hanania-800x518.v1796654189.jpg",
+      "offsite_venue": null,
+      "id": "57ebf9bcd90a"
     }
   ],
   "reprises": {
-    "La Halle Tony Garnier": "2026-12-20",
-    "Le Complexe café-théâtre": "2026-12-20",
-    "Le Petit Salon": "2026-12-20",
     "agrégateur:Petit Bulletin": "2026-12-18"
   },
   "lieux_des_collecteurs": {
