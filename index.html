@@ -2711,6 +2711,11 @@ const ARRONDISSEMENT_ORDER = ['1er', '2e', '3e', '4e', '5e', '6e', '7e', '8e', '
    de l'autre. Remplie au chargement, comme VENUE_ARRONDISSEMENT. */
 const VENUE_COMMUNE = {};
 
+/* Lieu → ses jours de fermeture, pour les musées (« ferme » dans
+   lieux.json, relevé sur leur site). Ne sert qu'aux expositions : une
+   soirée annoncée un jour de fermeture a bien lieu. */
+const VENUE_FERMETURE = {};
+
 /* Valeur d'offsite_venue quand la production tourne dans PLUSIEURS salles
    sans qu'on sache laquelle accueille quelle date. Doit rester identique
    à OFFSITE_PLUSIEURS dans scrapers/base.py. */
@@ -2856,6 +2861,11 @@ function bucketOf(rawCategory) {
     if (b.match.test(rawCategory)) return b.key;
   }
   return 'autre';
+}
+/* Une exposition se visite dans la journée : sans heure, et rangée parmi
+   les expos. Un vernissage à 18:30 est, lui, une sortie comme une autre. */
+function estExposition(e) {
+  return !e.time && bucketOf(e.category) === 'expo';
 }
 const ALL_BUCKETS = [...TYPE_BUCKETS, { key: 'autre', label: 'autre' }];
 
@@ -3704,18 +3714,30 @@ function evenementsLisibles(liste) {
 
 /* Les favoris d'événements passés quittent la mémoire du téléphone
    (audit A-40) : ils s'y accumulaient pour toujours. Un favori part quand
-   son événement n'est plus au programme ET a commencé il y a plus de
-   trente jours ; une exposition encore ouverte, commencée il y a des
-   mois, reste au programme, et donc en favori. */
+   son événement n'est plus au programme ET a fini il y a plus de trente
+   jours ; une exposition encore ouverte, commencée il y a des mois, reste
+   au programme, et donc en favori.
+   Les favoris gardés avant le 25/12/2026 portaient le PREMIER jour : ceux
+   d'un événement qui dure reprennent leur place sous la clé d'aujourd'hui. */
 function elaguerLesFavoris() {
   const presents = new Set(state.events.map(cleEvenement));
+  const quiDurent = new Map(state.events
+    .filter(e => e.date_end && e.date_end !== e.date_start)
+    .map(e => [e.venue + '|' + (e.title || ''), e]));
   const limite = aujourdhui();
   limite.setDate(limite.getDate() - 30);
   const avant = isoOf(limite);
   let retire = false;
   for (const cle of [...state.favoris]) {
-    const debut = cle.slice(cle.lastIndexOf('|') + 1);
-    if (!presents.has(cle) && dateValide(debut) && debut < avant) {
+    const coupe = cle.lastIndexOf('|');
+    const jour = cle.slice(coupe + 1);
+    if (presents.has(cle) || !dateValide(jour)) continue;
+    const qui = quiDurent.get(cle.slice(0, coupe));
+    if (qui && jour < qui.date_end) {
+      state.favoris.delete(cle);
+      state.favoris.add(cleEvenement(qui));
+      retire = true;
+    } else if (jour < avant) {
       state.favoris.delete(cle);
       retire = true;
     }
@@ -3752,6 +3774,7 @@ async function load() {
     if (l.arr) VENUE_ARRONDISSEMENT[l.nom] = l.arr;
     if (l.commune) VENUE_COMMUNE[l.nom] = l.commune;
     if (l.pos) VENUE_POSITION[l.nom] = l.pos;
+    if (l.ferme) VENUE_FERMETURE[l.nom] = l.ferme;
   }
   state.events = evenementsLisibles(data.events);
   // Les occurrences ne dépendent que de state.events : calculées une seule
@@ -4447,6 +4470,11 @@ const HORIZON_JOURS = 180;
    2026 : on affiche tout, tous les jours, et les arts plastiques du Petit
    Bulletin sont écartés en amont pour que le volume reste tenable. */
 function expandOccurrences(events) {
+  // Le musée est-il fermé ce jour-là ? « dates » : MM-JJ chaque année, ou
+  // AAAA-MM-JJ ; « sauf » : les périodes où le jour de fermeture est levé.
+  const ferme = (f, iso) => f.dates.includes(iso) || f.dates.includes(iso.slice(5))
+    || (f.jours.includes(FR_DAYS_FULL[parseIso(iso).getDay()])
+        && !(f.sauf || []).some(([du, au]) => iso >= du && iso <= au));
   const out = [];
   const dayMs = 86400000;
   const today = aujourdhui();
@@ -4472,11 +4500,17 @@ function expandOccurrences(events) {
                  _isLast: totalDays === 1 });
       continue;
     }
+    const fermeture = totalDays > 1 && !e.offsite_venue && estExposition(e)
+      ? VENUE_FERMETURE[e.venue] : null;
+    // Le dernier jour est le dernier jour OUVERT.
+    if (fermeture) while (end > depuis && ferme(fermeture, isoOf(end))) end.setDate(end.getDate() - 1);
+    const dernier = isoOf(end);
     for (let d = new Date(depuis); d <= end && isoOf(d) <= horizonIso;
          d.setDate(d.getDate() + 1)) {
       const iso = isoOf(d);
+      if (fermeture && ferme(fermeture, iso)) continue;
       out.push({ ...e, _texte, _date: iso, _totalDays: totalDays,
-                 _isLast: iso === (e.date_end || e.date_start) });
+                 _isLast: iso === dernier });
     }
   }
   return out;
@@ -5785,10 +5819,12 @@ const ICONE_AGENDA = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidde
 const ICONE_YOUTUBE = '<svg viewBox="0 0 24 17" width="15" height="11" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M23.5 2.65A3 3 0 0 0 21.4.53C19.5 0 12 0 12 0S4.5 0 2.6.53A3 3 0 0 0 .5 2.65C0 4.55 0 8.5 0 8.5s0 3.95.5 5.85a3 3 0 0 0 2.1 2.12C4.5 17 12 17 12 17s7.5 0 9.4-.53a3 3 0 0 0 2.1-2.12c.5-1.9.5-5.85.5-5.85s0-3.95-.5-5.85zM9.6 12.13V4.87L15.85 8.5 9.6 12.13z"/></svg>';
 
 /* La clé d'un événement, stable d'un passage à l'autre : la salle, le
-   titre et le premier jour. Ni l'heure, que le robot complète parfois
-   après coup, ni l'id du fil, qui en dépend. */
+   titre et le DERNIER jour. Pas le premier : celui d'une exposition en
+   cours avance chaque nuit, et son favori disparaissait le lendemain. Ni
+   l'heure, que le robot complète parfois après coup, ni l'id du fil, qui
+   en dépend. */
 function cleEvenement(e) {
-  return [e.venue, e.title || '', e.date_start].join('|');
+  return [e.venue, e.title || '', e.date_end || e.date_start].join('|');
 }
 // Les cartes affichées, sous la clé que portent leurs boutons.
 const CARTES = new Map();
@@ -6265,27 +6301,32 @@ if ('serviceWorker' in navigator) {
   };
   const court = iso => { const d = parseIso(iso); return JOURS_COURTS[d.getDay()] + ' ' + d.getDate(); };
 
+  // Les expositions se comptent à part : ouvertes la journée, elles
+  // gonflaient « ce soir » (cinq des six, un soir de décembre 2026).
+  const sorties = liste => liste.filter(o => !estExposition(o));
+  const expos = n => n + ' expo' + (n > 1 ? 's' : '');
   let rubansFaits = false;
-  function rubans(aujourd, aVenir, ceSoir, we) {
+  function rubans(aujourd, aVenir, ceSoir, exposDuJour, we) {
     if (rubansFaits) return;
     rubansFaits = true;
     const lieux = new Set(aVenir.map(o => o.venue)).size;
     const morceaux = [nb(state.events.length) + ' événements', nb(lieux) + ' lieux',
       ($('footerSources') || {}).textContent + ' sources', ceSoir.length + ' ce soir',
-      we.length + ' ce weekend', 'mis à jour ' + (($('lastUpdated') || {}).textContent || '')];
+      ...(exposDuJour ? [expos(exposDuJour) + ' aujourd’hui'] : []), we.length + ' ce weekend', 'mis à jour ' + (($('lastUpdated') || {}).textContent || '')];
     ecrire('sgRubanChiffres', (morceaux.join(' ✦ ') + ' ✦ ').repeat(4));
     const titres = [...new Set(ceSoir.map(o => (o.title || '').trim()).filter(Boolean))].slice(0, 14);
-    ecrire('sgRubanSoir', ('ce soir ▸ ' + titres.join(' ✦ ') + ' ✦ ').repeat(3));
+    ecrire('sgRubanSoir', ('ce soir ▸ ' + (titres.join(' ✦ ') || 'rien d’annoncé') + ' ✦ ').repeat(3));
   }
 
   function maj() {
     if (!state.occurrences || !state.occurrences.length) return;
     const aujourd = isoOf(aujourdhui());
     const aVenir = state.occurrences.filter(o => o._date >= aujourd);
-    const ceSoir = aVenir.filter(o => o._date === aujourd);
+    const duJour = aVenir.filter(o => o._date === aujourd);
+    const ceSoir = sorties(duJour);
     const [ven, dim] = weekendDe(aujourd);
     const we = aVenir.filter(o => o._date >= ven && o._date <= dim);
-    rubans(aujourd, aVenir, ceSoir, we);
+    rubans(aujourd, aVenir, ceSoir, duJour.length - ceSoir.length, we);
 
     // Ce que la page montre : la première journée, ou tout le résultat
     const vus = filtered();
@@ -6299,9 +6340,11 @@ if ('serviceWorker' in navigator) {
       gros = '0'; sous = 'rien pour ces filtres'; n = '0'; l = 'lieux';
       texteAnneau = '★ aucun événement ★ essayez « tout »'; e1 = 'tout'; e2 = nb(aVenir.length);
     } else if (cle === 'all') {
-      gros = String(duPremier.length);
-      sous = (premier === aujourd ? 'ce soir · ' : '') + jourEnClair(premier);
-      n = String(new Set(duPremier.map(o => o.venue)).size); l = 'lieux';
+      const soir = sorties(duPremier), nExpos = duPremier.length - soir.length;
+      gros = String(soir.length);
+      sous = (premier === aujourd ? 'ce soir · ' : '') + jourEnClair(premier)
+        + (nExpos ? ' +\u00a0' + expos(nExpos).replace(' ', '\u00a0') : '');
+      n = String(new Set(soir.map(o => o.venue)).size); l = 'lieux';
       texteAnneau = `★ ${ceSoir.length} ce soir ★ ${we.length} ce weekend`;
       e1 = 'w-e'; e2 = String(we.length);
     } else if (cle === 'recherche') {

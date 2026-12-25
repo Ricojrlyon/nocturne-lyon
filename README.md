@@ -59,7 +59,7 @@ tests tournent aussi à chaque envoi de code
 | `scrapers/geo.py`, `detail_cache.py` | géocodage, cache des fiches |
 | `alertes.py`, `passage.py` | alertes des salles en panne ; créneau et publication du passage |
 | `index.html` | la page, autonome (HTML, CSS et JavaScript sans dépendance) |
-| `lieux.json` | où est chaque lieu (arrondissement, commune, position) |
+| `lieux.json` | où est chaque lieu (arrondissement, commune, position) et, pour un musée, ses jours de fermeture |
 | `sw.js`, `manifest.webmanifest` | l'application installable, hors ligne |
 | `mentions-legales.html`, `404.html` | pages annexes |
 | `fonts/`, `logos/` | polices (licence SIL OFL, textes joints) et logos de salle |

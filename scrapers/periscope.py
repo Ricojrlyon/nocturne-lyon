@@ -11,8 +11,10 @@ rendering, contrary to what a broken run suggested):
 - The listing is PAGINATED (/concerts/page/2/ …). Some page numbers
   return the same content as page 1, so pagination stops when a page
   yields no NEW event, not on 404.
-- Detail pages carry no reliable show time (only publication metadata):
-  time stays None.
+- L'heure est sur la fiche de chaque concert, en tête, sous la date
+  (<span class="ccth">20h00</span>) : c'est celle que la salle annonce,
+  gardée en cache (detail_cache). L'ouverture des portes et le début du
+  premier concert, écrits plus bas en toutes lettres, ne servent pas.
 
 Off-site venues are kept as-is (same naming as Ville Morte), so the
 dedup passes can converge both sources instead of duplicating.
@@ -23,6 +25,7 @@ import re
 import sys
 from bs4 import BeautifulSoup
 
+from . import detail_cache
 from .base import annee_probable, Event, iso, FR_MONTHS, introuvable, get as base_get
 from .base import UA, sans_accents
 
@@ -153,6 +156,17 @@ def _scrape_page(soup: BeautifulSoup, seen_urls: set) -> List[Event]:
     return events
 
 
+def _lire_heure(url: str) -> Optional[str]:
+    """L'heure annoncée en tête d'une fiche ; None si elle n'en dit pas.
+    Une fiche qui ne répond pas lève : le cache la relira."""
+    r = base_get(url, timeout=20, headers=HEADERS, etiquette="[Périscope]")
+    r.raise_for_status()
+    el = BeautifulSoup(r.text, "html.parser").select_one(".cctime .ccth")
+    m = re.match(r"\s*([01]?\d|2[0-3])\s*h\s*([0-5]\d)?\s*$",
+                 el.get_text() if el else "", re.I)
+    return "%02d:%s" % (int(m.group(1)), m.group(2) or "00") if m else None
+
+
 def fetch() -> List[Event]:
     events: List[Event] = []
     seen_urls: set = set()
@@ -192,6 +206,8 @@ def fetch() -> List[Event]:
         print(f"  h3: {h3_count}, h5: {h5_count}", file=sys.stderr)
         print("=" * 60, file=sys.stderr)
 
+    for e in events:
+        e.time = detail_cache.get_time(e.url, _lire_heure)
     events.sort(key=lambda e: (e.date_start, e.time or "00:00"))
     return events
 

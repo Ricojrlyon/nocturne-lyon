@@ -774,6 +774,24 @@
       feed.replaceChildren();
       res.place_reservee = Math.round(feed.getBoundingClientRect().height) >= window.innerHeight;
       feed.replaceChildren(...garde);
+    } else if (SCENARIOS === 'expositions') {
+      // Lot 2 (décembre 2026) : les expositions, sur un fil à elles.
+      res.jours = {};
+      for (const o of state.occurrences.filter(estExposition)) {
+        (res.jours[o.title] = res.jours[o.title] || []).push(o._date + (o._isLast ? ' fin' : ''));
+      }
+      const lis = id => norme(document.getElementById(id).textContent);
+      res.bandeau = [lis('sgGros'), lis('sgSous'), lis('sgAutoN')];
+      res.rubans = [lis('sgRubanChiffres').split(' ✦ ').slice(3, 5), lis('sgRubanSoir').split(' ✦ ')[0]];
+      const expo = state.events.find(e => e.title === 'Peintures');
+      const avant = new Set(state.favoris);
+      // Gardée hier et avant-hier, la clé d'alors portait le premier jour.
+      state.favoris = new Set([expo.venue + '|Peintures|2026-09-29', 'Le Sucre|Une soirée|2026-10-01']);
+      elaguerLesFavoris();
+      res.favoris = [...state.favoris];
+      res.cle_demain = cleEvenement({ ...expo, date_start: '2026-10-02' }) === cleEvenement(expo);
+      state.favoris = avant;
+      ecrireMemoire('nocturne:favoris', [...avant]);
     } else if (SCENARIOS === 'carte') {
       // La vue carte (nouveauté n° 6). Premier passage : l'interrupteur, le
       // plan du 1er octobre, sa fiche, ses gestes, la barre des jours, le

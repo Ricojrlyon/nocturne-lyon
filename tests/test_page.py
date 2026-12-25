@@ -485,6 +485,62 @@ class PageDonneesAbimees(unittest.TestCase):
         self.assertTrue(self.releve["scenarios"]["tout"]["jours"])
 
 
+class PageExpositions(unittest.TestCase):
+    """Lot 2, décembre 2026 : une exposition n'est pas montrée les jours où
+    son musée est fermé (M2.4), n'est pas comptée dans « ce soir » (M2.5),
+    et garde son étoile d'une nuit à l'autre (M2.6). Le 1er octobre 2026
+    est un jeudi."""
+
+    @classmethod
+    def setUpClass(cls):
+        def ev(titre, lieu, debut, fin=None, heure=None, categorie="exposition"):
+            return {"id": titre, "title": titre, "venue": lieu, "venue_slug": "x",
+                    "date_start": debut, "date_end": fin, "time": heure,
+                    "category": categorie, "url": "https://exemple.org/", "source": "Essai"}
+        fil = [ev("Peintures", "Musée des Beaux-Arts", "2026-10-01", "2026-10-06"),
+               ev("Fêtes", "Musée des Confluences", "2026-12-20", "2027-01-05"),
+               ev("Quatre jours par semaine", "IAC Villeurbanne", "2026-10-02", "2026-10-08"),
+               ev("Ailleurs", "Une galerie", "2026-10-05", "2026-10-06"),
+               ev("Une soirée", "Le Sucre", "2026-10-01", None, "20:00", "musique"),
+               ev("Vernissage", "IAC Villeurbanne", "2026-10-06", None, "18:30", "vernissage")]
+        cls.releve, cls.probleme = navigateur.releve_ou_probleme(
+            evenements={"generated_at": GENERE_LE, "count": len(fil), "events": fil},
+            lieux={}, date_figee=True, scenarios="expositions")
+
+    def setUp(self):
+        navigateur.sauter_si_indisponible(self, self.probleme)
+        self.assertNotIn("echec", self.releve, self.releve.get("echec"))
+        self.assertEqual(self.releve["erreurs_fin"], [])
+
+    def test_pas_d_exposition_un_jour_de_fermeture(self):
+        jours = self.releve["jours"]
+        # Fermé le mardi 6 : le dernier jour est le lundi 5.
+        self.assertEqual(jours["Peintures"], ["2026-10-01", "2026-10-02", "2026-10-03",
+                                              "2026-10-04", "2026-10-05 fin"])
+        # Fermé lundi et mardi.
+        self.assertEqual(jours["Quatre jours par semaine"],
+                         ["2026-10-02", "2026-10-03", "2026-10-04", "2026-10-07", "2026-10-08 fin"])
+        # Un lieu sans jours relevés garde tous ses jours.
+        self.assertEqual(jours["Ailleurs"], ["2026-10-05", "2026-10-06 fin"])
+
+    def test_les_lundis_des_vacances_et_les_jours_feries(self):
+        jours = {j[:10] for j in self.releve["jours"]["Fêtes"]}
+        self.assertLessEqual({"2026-12-21", "2026-12-28"}, jours)       # lundis de vacances
+        self.assertEqual(jours & {"2026-12-25", "2027-01-01", "2027-01-04"}, set())
+        self.assertEqual(len(jours), 17 - 3)
+
+    def test_ce_soir_ne_compte_pas_les_expositions(self):
+        self.assertEqual(self.releve["bandeau"],
+                         ["1", "ce soir · jeudi 1 octobre + 1 expo", "1"])
+        self.assertEqual(self.releve["rubans"],
+                         [["1 ce soir", "1 expo aujourd’hui"], "ce soir ▸ Une soirée"])
+
+    def test_l_etoile_d_une_exposition_passe_la_nuit(self):
+        self.assertTrue(self.releve["cle_demain"])
+        self.assertEqual(self.releve["favoris"],
+                         ["Le Sucre|Une soirée|2026-10-01", "Musée des Beaux-Arts|Peintures|2026-10-06"])
+
+
 class PageAilleurs(unittest.TestCase):
     """A-16 : « aujourd'hui » est le jour de Paris, où que soit le
     téléphone. À Honolulu, à 10 h à Paris le 1er octobre, il est 22 h le 30

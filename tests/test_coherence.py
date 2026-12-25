@@ -14,6 +14,7 @@ import json
 import pkgutil
 import re
 import unittest
+from datetime import date
 
 import aggregate
 import scrapers
@@ -201,7 +202,7 @@ class Coherence(unittest.TestCase):
         noms = [l["nom"] for l in lieux]
         self.assertEqual(len(noms), len(set(noms)))
         for l in lieux:
-            self.assertLessEqual(set(l), {"nom", "arr", "commune", "pos", "note"}, l)
+            self.assertLessEqual(set(l), {"nom", "arr", "commune", "pos", "ferme", "note"}, l)
             self.assertTrue(l["nom"].strip(), l)
             self.assertTrue("arr" in l or "commune" in l, l)
             if "arr" in l:
@@ -259,6 +260,23 @@ class Coherence(unittest.TestCase):
             self.assertIn("'%s'" % nom, retour)
         self.assertIn("addEventListener('popstate'", PAGE)
         self.assertIn("history.replaceState(history.state, '', a)", corps("ecrireLAdresse"))
+
+    def test_les_jours_de_fermeture_des_musees(self):
+        # M2.4 : une faute de frappe (« Mardi », « 5-1 ») n'arrêterait pas la
+        # page, elle rouvrirait le musée en silence.
+        lieux = json.loads((RACINE / "lieux.json").read_text(encoding="utf-8"))["lieux"]
+        fermes = {l["nom"]: l["ferme"] for l in lieux if "ferme" in l}
+        self.assertEqual(set(fermes), {"Musée des Beaux-Arts", "Musée des Confluences",
+                                       "Musée d'Art Contemporain", "IAC Villeurbanne"})
+        semaine = {"lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"}
+        for nom, f in fermes.items():
+            self.assertLessEqual(set(f), {"jours", "dates", "sauf"}, nom)
+            self.assertTrue(f["jours"], nom)
+            self.assertLessEqual(set(f["jours"]), semaine, nom)
+            for d in f["dates"]:
+                date.fromisoformat(d if len(d) == 10 else "2028-" + d)
+            for du, au in f.get("sauf", []):
+                self.assertLessEqual(date.fromisoformat(du), date.fromisoformat(au), nom)
 
     def test_presque_tous_les_lieux_ont_une_position(self):
         # Sans position, un lieu va dans la liste « non placés » de la carte.

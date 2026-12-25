@@ -8,7 +8,7 @@ import unittest
 from datetime import date
 from unittest import mock
 
-from scrapers import mac_lyon
+from scrapers import detail_cache, mac_lyon
 from tests.outils import FauxSite, date_figee
 
 
@@ -41,6 +41,25 @@ def carte(lien, titre, quand, type_="Exposition"):
 
 
 class Liste(unittest.TestCase):
+
+    def test_l_heure_d_une_nocturne_est_sur_sa_fiche(self):
+        # M2.3. Une exposition, elle, n'a pas d'heure : sa fiche n'est pas lue.
+        site = FauxSite({
+            mac_lyon.BASE + mac_lyon.LISTES[0]:
+                carte("/fr/programmation/nocturne", "Nocturne", "Jeudi 25 mars 2027", "Nocturne")
+                + carte("/fr/programmation/expo", "Alchimies", "Du 26 février au 18 juillet 2027"),
+            mac_lyon.BASE + "/fr/programmation/nocturne":
+                "<p>Ouvert dès 11h</p><div>Jeudi 25 mars 2027 - 18:30 <a>ajouter</a></div>"})
+        with mock.patch("requests.request", site.request), \
+                mock.patch("requests.Session.request",
+                           lambda self, m, u, **o: site.request(m, u, **o)), \
+                mock.patch.object(detail_cache, "_cache", {}), \
+                mock.patch.object(detail_cache, "_throttle", lambda: None), \
+                mock.patch.object(mac_lyon, "Date", date_figee(date(2026, 12, 25))), \
+                contextlib.redirect_stderr(io.StringIO()):
+            lu = {e.title: e.time for e in mac_lyon.fetch()}
+        self.assertEqual(lu, {"Nocturne": "18:30", "Alchimies": None})
+        self.assertNotIn(mac_lyon.BASE + "/fr/programmation/expo", site.appels)
 
     def test_la_biennale_est_une_exposition_en_cours(self):
         page = "<html><body>%s</body></html>" % carte(

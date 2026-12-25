@@ -1,11 +1,12 @@
 """Scraper for the macLYON - Musée d'art contemporain (6e, Cité internationale).
 
-Drupal sans JSON:API, mais dont la LISTE suffit, et c'est le choix
+Drupal sans JSON:API, mais dont la LISTE suffit presque, et c'est le choix
 central de ce scraper : elle porte le titre, le sous-titre, la période,
-l'affiche ET le type de chaque entrée. Aucune fiche à ouvrir - deux
-requêtes pour toute la programmation.
+l'affiche ET le type de chaque entrée. Seule l'HEURE d'un rendez-vous d'un
+jour - une nocturne, une inauguration - n'est que sur sa fiche, écrite
+« Jeudi 25 mars 2027 - 18:30 » : on l'y lit, en cache (detail_cache).
 
-Elle est même plus complète que les fiches. Le concert de musique de
+Pour le reste, la liste est même plus complète que les fiches. Le concert de musique de
 chambre n'a AUCUN champ de date sur la sienne - ni « Date », ni
 « Informations horaires » - et sa date, « Samedi 17 octobre 2026 », n'est
 écrite que sur la liste. Lire les fiches ferait donc perdre un
@@ -47,6 +48,7 @@ from typing import Dict, List, Optional, Tuple
 import requests
 from bs4 import BeautifulSoup
 
+from . import detail_cache
 from .base import Event, HORIZON_JOURS, get as base_get
 from .base import UA, sans_accents, MOIS
 
@@ -168,6 +170,19 @@ def _cartes(session: requests.Session) -> Dict[str, dict]:
     return out
 
 
+# « Jeudi 25 mars 2027 - 18:30 », l'horaire d'un rendez-vous sur sa fiche.
+_HORAIRE = re.compile(r"\d{1,2}(?:er)?\s+[a-z]+\s+20\d{2}\s+-\s+([01]\d|2[0-3]):([0-5]\d)\b")
+
+
+def _lire_heure(url: str) -> Optional[str]:
+    """L'heure d'un rendez-vous, sur sa fiche ; None si elle n'en dit pas.
+    Une fiche qui ne répond pas lève : le cache la relira."""
+    r = base_get(url, headers=HEADERS, timeout=30)
+    r.raise_for_status()
+    m = _HORAIRE.search(sans_accents(_plat(BeautifulSoup(r.text, "html.parser"))))
+    return "%s:%s" % m.groups() if m else None
+
+
 def fetch() -> List[Event]:
     today = Date.today()
     horizon = today + timedelta(days=HORIZON_DAYS)
@@ -211,7 +226,8 @@ def fetch() -> List[Event]:
             # Une exposition déjà ouverte commence, pour nous, aujourd'hui.
             date_start=max(debut, today).isoformat(),
             date_end=fin.isoformat() if fin != debut else None,
-            time=None,
+            time=(detail_cache.get_time(BASE + lien, _lire_heure)
+                  if fin == debut else None),
             url=BASE + lien,
             image=c["image"],
         ))
