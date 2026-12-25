@@ -86,14 +86,14 @@ class VraiNom(unittest.TestCase):
     def test_l_identite_du_robot_est_ecrite_une_fois(self):
         # Audit A-43 : elle était recopiée dans 31 collecteurs. Elle vit
         # dans base.UA ; seuls gardent la leur, pour une raison écrite dans
-        # leur fichier, le Sonic (tel quel), la FFR (rugby.py), Ville Morte,
-        # le géocodage et le Complexe.
+        # leur fichier, le Sonic (tel quel), la FFR (rugby.py), Ville Morte
+        # et le géocodage.
         self.assertEqual(base.UA, "Mozilla/5.0 (compatible; nocturne-lyon-events/1.0; "
                                   "+https://github.com/Ricojrlyon/nocturne-lyon)")
         racine = Path(base.__file__).resolve().parent
         copies = sorted(p.relative_to(racine).as_posix() for p in racine.rglob("*.py")
                         if NOM in p.read_text(encoding="utf-8"))
-        self.assertEqual(copies, ["aggregators/villemorte.py", "base.py", "complexe.py",
+        self.assertEqual(copies, ["aggregators/villemorte.py", "base.py",
                                   "geo.py", "rugby.py", "sonic.py"])
         for module in (confluences, croix_rousse, tnp):
             self.assertEqual(module.HEADERS["User-Agent"], base.UA)

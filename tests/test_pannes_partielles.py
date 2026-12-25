@@ -15,7 +15,7 @@ from unittest import mock
 import requests
 from requests.structures import CaseInsensitiveDict
 
-from scrapers import (agendarts, asvel, auditorium, base, beaux_arts, complexe,
+from scrapers import (agendarts, asvel, auditorium, base, beaux_arts,
                       confluences, handball, la_commune, mapado, periscope, rugby,
                       transbordeur, volley)
 from scrapers.aggregators import petit_bulletin
@@ -260,17 +260,8 @@ class Sports(Silencieux):
 
 
 class PagesDeSpectacle(Silencieux):
-    """Le Complexe et les boutiques Mapado : les dates d'un spectacle ne
-    sont que sur sa page. La perdre, c'était perdre le spectacle."""
-
-    SPECTACLE = {"url": "https://www.lecomplexelyon.com/un", "titre": "Un",
-                 "annee": 2026, "image": None}
-
-    def complexe(self, exc):
-        with mock.patch.object(complexe, "_catalogue", lambda s, a: [dict(self.SPECTACLE)]), \
-                mock.patch.object(complexe, "_seances", leve(exc)), \
-                mock.patch.object(complexe, "Date", date_figee(J)):
-            return complexe.fetch()
+    """Les boutiques Mapado : les dates d'un spectacle ne sont que sur sa
+    page. La perdre, c'était perdre le spectacle."""
 
     def mapado(self, exc):
         with mock.patch.object(mapado, "shows", lambda s, shop, g: [{"slug": "un", "title": "Un"}]), \
@@ -280,16 +271,13 @@ class PagesDeSpectacle(Silencieux):
                                       lambda v: True)
 
     def test_une_page_de_spectacle_en_panne_fait_lever(self):
-        for lire in (self.complexe, self.mapado):
-            with self.subTest(lire.__name__), self.assertRaises(requests.HTTPError):
-                lire(erreur(500))
-            with self.subTest(lire.__name__), self.assertRaises(requests.ConnectionError):
-                lire(requests.ConnectionError("coupée"))
+        with self.assertRaises(requests.HTTPError):
+            self.mapado(erreur(500))
+        with self.assertRaises(requests.ConnectionError):
+            self.mapado(requests.ConnectionError("coupée"))
 
     def test_un_spectacle_retire_ne_coute_que_lui(self):
-        for lire in (self.complexe, self.mapado):
-            with self.subTest(lire.__name__):
-                self.assertEqual(lire(erreur(404)), [])
+        self.assertEqual(self.mapado(erreur(404)), [])
 
 
 class Introuvable(unittest.TestCase):

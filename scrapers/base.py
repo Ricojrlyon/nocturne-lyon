@@ -71,8 +71,7 @@ HORIZON_JOURS = 180
 # L'identité du robot auprès des sites : elle nomme le projet et son
 # adresse. Elle était recopiée dans 31 collecteurs (audit A-43). Gardent
 # la leur : le Sonic (son collecteur reste tel quel), la FFR et Ville
-# Morte (une forme courte, audit A-37), le géocodage (geo.py) et le
-# Complexe (voir complexe.py).
+# Morte (une forme courte, audit A-37) et le géocodage (geo.py).
 UA = ("Mozilla/5.0 (compatible; nocturne-lyon-events/1.0; "
       "+https://github.com/Ricojrlyon/nocturne-lyon)")
 
@@ -154,7 +153,7 @@ ATTENTE_MIN_PAR_HOTE = {
 # Un hôte qui vient d'épuiser ses essais sur une rupture de transport n'en
 # reçoit plus qu'UN par appel, jusqu'à ce qu'il réponde de nouveau. Sans
 # cela, un site tombé au milieu d'une boucle de pages coûterait trois
-# délais par page au lieu d'un - 74 pages au Complexe, plus d'une heure de
+# délais par page au lieu d'un - pour 74 pages, plus d'une heure de
 # plus. Avec, une panne ne coûte que deux essais de plus qu'au temps où
 # l'on ne réessayait pas.
 _INJOIGNABLES: set = set()

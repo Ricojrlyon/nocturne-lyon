@@ -49,9 +49,9 @@ class PagesEnregistrees(unittest.TestCase):
             self.fail("%s, enregistrée le %s : %s" % (cle, e["jour"], premier_ecart(e["attendu"], obtenus)))
 
     def test_les_sources_sans_autre_test_sont_enregistrees(self):
-        # Les 16 sources qui n'avaient aucun test de lecture (audit A-28) ;
+        # Les sources qui n'avaient aucun test de lecture (audit A-28) ;
         # le LOU et le Sonic ne le seront jamais (voir enregistrer.EXCLUES).
-        for cle in ("celestins", "improvidence", "espace_gerson", "auditorium", "agendarts",
+        for cle in ("celestins", "espace_gerson", "auditorium", "agendarts",
                     "chapelle_trinite", "bourse_du_travail", "mac_lyon", "le_sucre",
                     "periscope", "la_commune", "asvel", "asvel_feminin", "volley",
                     "handball", "villemorte"):
@@ -65,7 +65,7 @@ class OutilDEnregistrement(unittest.TestCase):
 
     def test_une_source_exclue_n_est_jamais_sollicitee(self):
         with mock.patch.object(enregistrer, "_ENVOI", side_effect=AssertionError("réseau")):
-            for cle in ("rugby", "sonic", "complexe"):
+            for cle in ("rugby", "sonic"):
                 with self.assertRaises(SystemExit) as e:
                     enregistrer.enregistrer(cle)
                 self.assertIn("jamais enregistrée", str(e.exception))

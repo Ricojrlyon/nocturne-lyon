@@ -63,7 +63,6 @@ UA = "nocturne-lyon-events/1.0 (+https://github.com/Ricojrlyon/nocturne-lyon)"
 EXCLUES = {
     "rugby": "la billetterie du LOU (billetterie.lourugby.fr) ne doit jamais être sollicitée",
     "sonic": "son robots.txt interdit tout robot (Disallow: /)",
-    "complexe": "son hébergeur filtre les robots (SiteGround) : on ne le sollicite pas pour un test",
 }
 
 # Les fichiers du dépôt qu'un collecteur lit, par module : (attribut qui
@@ -101,8 +100,8 @@ def _ecrire(cle: str, donnees: dict) -> None:
     PAGES.mkdir(exist_ok=True)
     texte = json.dumps(donnees, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     # xz et non gzip : gzip ne voit les répétitions que sur 32 Ko, et les
-    # pages d'une même salle se répètent d'une page à l'autre (les 55
-    # pages Mapado d'Improvidence : 1 540 Ko en gzip, 91 Ko en xz). Le même
+    # pages d'une même salle se répètent d'une page à l'autre (55
+    # pages d'une boutique Mapado : 1 540 Ko en gzip, 91 Ko en xz). Le même
     # enregistrement donne le même fichier, octet pour octet.
     chemin(cle).write_bytes(lzma.compress(texte.encode("utf-8"),
                                           preset=9 | lzma.PRESET_EXTREME))

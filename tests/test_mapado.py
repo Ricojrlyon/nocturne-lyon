@@ -1,5 +1,4 @@
-"""Les boutiques Mapado (Improvidence, Espace Gerson, Chapelle de la
-Trinité) : la page d'un spectacle ne porte que ses sept prochaines séances
+"""Les boutiques Mapado (Espace Gerson, Chapelle de la Trinité) : la page d'un spectacle ne porte que ses sept prochaines séances
 (audit A-05). La suite ne se lit que par l'API de Mapado, que son
 robots.txt interdit : on compte ce qui manque, et on le dit. Page
 synthétique, qui reprend le JSON embarqué de la vraie (relevé du

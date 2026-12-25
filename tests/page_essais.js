@@ -700,14 +700,14 @@
       await pause(300);
       // A-17 : le bouton agenda d'une carte retrouve SA séance, heure
       // comprise, même quand le même titre se joue deux fois le même soir.
-      // Le 3 octobre, « COMEDY CLUB » au Complexe, à 20:00 et à 22:00 : la
-      // journée est amenée à l'écran, le groupe du Complexe déplié.
+      // Le 3 octobre, « Le banquet d'Astérix » se donne deux fois au musée
+      // des Confluences : la journée est amenée à l'écran, son groupe déplié.
       document.querySelectorAll('.day-pill')[2].click();
       await pause(700);
-      const groupeComplexe = [...document.querySelectorAll('#feed button.event[data-venue-day]')]
-        .find(b => b.dataset.venueDay.includes('2026-10-03') && b.dataset.venueDay.includes('Complexe'));
-      if (groupeComplexe) {
-        groupeComplexe.click();
+      const groupe = [...document.querySelectorAll('#feed button.event[data-venue-day]')]
+        .find(b => b.dataset.venueDay.includes('2026-10-03') && b.dataset.venueDay.includes('Confluences'));
+      if (groupe) {
+        groupe.click();
         await pause(500);
       }
       const cartes = [...document.querySelectorAll('#feed .event')];

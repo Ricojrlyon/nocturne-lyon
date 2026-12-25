@@ -2,7 +2,9 @@
 
 tests/donnees/chaine_reference.json.gz garde ce que les 35 collecteurs et
 les 2 agrégateurs ont rendu le 1er octobre 2026 - 3 395 événements bruts -
-et le fil qu'aggregate.main() en a publié : 2 985 événements. Le test
+et le fil qu'aggregate.main() en publie. Trois de ces salles ne sont plus
+montrées depuis (aggregate.SALLES_ECARTEES) : la collecte les garde, le fil
+ne doit plus rien en dire. Le test
 rejoue la collecte, à la même date figée, et exige le même fil, au
 caractère près : ordre, fusions du dédoublonnage, catégories comblées,
 graphies des lieux.

@@ -43,13 +43,13 @@ from pathlib import Path
 from typing import Callable, List
 
 from scrapers import Event
-from scrapers.base import HORIZON_JOURS, OFFSITE_PLUSIEURS, debut_de_plage
+from scrapers.base import HORIZON_JOURS, OFFSITE_PLUSIEURS, debut_de_plage, sans_accents
 from scrapers import (
     le_sucre, les_subs, marche_gare, radiant, la_rayonne, transbordeur,
     petit_salon, sonic, periscope, la_commune,
     heat, halle_tony_garnier,
     opera_lyon, tng,
-    bourse_du_travail, improvidence, espace_gerson, complexe,
+    bourse_du_travail, espace_gerson,
     celestins, tnp, maison_de_la_danse, croix_rousse, comedie_odeon,
     chapelle_trinite,
     agendarts, auditorium, confluences, beaux_arts, iac, mac_lyon,
@@ -79,9 +79,7 @@ SCRAPERS: list[tuple[str, Callable[[], List[Event]]]] = [
     ("Opéra de Lyon",           opera_lyon.fetch),
     ("TNG",                     tng.fetch),
     ("Bourse du Travail",       bourse_du_travail.fetch),
-    ("Improvidence",            improvidence.fetch),
     ("Espace Gerson",           espace_gerson.fetch),
-    ("Le Complexe",             complexe.fetch),
     ("Célestins",               celestins.fetch),
     ("TNP",                     tnp.fetch),
     ("Maison de la Danse",      maison_de_la_danse.fetch),
@@ -108,6 +106,21 @@ FILTRES_DE_SALLE: dict[str, Callable[[str], bool]] = {
     "IAC Villeurbanne": iac.exclu,
     "Marché Gare": marche_gare.exclu,
 }
+
+# Les salles que le site ne montre plus, par choix de son éditeur
+# (25/12/2026) : Au Rikiki, Le Complexe café-théâtre et Improvidence. Elles
+# n'ont plus de collecteur, et ce que les agrégateurs en disent est écarté
+# (étape 2.3). « Rikiki » et « Improvidence » se reconnaissent où qu'ils
+# soient dans le nom du lieu ; « complexe » est un mot courant - complexe
+# sportif, complexe aquatique -, seuls les noms de cette salle-là comptent.
+#
+# Pour en retirer une autre : l'ajouter ici, ET effacer ses événements
+# d'events.json dans le même envoi. Sans cela, les garde-fous la croient en
+# panne, et la remettent au programme sept jours de suite.
+SALLES_ECARTEES = re.compile(
+    r"\brikiki\b|\bimprovidence\b"
+    r"|\bcomplexe (?:cafe theatre|du rire)\b"
+    r"|^(?:cafe theatre |theatre )?(?:le )?complexe(?: lyon)?$")
 
 # Aggregators - priority lower than venue scrapers (lose against them on
 # duplicates). Among themselves, higher priority wins.
@@ -318,8 +331,8 @@ _ABANDONS: list = []
 # n'a dépassé 20 %. Le seuil n'aurait jamais sonné, et il attrape une perte
 # de trente pour cent.
 #
-# Il ne peut pas bloquer pour UNE salle : la plus grosse, Le Complexe, pèse
-# onze pour cent du fil, et celles qui s'effondrent ont de toute façon été
+# Il ne peut pas bloquer pour UNE salle : la plus grosse, les Célestins, pèse
+# douze pour cent du fil, et celles qui s'effondrent ont de toute façon été
 # reprises à l'étape 6b, avant ce contrôle.
 #
 # Ce garde-fou ne peut qu'EMPÊCHER une publication, jamais modifier le fil.
@@ -338,7 +351,7 @@ VOLUME_FIGE_JOURS_MAX = 3
 
 # Une source directe se reconnaît à son HÔTE : tout ce qui n'est ni le
 # Petit Bulletin ni Ville Morte vient du site d'une salle. Les boutiques
-# Mapado (improvidence.mapado.com, espacegerson.mapado.com) en font
+# Mapado (espacegerson.mapado.com, trinitelyon.mapado.com) en font
 # partie - ce sont les billetteries des salles, pas un agrégateur.
 _HOTES_AGREGATEURS = ("petit-bulletin.fr", "villemorte.fr")
 
@@ -801,6 +814,24 @@ def _collecter() -> tuple[list[tuple[Event, int]], list, dict]:
             _alerte("source en échec",
                     f"[source en échec] {name} - {type(e).__name__}: {e}")
     return all_tagged, report, lieux
+
+
+def _salle_ecartee(lieu: str | None) -> bool:
+    """Ce nom de lieu est-il celui d'une salle que le site ne montre plus ?"""
+    return bool(SALLES_ECARTEES.search(
+        re.sub(r"[\W_]+", " ", sans_accents(lieu)).strip()))
+
+
+def _sans_les_salles_ecartees(all_tagged: list[tuple[Event, int]]
+                              ) -> list[tuple[Event, int]]:
+    """Étape 2.3 : sans les salles de SALLES_ECARTEES, d'où qu'elles
+    viennent, ni ce qu'une autre salle joue chez elles."""
+    gardes = [(e, p) for e, p in all_tagged
+              if not (_salle_ecartee(e.venue) or _salle_ecartee(e.offsite_venue))]
+    if len(gardes) < len(all_tagged):
+        print(f"[salles écartées] {len(all_tagged) - len(gardes)} "
+              f"événement(s) d'une salle que le site ne montre plus")
+    return gardes
 
 
 def _ecarter_les_plages_d_agregateur(all_tagged: list[tuple[Event, int]]
@@ -1453,6 +1484,7 @@ def main() -> int:
     1 quand le fil n'a pas été écrit."""
     _ABANDONS.clear()
     all_tagged, report, lieux = _collecter()
+    all_tagged = _sans_les_salles_ecartees(all_tagged)
     all_tagged = _ecarter_les_plages_d_agregateur(all_tagged)
     all_tagged = _appliquer_les_regles_des_salles(all_tagged)
     all_tagged = _sans_les_seances_en_trop(all_tagged)

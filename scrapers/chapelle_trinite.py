@@ -5,7 +5,7 @@ La salle n'avait jusqu'ici que ce que les agrégateurs voulaient bien en
 dire - onze cartes, quand sa saison en compte trente-quatre. Sa
 billetterie est une boutique Mapado, trinitelyon.mapado.com, et toute la
 mécanique de lecture est dans scrapers/mapado.py, partagée avec
-l'Improvidence et l'Espace Gerson.
+l'Espace Gerson.
 
 TOUS LES SPECTACLES DE LA BOUTIQUE SE JOUENT DANS LES MURS - les 34 y
 portent le même Venue, « Chapelle de la Trinité », 29-31 rue de la

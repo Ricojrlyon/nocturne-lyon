@@ -1038,10 +1038,9 @@
      brightness un cran plus bas que les affiches (0,40 contre 0,42) :
      un logo est un aplat, il n'a pas le bruit d'une photographie et
      ressort donc plus fort à luminosité égale. */
-  /* Cartouche blanc, sur TOUTE la carte. Sans lui, les logos ajourés
-     - Improvidence, Le Complexe, le médaillon de l'Institut Lumière -
-     posaient leurs traits sombres sur un fond sombre et se lisaient
-     mal ; Les Subsistances, dont le fichier porte déjà son fond blanc,
+  /* Cartouche blanc, sur TOUTE la carte. Sans lui, un logo ajouré - le
+     médaillon de l'Institut Lumière - posait ses traits sombres sur un
+     fond sombre et se lisait mal ; Les Subsistances, dont le fichier porte déjà son fond blanc,
      faisaient exception et rompaient l'unité. Le cartouche met les
      salles sur le même pied et rend au logo le support pour lequel il a
      été dessiné : du papier.
@@ -2577,7 +2576,7 @@
     <div class="pied-infos">
       <div>données scrapées sur les sites des lieux</div>
       <div><span id="footerIndex">-</span> événements ·
-           <span id="footerVenues">-</span> lieux · <span id="footerSources">37</span> sources</div>
+           <span id="footerVenues">-</span> lieux · <span id="footerSources">35</span> sources</div>
       <div>dernière mise à jour <span id="lastUpdated">-</span></div>
       <div class="astuce-appli">en application : « installer » dans le menu
            du navigateur ; sur iphone, partager puis « sur l'écran d'accueil »</div>
@@ -2604,7 +2603,7 @@ const VENUE_GROUPS = [
   { name: 'soirée',                venues: ['Le Sucre', 'Le Petit Salon', 'Le Transbordeur', 'La Rayonne', 'La Marquise'] },
   { name: 'concerts',              venues: ['Marché Gare', 'Le Sonic', 'Le Périscope', 'Toï Toï le Zinc', "L'Épicerie Moderne", "A Thou Bout d'Chant", "Bar Rock'n Eat"] },
   { name: 'lieux hybrides',        venues: ['La Commune', 'HEAT', 'Les Subsistances', 'Grrrnd Zero', 'Boskop', "Maison de l'écologie"] },
-  { name: 'théâtre & danse',       venues: ['Opéra national de Lyon', 'TNG', 'Maison de la Danse', 'Improvidence', 'Espace Gerson', 'Le Complexe café-théâtre',
+  { name: 'théâtre & danse',       venues: ['Opéra national de Lyon', 'TNG', 'Maison de la Danse', 'Espace Gerson',
                                      'Célestins, théâtre de Lyon',
                                      'TNP - Théâtre National Populaire',
                                      'Théâtre de la Croix-Rousse',
@@ -2628,7 +2627,7 @@ const VENUE_GROUPS = [
    Map each venue to its rank so we can sort cards by group. */
 /* Lieux épinglés en fin de journée, quel que soit leur groupe.
    Le groupe pilote à la fois le filtre ET l'ordre d'affichage ; ce rang
-   les découple. Improvidence joue tous les soirs, jusqu'à trois
+   les découple. L'Espace Gerson joue presque tous les soirs, plusieurs
    spectacles, et sortirait sinon à la place de « théâtre & danse » -
    soit avant la plupart des salles, en tête de presque chaque journée.
    La valeur dépasse 999, rang des lieux sans groupe, pour passer aussi
@@ -2637,12 +2636,9 @@ const VENUE_GROUPS = [
    fait passer APRÈS les cartes du Petit Bulletin et de Ville Morte, dont
    les lieux inconnus tombent précisément à 999. L'ordre par source
    (salle avant agrégateurs) ne départage qu'à rang égal, un 999 aurait
-   donc laissé ces salles devant eux.
-   Espace Gerson avant Improvidence, comme demandé. */
+   donc laissé cette salle devant eux. */
 const VENUES_PINNED_LAST = new Map([
   ['Espace Gerson', 5000],
-  ['Le Complexe café-théâtre', 7000],
-  ['Improvidence', 10000],
 ]);
 
 /* Logos de salle, pour les cartes groupées uniquement (voir groupCard).
@@ -2651,18 +2647,15 @@ const VENUES_PINNED_LAST = new Map([
 
    Chaque fichier est recadré sur la boîte de son dessin. C'est ce qui
    rend ces pourcentages comparables : les originaux portent des marges
-   vides très inégales - 67 % pour Improvidence, 55 % pour Le Complexe,
-   0 % pour Gerson - et sans recadrage une même valeur donnait des
-   dessins de tailles très différentes.
+   vides très inégales - de 0 à 67 % -, et sans recadrage une même valeur
+   donnait des dessins de tailles très différentes.
 
    `k` est la hauteur en pour cent de la carte. Les Subsistances sont à
    102 % et non 150 % parce que leur marque est un ruban de ratio 2,12,
    le plus large des quatre : à 150 % elle sortirait largement de la
    carte. Les trois autres sont entre 0,98 et 1,33. */
 const VENUE_LOGOS = new Map([
-  ['Improvidence',             { f: 'logos/improvidence.png',     k: 150 }],
   ['Espace Gerson',            { f: 'logos/espace-gerson.png',    k: 150 }],
-  ['Le Complexe café-théâtre', { f: 'logos/le-complexe.png',      k: 150 }],
   ['Les Subsistances',         { f: 'logos/les-subsistances.png', k: 102 }],
   ['Institut Lumière',         { f: 'logos/institut-lumiere.svg',  k: 150 }],
   ['Célestins, théâtre de Lyon',
@@ -2832,7 +2825,7 @@ const TYPE_BUCKETS = [
   // both "theatre" (no accent) and "théâtre" (with accent) variants.
   { key: 'humour',      label: 'humour',      match: /humour|stand[\s-]?up|one[\s-]?man|comedy|caf[ée][\s-]*th[ée][aâ]tre/i },
   // « Impro » est du THÉÂTRE d'improvisation : c'est la catégorie du Petit
-  // Bulletin pour Improvidence, l'Espace Gerson, les matchs d'impro. Elle
+  // Bulletin pour l'Espace Gerson, les matchs d'impro. Elle
   // était rangée en jazz, donc en musique (corrigé le 2026-10-14) ; aucune
   // source n'écrit « impro » pour de la musique improvisée.
   { key: 'theatre',     label: 'théâtre',     match: /th[ée][aâ]tre|spectacle\s*musical|com[ée]die\s*musicale|cabaret|\bimpro\b/i },

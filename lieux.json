@@ -11,7 +11,6 @@
   "lieux": [
     {"nom": "Amphithéâtre de l'Opéra", "arr": "1er", "pos": [45.7677, 4.83604], "note": "place de la Comédie - la petite salle de l'Opéra"},
     {"nom": "Bar des Capucins", "arr": "1er", "pos": [45.76881, 4.8324], "note": "place des Capucins"},
-    {"nom": "Le Complexe café-théâtre", "arr": "1er", "pos": [45.76914, 4.83286], "note": "7 rue des Capucins"},
     {"nom": "Opéra national de Lyon", "arr": "1er", "pos": [45.7677, 4.83604]},
     {"nom": "Les Subsistances", "arr": "1er", "pos": [45.76823, 4.81689]},
     {"nom": "Musée des Beaux-Arts", "arr": "1er", "pos": [45.7667, 4.83365], "ferme": {"jours": ["mardi"], "dates": ["01-01", "05-01", "05-08", "07-14", "08-15", "11-01", "11-11", "12-25", "2027-03-29", "2027-05-06", "2027-05-17", "2028-04-17", "2028-05-25", "2028-06-05"]}},
@@ -53,7 +52,6 @@
     {"nom": "Palais de la Mutualité Salle Edouard Herriot", "arr": "3e", "pos": [45.75666, 4.84136], "note": "variante sans tiret/accent"},
     {"nom": "Salle Des Rancy", "arr": "3e", "pos": [45.75601, 4.84773], "note": "249 rue Vendôme"},
     {"nom": "Lieu Privé à Montchat 69003", "arr": "3e"},
-    {"nom": "Improvidence", "arr": "3e", "pos": [45.75785, 4.84197], "note": "6 rue Chaponnay (source : billetterie Mapado)"},
     {"nom": "Friche Artistique Lamartine | La Robinetterie", "arr": "3e", "pos": [45.74919, 4.88069], "note": "rue Lamartine"},
     {"nom": "La Cadette - Librairie Vivement Dimanche", "arr": "4e", "pos": [45.77743, 4.83231], "note": "16 grande-rue de la Croix-Rousse"},
     {"nom": "Agend'arts", "arr": "4e", "pos": [45.77618, 4.83495]},

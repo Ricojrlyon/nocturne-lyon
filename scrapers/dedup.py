@@ -66,22 +66,10 @@ VENUE_CANONICAL: dict[str, list[str]] = {
     "HEAT":                   ["heat"],
     "La Halle Tony Garnier":  ["halle tony garnier", "halle tony-garnier"],
     "Bourse du Travail":      ["bourse du travail"],
-    # Mapado nomme la salle "Improvidence Cafe-Theatre", le Petit
-    # Bulletin "Improvidence" : sans cette entree les deux sources
-    # tomberaient dans deux groupes distincts et la dedup ne les
-    # verrait jamais se croiser.
-    "Improvidence":           ["improvidence",
-                               "improvidence cafe theatre",
-                               "l improvidence",
-                               "improvidence lyon"],
     # Le Petit Bulletin remonte aussi cette salle ; sans l'entree les deux
     # sources tomberaient dans deux groupes de dedup distincts.
     "Espace Gerson":          ["espace gerson", "gerson",
                                "l espace gerson"],
-    # Le Petit Bulletin l'ecrit « Le Complexe cafe-theatre ».
-    "Le Complexe café-théâtre": ["le complexe cafe theatre",
-                                 "complexe cafe theatre",
-                                 "le complexe", "complexe"],
     # === New venues from aggregators (canonical names) ===
     "Comédie Odéon":          ["comedie odeon", "la comedie odeon",
                                "theatre comedie odeon"],

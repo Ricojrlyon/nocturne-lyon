@@ -1,10 +1,10 @@
 """Lecture commune des billetteries Mapado.
 
 Mapado est une plateforme de billetterie très répandue chez les salles
-françaises, et plusieurs salles de nocturne l'utilisent (Improvidence,
-Espace Gerson). Leurs boutiques sont des Next.js : chaque page embarque
-son état d'hydratation en JSON dans <script id="__NEXT_DATA__">, sous
-forme d'objets d'API au format Hydra.
+françaises, et plusieurs salles de nocturne l'utilisent (Espace Gerson,
+Chapelle de la Trinité). Leurs boutiques sont des Next.js : chaque page
+embarque son état d'hydratation en JSON dans <script id="__NEXT_DATA__">,
+sous forme d'objets d'API au format Hydra.
 
 C'est ce JSON qu'on lit, PAS le HTML. Les classes CSS de Mapado sont des
 hachages de styled-components (« TicketingItem__Container-sc-1uevklp-0 »)
@@ -21,7 +21,6 @@ Deux étapes, une seule requête pour la première :
 Le filtrage par lieu ne repose sur aucune heuristique : chaque Ticketing
 porte son Venue avec nom, adresse, code postal et ville en clair. C'est
 indispensable, une boutique n'étant PAS synonyme d'une salle :
-  * Improvidence exploite aussi une salle à Bordeaux ;
   * Espace Gerson programme aussi à la Salle Victor Hugo, à la Salle Paul
     Garcin et à la Bourse du Travail - cette dernière étant déjà scrappée
     en direct par nocturne, l'attribuer à Gerson créerait des doublons au

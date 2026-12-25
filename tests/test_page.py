@@ -322,7 +322,7 @@ class PageLot6(unittest.TestCase):
     def test_l_agenda_de_chaque_seance_a_son_heure(self):
         # A-17 : deux séances du même titre le même soir partageaient la
         # clé de leur bouton, et l'agenda de l'une recevait l'heure de
-        # l'autre (« COMEDY CLUB » au Complexe, 20:00 et 22:00).
+        # l'autre (« COMEDY CLUB », à 20:00 et à 22:00).
         a = self.releve["agenda_par_seance"]
         self.assertGreater(a["soirs_a_deux_seances"], 0)
         self.assertEqual(a["heures_fausses"], 0)

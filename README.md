@@ -1,14 +1,14 @@
 # *nocturne · lyon
 
 Le programme culturel de Lyon (concerts, clubs, théâtre, danse, expos,
-sport), relevé chaque nuit sur les sites de 35 salles, musées et clubs et
+sport), relevé chaque nuit sur les sites de 33 salles, musées et clubs et
 de deux agendas, et affiché sur une page statique hébergée par GitHub
 Pages : <https://ricojrlyon.github.io/nocturne-lyon/>
 
 ## Fonctionnement
 
 ```
-35 collecteurs de salle ──┐
+33 collecteurs de salle ──┐
                           ├─→ dédoublonnage ─→ events.json ─→ index.html
 2 agrégateurs ────────────┘        │
 (Petit Bulletin, Ville Morte)      ├─→ venue_arrondissements.json (géocodage)
@@ -101,8 +101,6 @@ la ligne à ajouter.
   et La Rayonne : dix secondes).
 - Une fiche déjà lue est gardée en cache.
 - Nominatim est interrogé une fois par seconde au plus.
-- Quand l'hébergeur du Complexe demande une vérification anti-robot, le
-  robot n'insiste pas : la salle est reprise de la veille.
 
 ## Lancer localement
 
