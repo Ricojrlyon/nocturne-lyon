@@ -702,9 +702,8 @@
   }
   /* Boutons de famille, dans la barre de journée. L'état est GLOBAL -
      éteindre « expos » l'éteint partout - mais le compte est celui du
-     JOUR : c'est ce qui permet de décider sans faire défiler. Le compte
-     est celui des CARTES, grappes comprises, donc exactement ce qui
-     apparaîtra. */
+     JOUR : c'est ce qui permet de décider sans faire défiler. Il compte
+     des ÉVÉNEMENTS, comme le total de la barre, dont il est une part. */
   .day-bar .db-familles {
     display: flex;
     gap: 5px;
@@ -2450,8 +2449,8 @@
     <div class="filter-row primary">
       <div class="filter-search-wrap">
         <input class="filter-search" id="filterSearch" type="search"
-          placeholder="lieu, artiste ou événement" autocomplete="off" spellcheck="false"
-          aria-label="rechercher un lieu, un artiste ou un événement">
+          placeholder="lieu, artiste, titre ou genre" autocomplete="off" spellcheck="false"
+          aria-label="rechercher un lieu, un artiste, un titre ou un genre">
         <button class="filter-search-clear" id="filterSearchClear" aria-label="effacer">✕</button>
       </div>
       <button class="chip drawer-toggle" id="drawerToggle" type="button"
@@ -2955,6 +2954,22 @@ function familleOf(category) {
   return FAMILLE_DE_BUCKET.get(bucketOf(category)) || 'autres';
 }
 
+/* Les noms sous lesquels la page range un genre - le tag, puis la famille -,
+   pour la recherche. « autre » et « autres » ne nomment rien : ils n'y
+   sont pas. */
+function nomsDuGenre(category) {
+  const bucket = bucketOf(category), famille = familleOf(category);
+  return [ALL_BUCKETS.find(b => b.key === bucket).label, FAMILLES.find(f => f.key === famille).label]
+    .filter(nom => nom !== 'autre' && nom !== 'autres');
+}
+
+/* Combien d'ÉVÉNEMENTS dans ces occurrences : la seule unité que la page
+   compte, partout (M4.3). Une exposition de trois mois a une occurrence par
+   jour, et reste un événement ; _rang est sa place dans le fil. */
+function compterEvenements(occurrences) {
+  return new Set(occurrences.map(o => o._rang)).size;
+}
+
 /* Famille d'une CARTE. Une grappe (lieu, jour) est une carte unique et
    prend la catégorie majoritaire de ses événements - la même que celle
    qu'elle affiche en pied, pour que le compte annoncé et l'étiquette
@@ -2963,10 +2978,12 @@ function familleDeCarte(evs) {
   return familleOf(evs.length >= 2 ? majorityCategory(evs) : evs[0].category);
 }
 
-/* Comptes par famille pour une journée, en CARTES et non en événements :
-   le regroupement par lieu est refait à l'identique de l'affichage. */
+/* Comptes par famille, en ÉVÉNEMENTS : leur somme est le compte de la
+   journée, écrit à côté. Chacun va dans la famille de sa CARTE, celle que
+   le bouton montre ou cache : le regroupement par lieu est refait à
+   l'identique de l'affichage. */
 function comptesParFamille(list) {
-  const n = new Map(FAMILLES.map(f => [f.key, 0]));
+  const vus = new Map(FAMILLES.map(f => [f.key, []]));
   // Groupé par (jour, lieu) et non par lieu seul : appelé sur une seule
   // journée les deux reviennent au même, mais l'état vide s'en sert sur
   // toute la période, où un même lieu deux soirs de suite fait bien deux
@@ -2977,11 +2994,8 @@ function comptesParFamille(list) {
     if (!parJour.has(cle)) parJour.set(cle, []);
     parJour.get(cle).push(e);
   }
-  for (const evs of parJour.values()) {
-    const k = familleDeCarte(evs);
-    n.set(k, (n.get(k) || 0) + 1);
-  }
-  return n;
+  for (const evs of parJour.values()) vus.get(familleDeCarte(evs)).push(...evs);
+  return new Map([...vus].map(([k, evs]) => [k, compterEvenements(evs)]));
 }
 
 /* Retire les événements dont la CARTE appartient à une famille éteinte.
@@ -3009,7 +3023,7 @@ function famillesHtml(comptes) {
     const inerte = n === 0 && !choisie;
     return '<button type="button" class="fam-chip' + (eteinte ? ' masquee' : '') + '" data-famille="' + f.key + '"'
          + ' aria-pressed="' + choisie + '"' + (inerte ? ' disabled' : '')
-         + ' title="' + escapeHtml(f.label) + ' - ' + n + ' carte'
+         + ' title="' + escapeHtml(f.label) + ' - ' + n + ' événement'
          + (n > 1 ? 's' : '') + (eteinte ? ', masquée' : '') + '">'
          + escapeHtml(f.label) + '<span class="fam-n">' + n + '</span></button>';
   });
@@ -4371,12 +4385,14 @@ document.getElementById('clearFilters').addEventListener('click', () => {
 
 /* ---------- search input ---------- */
 /* Forme minuscule sans accents pour la recherche : « theatre » doit
-   trouver « Théâtre ». Même logique NFD que inferGroupForVenue. */
+   trouver « Théâtre », « l'ete » « L’été » et « coeur » « Cœur ». Même
+   logique NFD que inferGroupForVenue. */
 function normSearch(s) {
   return (s || '')
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\u2019/g, "'").replace(/œ/g, 'oe').replace(/æ/g, 'ae');
 }
 
 (function () {
@@ -4473,12 +4489,14 @@ function expandOccurrences(events) {
   const today = aujourdhui();
   const horizon = new Date(today.getTime() + HORIZON_JOURS * dayMs);
   const horizonIso = isoOf(horizon);
-  for (const e of events) {
+  for (const [_rang, e] of events.entries()) {
     // Le texte que la recherche parcourt, normalisé une seule fois (audit
     // A-15) : il l'était à chaque frappe, pour chaque occurrence. Un saut
     // de ligne sépare les champs : une recherche ne déborde pas de l'un
-    // sur l'autre.
-    const _texte = [e.title, e.venue, e.subtitle].map(normSearch).join('\n');
+    // sur l'autre. Le genre s'y trouve comme la source l'écrit, et sous les
+    // noms que la page lui donne : « humour » trouve aussi « café-théâtre ».
+    const _texte = [e.title, e.venue, e.subtitle, e.category, ...nomsDuGenre(e.category)]
+      .map(normSearch).join('\n');
     const start = parseIso(e.date_start);
     const end = e.date_end ? parseIso(e.date_end) : start;
     const totalDays = Math.round((end - start) / dayMs) + 1;
@@ -4489,7 +4507,7 @@ function expandOccurrences(events) {
       // Série entièrement au-delà de l'horizon - un agrégateur annonce
       // parfois à deux ans. Une carte à sa date d'ouverture, pour ne pas
       // la faire disparaître du feed.
-      out.push({ ...e, _texte, _date: e.date_start, _totalDays: totalDays,
+      out.push({ ...e, _rang, _texte, _date: e.date_start, _totalDays: totalDays,
                  _isLast: totalDays === 1 });
       continue;
     }
@@ -4502,7 +4520,7 @@ function expandOccurrences(events) {
          d.setDate(d.getDate() + 1)) {
       const iso = isoOf(d);
       if (fermeture && ferme(fermeture, iso)) continue;
-      out.push({ ...e, _texte, _date: iso, _totalDays: totalDays,
+      out.push({ ...e, _rang, _texte, _date: iso, _totalDays: totalDays,
                  _isLast: iso === dernier });
     }
   }
@@ -4516,7 +4534,9 @@ function filtered() {
   // sont écartées ici.
   const ceJour = isoOf(aujourdhui());
   const periode = periodeChoisie(ceJour);
-  const q = state.search;
+  // Chaque mot compte pour lui-même, dans n'importe quel ordre : « chamoux
+  // camille » trouve Camille Chamoux, « humour gerson » celui de l'Espace Gerson.
+  const mots = state.search.split(/\s+/).filter(Boolean);
   return state.occurrences.filter(occ => {
     if (occ._date < ceJour) return false;
     if (periode && (occ._date < periode[0] || occ._date > periode[1])) return false;
@@ -4525,9 +4545,9 @@ function filtered() {
     if (state.tags.size && !state.tags.has(bucketOf(occ.category))) return false;
     if (state.voirFavoris && !state.favoris.has(cleEvenement(occ))
         && !state.salles.has(occ.venue)) return false;
-    // Titre, lieu et sous-titre (les line-ups d'artistes, ex. Le Sucre),
-    // normalisés au chargement (_texte, voir expandOccurrences).
-    if (q && !occ._texte.includes(q)) return false;
+    // Titre, lieu, sous-titre (les line-ups d'artistes, ex. Le Sucre) et
+    // genre, normalisés au chargement (_texte, voir expandOccurrences).
+    if (!mots.every(m => occ._texte.includes(m))) return false;
     return true;
   });
 }
@@ -4617,6 +4637,7 @@ function renderCarte(feed, events) {
 
   const i = jours.indexOf(jour);
   const n = visibles.length;
+  annoncer(nomDuJour(jour) + ' : ' + evenementsAnnonces(n));
   const html = ['<section class="carte-vue">',
     '<div class="carte-tete">',
     '<button type="button" class="carte-saut" data-saut="-1" aria-label="journée précédente"'
@@ -5206,7 +5227,6 @@ function renderFeed() {
     return;
   }
   if (state.vue === 'carte') {
-    annoncer(evenementsAnnonces(events.length));
     renderCarte(feed, events);
     return;
   }
@@ -5275,7 +5295,7 @@ function renderFeed() {
                    + '</div>';
     return;
   }
-  annoncer(evenementsAnnonces(jours.reduce((n, j) => n + j.visibles.length, 0)));
+  annoncer(evenementsAnnonces(compterEvenements(jours.flatMap(j => j.visibles))));
   construireLeFil(feed, jours, ancre);
 }
 
@@ -5520,7 +5540,7 @@ function dayCardsHtml(iso, list) {
     if (!dedans.length) continue;          // pas de section vide
     out.push('<section class="fam-section">');
     out.push('<h3 class="fam-titre">' + escapeHtml(f.label)
-           + '<span class="ft-n">' + dedans.length + '</span></h3>');
+           + '<span class="ft-n">' + dedans.reduce((n, [, evs]) => n + evs.length, 0) + '</span></h3>');
     out.push(grilleHtml(iso, dedans));
     out.push('</section>');
   }
@@ -6303,9 +6323,9 @@ if ('serviceWorker' in navigator) {
     if (rubansFaits) return;
     rubansFaits = true;
     const lieux = new Set(aVenir.map(o => o.venue)).size;
-    const morceaux = [nb(state.events.length) + ' événements', nb(lieux) + ' lieux',
+    const morceaux = [nb(compterEvenements(aVenir)) + ' événements', nb(lieux) + ' lieux',
       ($('footerSources') || {}).textContent + ' sources', ceSoir.length + ' ce soir',
-      ...(exposDuJour ? [expos(exposDuJour) + ' aujourd’hui'] : []), we.length + ' ce weekend', 'mis à jour ' + (($('lastUpdated') || {}).textContent || '')];
+      ...(exposDuJour ? [expos(exposDuJour) + ' aujourd’hui'] : []), we + ' ce weekend', 'mis à jour ' + (($('lastUpdated') || {}).textContent || '')];
     ecrire('sgRubanChiffres', (morceaux.join(' ✦ ') + ' ✦ ').repeat(4));
     const titres = [...new Set(ceSoir.map(o => (o.title || '').trim()).filter(Boolean))].slice(0, 14);
     ecrire('sgRubanSoir', ('ce soir ▸ ' + (titres.join(' ✦ ') || 'rien d’annoncé') + ' ✦ ').repeat(3));
@@ -6318,7 +6338,7 @@ if ('serviceWorker' in navigator) {
     const duJour = aVenir.filter(o => o._date === aujourd);
     const ceSoir = sorties(duJour);
     const [ven, dim] = weekendDe(aujourd);
-    const we = aVenir.filter(o => o._date >= ven && o._date <= dim);
+    const we = compterEvenements(aVenir.filter(o => o._date >= ven && o._date <= dim));
     rubans(aujourd, aVenir, ceSoir, duJour.length - ceSoir.length, we);
 
     // Ce que la page montre : la première journée, ou tout le résultat
@@ -6326,31 +6346,32 @@ if ('serviceWorker' in navigator) {
     const jours = [...new Set(vus.map(o => o._date))].sort();
     const premier = jours[0];
     const duPremier = vus.filter(o => o._date === premier);
+    const trouves = compterEvenements(vus);
     const cle = state.search ? 'recherche' : state.voirFavoris ? 'favoris' : state.when;
     const c = CHAINES[cle] || CHAINES.all;
     let gros, mot = false, sous, n, l, texteAnneau, e1, e2;
     if (!vus.length) {
       gros = '0'; sous = 'rien pour ces filtres'; n = '0'; l = 'lieux';
-      texteAnneau = '★ aucun événement ★ essayez « tout »'; e1 = 'tout'; e2 = nb(aVenir.length);
+      texteAnneau = '★ aucun événement ★ essayez « tout »'; e1 = 'tout'; e2 = nb(compterEvenements(aVenir));
     } else if (cle === 'all') {
       const soir = sorties(duPremier), nExpos = duPremier.length - soir.length;
       gros = String(soir.length);
       sous = (premier === aujourd ? 'ce soir · ' : '') + jourEnClair(premier)
         + (nExpos ? ' +\u00a0' + expos(nExpos).replace(' ', '\u00a0') : '');
       n = String(new Set(soir.map(o => o.venue)).size); l = 'lieux';
-      texteAnneau = `★ ${ceSoir.length} ce soir ★ ${we.length} ce weekend`;
-      e1 = 'w-e'; e2 = String(we.length);
+      texteAnneau = `★ ${ceSoir.length} ce soir ★ ${we} ce weekend`;
+      e1 = 'w-e'; e2 = String(we);
     } else if (cle === 'recherche') {
       gros = '« ' + state.search + ' »'; mot = true;
-      sous = vus.length + ' résultat' + (vus.length > 1 ? 's' : '') + ' · dès ' + court(premier);
-      n = String(vus.length); l = 'trouvés';
-      texteAnneau = '★ lieu ★ artiste ★ événement'; e1 = 'jours'; e2 = String(jours.length);
+      sous = trouves + ' résultat' + (trouves > 1 ? 's' : '') + ' · dès ' + court(premier);
+      n = String(trouves); l = 'trouvés';
+      texteAnneau = '★ lieu ★ artiste ★ genre'; e1 = 'jours'; e2 = String(jours.length);
     } else {
-      gros = String(vus.length);
+      gros = String(trouves);
       const libelle = { weekend: 'ce weekend', nextweek: 'semaine pro', custom: 'à ces dates', favoris: 'favoris' }[cle];
       sous = libelle + ' · ' + (jours.length > 1 ? 'du ' + court(premier) + ' au ' + court(jours[jours.length - 1]) : jourEnClair(premier));
       n = String(new Set(vus.map(o => o.venue)).size); l = 'lieux';
-      texteAnneau = `★ ${vus.length} ${libelle} ★ ${jours.length} jour${jours.length > 1 ? 's' : ''}`;
+      texteAnneau = `★ ${trouves} ${libelle} ★ ${jours.length} jour${jours.length > 1 ? 's' : ''}`;
       e1 = 'ce soir'; e2 = String(ceSoir.length);
     }
 

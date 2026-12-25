@@ -667,7 +667,7 @@
       const jourF = () => document.querySelector('#feed section.day');
       const puceF = k => jourF().querySelector('.fam-chip[data-famille="' + k + '"]');
       const etatF = () => ({
-        cartes: jourF().querySelectorAll('.event').length,
+        evenements: parseInt(jourF().querySelector('.db-count').textContent, 10),
         choisies: [...jourF().querySelectorAll('.fam-chip[aria-pressed="true"]')].map(c => c.dataset.famille),
         masquees: jourF().querySelectorAll('.fam-chip.masquee').length,
       });
@@ -774,6 +774,47 @@
       feed.replaceChildren();
       res.place_reservee = Math.round(feed.getBoundingClientRect().height) >= window.innerHeight;
       feed.replaceChildren(...garde);
+    } else if (SCENARIOS === 'recherche') {
+      // Lot 4 (décembre 2026) : la recherche, puis les comptes, sur un fil
+      // à eux.
+      const taper = async texte => {
+        const champ = document.getElementById('filterSearch');
+        champ.value = texte;
+        champ.dispatchEvent(new Event('input', { bubbles: true }));
+        await pause(500);
+      };
+      const lis = id => norme(document.getElementById(id).textContent);
+      const nombre = e => parseInt(norme(e.textContent), 10);
+      const comptes = () => ({
+        annonce: lis('annonce'),
+        jours: [...document.querySelectorAll('#feed section.day')].slice(0, 3).map(j => [
+          nombre(j.querySelector('.db-count')),
+          [...j.querySelectorAll('.fam-n')].reduce((n, e) => n + nombre(e), 0),
+          [...j.querySelectorAll('.ft-n')].reduce((n, e) => n + nombre(e), 0)]),
+      });
+      res.ruban = lis('sgRubanChiffres').split(' ✦ ')[0];
+      res.pied = lis('footerIndex');
+      res.tout = comptes();
+      res.titres_de_puce = [...document.querySelectorAll('#feed section.day:first-of-type .fam-chip:not([disabled])')]
+        .map(b => b.title);
+      res.trouves = {};
+      for (const q of ['camille chamoux', 'chamoux  Camille', 'humour', 'café-théâtre',
+                       'jazz periscope', 'musique', "l'ete coeur", 'chamoux jazz', 'autre']) {
+        await taper(q);
+        res.trouves[q] = [...new Set(filtered().map(o => o.title))].sort();
+        if (q === 'musique') res.bandeau_recherche = [lis('sgSous'), lis('sgAutoN'), lis('annonce')];
+      }
+      await taper('peintures');
+      res.une_expo = [lis('sgSous').split(' · ')[0], lis('sgAutoN'), lis('annonce')];
+      await taper('');
+      document.querySelector('#filterWhen .chip[data-when="weekend"]').click();
+      await pause(500);
+      res.weekend = [lis('sgGros'), lis('annonce')];
+      document.querySelector('#filterWhen .chip[data-when="all"]').click();
+      await pause(300);
+      document.querySelector('#vueSwitch [data-vue="carte"]').click();
+      await pause(700);
+      res.carte = [lis('annonce'), norme(document.querySelector('.ct-compte').textContent)];
     } else if (SCENARIOS === 'expositions') {
       // Lot 2 (décembre 2026) : les expositions, sur un fil à elles.
       res.jours = {};

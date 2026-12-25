@@ -424,8 +424,8 @@ class PageLot7(unittest.TestCase):
         f = self.releve["familles_choisies"]
         autres = f["familles"] - 1
         self.assertEqual((f["avant"]["choisies"], f["avant"]["masquees"]), ([], 0))
-        self.assertEqual(f["un"], {"cartes": f["n1"], "choisies": [f["f1"]], "masquees": autres})
-        self.assertEqual(f["deux"]["cartes"], f["n1"] + f["n2"])
+        self.assertEqual(f["un"], {"evenements": f["n1"], "choisies": [f["f1"]], "masquees": autres})
+        self.assertEqual(f["deux"]["evenements"], f["n1"] + f["n2"])
         self.assertEqual(sorted(f["deux"]["choisies"]), sorted([f["f1"], f["f2"]]))
         self.assertEqual(f["deux"]["masquees"], autres - 1)
         self.assertEqual(f["fin"], f["avant"])
@@ -483,6 +483,79 @@ class PageDonneesAbimees(unittest.TestCase):
         self.assertEqual(self.releve["erreurs"], [])
         self.assertEqual(self.releve["evenements"], self.n + 1)
         self.assertTrue(self.releve["scenarios"]["tout"]["jours"])
+
+
+class PageRecherche(unittest.TestCase):
+    """Lot 4, décembre 2026 : chaque mot cherché compte pour lui-même, dans
+    n'importe quel ordre (M4.1) ; le genre se cherche aussi (M4.2) ; et la
+    page compte partout des événements (M4.3)."""
+
+    @classmethod
+    def setUpClass(cls):
+        def ev(titre, lieu, debut, genre, fin=None, heure="20:00", sous=None):
+            return {"id": titre + debut, "title": titre, "subtitle": sous, "venue": lieu,
+                    "venue_slug": "x", "date_start": debut, "date_end": fin, "time": heure,
+                    "category": genre, "url": "https://exemple.org/", "source": "Essai"}
+        # Le 1er octobre 2026 est un jeudi ; l'exposition dure tout le mois.
+        fil = [ev("Camille Chamoux - Ça va ça va", "Radiant-Bellevue", "2026-10-02", "Humour"),
+               ev("Plateau", "Espace Gerson", "2026-10-01", "café-théâtre"),
+               ev("Plateau tardif", "Espace Gerson", "2026-10-01", "café-théâtre", heure="22:00"),
+               ev("Equinox Trio", "Le Périscope", "2026-10-01", "Jazz"),
+               ev("Warzabart", "Le Périscope", "2026-10-02", "musique"),
+               ev("L’été d’un Cœur", "Le Sonic", "2026-10-03", "Pop rock"),
+               ev("Sans genre", "Un bar", "2026-10-01", None),
+               ev("Peintures", "Une galerie", "2026-10-01", "exposition", "2026-10-31", None)]
+        cls.n = len(fil)
+        cls.releve, cls.probleme = navigateur.releve_ou_probleme(
+            evenements={"generated_at": GENERE_LE, "count": len(fil), "events": fil},
+            lieux={}, date_figee=True, scenarios="recherche")
+
+    def setUp(self):
+        navigateur.sauter_si_indisponible(self, self.probleme)
+        self.assertNotIn("echec", self.releve, self.releve.get("echec"))
+        self.assertEqual(self.releve["erreurs_fin"], [])
+
+    def test_les_mots_dans_n_importe_quel_ordre(self):
+        t = self.releve["trouves"]
+        camille = ["Camille Chamoux - Ça va ça va"]
+        self.assertEqual((t["camille chamoux"], t["chamoux  Camille"]), (camille, camille))
+        self.assertEqual(t["jazz periscope"], ["Equinox Trio"])
+        self.assertEqual(t["chamoux jazz"], [])
+        # Apostrophe droite, sans accent ni œ : ce que tape un clavier.
+        self.assertEqual(t["l'ete coeur"], ["L’été d’un Cœur"])
+
+    def test_le_genre_se_cherche(self):
+        t = self.releve["trouves"]
+        # Le nom de la page (« humour ») comme celui de la source.
+        self.assertEqual(t["humour"], ["Camille Chamoux - Ça va ça va", "Plateau", "Plateau tardif"])
+        self.assertEqual(t["café-théâtre"], ["Plateau", "Plateau tardif"])
+        # La famille : le jazz et le rock sont de la musique.
+        self.assertEqual(t["musique"], ["Equinox Trio", "L’été d’un Cœur", "Warzabart"])
+        self.assertEqual(self.releve["bandeau_recherche"][1:], ["3", "3 événements"])
+        # « autre » est un rangement, pas un genre.
+        self.assertEqual(t["autre"], [])
+
+    def test_un_seul_compte(self):
+        r, n = self.releve, self.n
+        self.assertEqual((r["ruban"], r["pied"], r["tout"]["annonce"]),
+                         ("%d événements" % n, str(n), "%d événements" % n))
+        # Le jour, la somme de ses familles et celle de ses sections : les
+        # deux séances de l'Espace Gerson, sur une seule carte, comptent deux.
+        self.assertEqual(r["tout"]["jours"][0][:2], [5, 5])
+        for jour, familles, sections in r["tout"]["jours"]:
+            self.assertEqual(jour, familles)
+            self.assertIn(sections, (0, jour))
+        self.assertIn("scène - 2 événements", r["titres_de_puce"])
+
+    def test_une_exposition_de_trente_et_un_jours_est_un_evenement(self):
+        self.assertEqual(self.releve["une_expo"], ["1 résultat", "1", "1 événement"])
+        # Ce weekend : l'exposition, Camille Chamoux, Warzabart et le Sonic.
+        self.assertEqual(self.releve["weekend"], ["4", "4 événements"])
+
+    def test_la_carte_annonce_sa_journee(self):
+        annonce, compte = self.releve["carte"]
+        self.assertEqual(annonce, "ce soir · jeudi 1 octobre : 5 événements")
+        self.assertTrue(compte.startswith("5 événements · "), compte)
 
 
 class PageExpositions(unittest.TestCase):
