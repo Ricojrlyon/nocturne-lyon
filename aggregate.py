@@ -44,6 +44,7 @@ from typing import Callable, List
 
 from scrapers import Event
 from scrapers.base import HORIZON_JOURS, OFFSITE_PLUSIEURS, debut_de_plage, sans_accents
+from scrapers.base import alerte as _alerte
 from scrapers import (
     le_sucre, les_subs, marche_gare, radiant, la_rayonne, transbordeur,
     petit_salon, sonic, periscope, la_commune,
@@ -594,18 +595,6 @@ def _event_depuis_dict(d: dict) -> Event:
         image=d.get("image"),
         offsite_venue=d.get("offsite_venue"),
     )
-
-
-def _alerte(titre: str, message: str) -> None:
-    """Un avertissement qui se voit.
-
-    Sur GitHub Actions, l'annotation remonte en tête de la page du run -
-    sans quoi un run VERT porterait la panne enfouie dans mille lignes de
-    journal, et personne ne la verrait jamais. Ailleurs, stderr suffit.
-    """
-    print(message, file=sys.stderr)
-    if os.environ.get("GITHUB_ACTIONS") == "true":
-        print("::warning title=%s::%s" % (titre, message.replace("\n", "%0A")))
 
 
 # BUG-36 : UNE EXPOSITION REPRISE EN DOUBLE. Le 5 octobre 2026, l'API des

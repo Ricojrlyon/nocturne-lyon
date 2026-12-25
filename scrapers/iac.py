@@ -51,7 +51,7 @@ from bs4 import BeautifulSoup
 
 from . import detail_cache
 from .base import Event, HORIZON_JOURS, get as base_get
-from .base import UA, sans_accents, MOIS
+from .base import UA, sans_accents, MOIS, plat
 
 VENUE = "IAC Villeurbanne"
 SLUG = "iac-villeurbanne"
@@ -107,10 +107,6 @@ def exclu(titre: str) -> bool:
     """
     t = titre or ""
     return bool(_VISITE.search(t)) and not bool(_WEEKEND.search(t))
-
-
-def _plat(el) -> str:
-    return re.sub(r"\s+", " ", el.get_text(" ", strip=True)) if el else ""
 
 
 def _genre(titre: str) -> Optional[str]:
@@ -178,13 +174,13 @@ def _lire_satellite(url: str) -> Optional[dict]:
     bloc = soup.select_one("#view-rdvsats")
     if bloc is None:
         return {"heure": None, "image": None, "relaches": []}
-    h = _HEURE.search(_plat(bloc.select_one(".time")))
+    h = _HEURE.search(plat(bloc.select_one(".time")))
     img = bloc.select_one("figure img")
     src = img.get("src") if img else None
     return {
         "heure": f"{int(h.group(1)):02d}:{h.group(2) or '00'}" if h else None,
         "image": (BASE + src if src and src.startswith("/") else src),
-        "relaches": sorted(_relaches(_plat(bloc.select_one("article")))),
+        "relaches": sorted(_relaches(plat(bloc.select_one("article")))),
     }
 
 
@@ -257,7 +253,7 @@ def fetch() -> List[Event]:
         # ── l'exposition elle-même, publiée comme une plage ──
         entete = vue.find("header")
         debut, fin = _bornes(entete) if entete else (None, None)
-        titre = _plat(vue.select_one("h1"))
+        titre = plat(vue.select_one("h1"))
         if debut and titre:
             fin = fin or debut
             if not (fin < today.isoformat() or debut > horizon.isoformat()):
@@ -265,7 +261,7 @@ def fetch() -> List[Event]:
                 src = img.get("src") if img else None
                 events.append(Event(
                     venue=VENUE, venue_slug=SLUG, title=titre,
-                    subtitle=_plat(vue.select_one("h2")) or None,
+                    subtitle=plat(vue.select_one("h2")) or None,
                     category="exposition",
                     date_start=max(debut, today.isoformat()),
                     date_end=fin, time=None, url=BASE + lien,
@@ -279,7 +275,7 @@ def fetch() -> List[Event]:
             href = a["href"]
             if "/RDV-satellites_" not in href:
                 continue
-            nom = _plat(a.select_one("h1"))
+            nom = plat(a.select_one("h1"))
             if exclu(nom):
                 ecartes[nom] = ecartes.get(nom, 0) + 1
                 continue
@@ -304,7 +300,7 @@ def fetch() -> List[Event]:
                     continue
                 events.append(Event(
                     venue=VENUE, venue_slug=SLUG, title=nom,
-                    subtitle=_plat(a.select_one("h2")) or None,
+                    subtitle=plat(a.select_one("h2")) or None,
                     category=_genre(nom),
                     date_start=jour, date_end=None,
                     time=detail.get("heure"),

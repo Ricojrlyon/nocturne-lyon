@@ -26,7 +26,7 @@ class TailleCarte(unittest.TestCase):
 
     def verifier(self, url, reponses):
         site = FauxSite({}, avant={CARTE: reponses} if reponses else None)
-        return confluences._taille_carte(site, url), site
+        return (confluences._verifier_carte(site, url) or {}).get("carte", url), site
 
     def test_la_carte_quand_le_musee_la_sert(self):
         # 601 Ko au lieu de 9,5 Mo pour la vraie affiche du Bal poussière.

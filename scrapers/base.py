@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from typing import Optional
 from urllib.parse import urlsplit
 import hashlib
+import os
 import re
 import sys
 import time
@@ -419,3 +420,76 @@ def absolutize_url(url: str, host: str) -> str:
         return host.rstrip("/") + url
     # Pure relative URL - assume it sits at host root
     return host.rstrip("/") + "/" + url
+
+
+def plat(el) -> str:
+    """Le texte d'un élément, sur une ligne ; vide s'il n'y en a pas."""
+    return re.sub(r"\s+", " ", el.get_text(" ", strip=True)) if el else ""
+
+
+# Largeur visée pour une affiche : les cartes font 400 px de large au plus,
+# 800 couvre donc les écrans denses.
+LARGEUR_AFFICHE = 800
+
+
+def tailles_proposees(img, hote: str) -> list:
+    """[(largeur, adresse)] : les tailles que la page propose pour une image
+    (srcset : « url 465w, url 800w, … »)."""
+    tailles = []
+    for morceau in re.split(r",\s+", (img.get("srcset") or "").strip()):
+        m = re.fullmatch(r"(\S+)\s+(\d+)w", morceau.strip())
+        if not m:
+            continue
+        url = m.group(1)
+        if url.startswith("/") and not url.startswith("//"):
+            url = hote + url
+        if url.startswith("http"):
+            tailles.append((int(m.group(2)), url))
+    return tailles
+
+
+def taille_proche(img, hote: str) -> Optional[str]:
+    """La taille proposée la plus proche de LARGEUR_AFFICHE, None sans srcset.
+    Le src est souvent l'original, jusqu'à 8,7 Mo pour une carte de 400 px."""
+    choix = [(abs(largeur - LARGEUR_AFFICHE), url) for largeur, url in tailles_proposees(img, hote)]
+    return min(choix)[1] if choix else None
+
+
+_PARTICULES = frozenset("de du des la le les et en sur aux au d l".split())
+_LETTRES = re.compile(r"[A-Za-zÀ-ÿ]+")
+
+
+def joli_nom(nom: str, sigles, developpements: Optional[dict] = None) -> str:
+    """« AS CALUIRE ET CUIRE » → « AS Caluire et Cuire ».
+
+    Les fédérations écrivent les clubs en capitales. On rabaisse, en gardant
+    les sigles du sport debout et les particules en minuscules, sauf en tête
+    (« Le Mans »). `developpements` écrit en entier une abréviation.
+    """
+    out = []
+    for i, mot in enumerate((nom or "").split()):
+        nu = mot.strip(".").upper()
+        if developpements and nu in developpements:
+            out.append(developpements[nu])
+        elif nu in sigles or "." in mot:        # AS, U.S., V.B.
+            out.append(mot.upper())
+        elif mot.lower() in _PARTICULES and i > 0:
+            out.append(mot.lower())
+        elif mot.isupper():
+            # Chaque suite de lettres reprend sa capitale : Croix-Rousse, (Le).
+            out.append(_LETTRES.sub(lambda m: m.group(0).capitalize(), mot))
+        else:
+            out.append(mot)
+    return " ".join(out)
+
+
+def alerte(titre: str, message: str, prefixe: str = "") -> None:
+    """Un avertissement qui se voit.
+
+    Sur GitHub Actions, l'annotation remonte en tête de la page du run -
+    sans quoi un run VERT porterait la panne enfouie dans mille lignes de
+    journal, et personne ne la verrait jamais. Ailleurs, stderr suffit.
+    """
+    print(prefixe + message, file=sys.stderr)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print("::warning title=%s::%s" % (titre, message.replace("\n", "%0A")))

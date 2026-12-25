@@ -186,23 +186,15 @@ def _image(noeud: dict, inclus: Dict[str, dict]) -> Optional[str]:
     return None
 
 
-def _taille_carte(session: requests.Session, url: str) -> str:
-    """L'affiche dans la taille « carte » de l'agenda du musée, 800 × 500.
-
-    L'API ne donne que l'original : jusqu'à 9,5 Mo pour une carte de
-    400 px. Pour son agenda, le site en fabrique une version recadrée de
-    800 × 500 (style d'image Drupal card_desktop_2x), quatre fois plus
-    légère en moyenne. Son adresse se déduit de celle de l'original, mais
-    le musée ne la cite qu'avec un jeton (itok) impossible à calculer :
-    elle est donc vérifiée avant d'être prise. À défaut, l'original, comme
-    avant.
-    """
-    return (_verifier_carte(session, url) or {}).get("carte", url)
-
-
 def _verifier_carte(session: requests.Session, url: str) -> Optional[dict]:
-    """{"carte": l'adresse à publier} ; None quand la vérification a été
-    coupée, pour que le cache ne la note pas (voir _carte_en_cache)."""
+    """{"carte": l'adresse à publier}, l'affiche en 800 × 500 ou, à défaut,
+    l'original.
+
+    L'API ne donne que l'original, jusqu'à 9,5 Mo pour une carte de 400 px.
+    L'adresse de la taille « carte » du site (style d'image Drupal
+    card_desktop_2x) s'en déduit, mais le musée ne la cite qu'avec un jeton
+    impossible à calculer : elle est donc vérifiée avant d'être prise. None
+    quand la vérification a été coupée, pour que le cache ne la note pas."""
     racine = BASE + "/sites/default/files/"
     if not url.startswith(racine):
         return {"carte": url}
@@ -219,8 +211,8 @@ def _verifier_carte(session: requests.Session, url: str) -> Optional[dict]:
 
 
 def _carte_en_cache(session: requests.Session, url: str) -> str:
-    """_taille_carte, gardée une semaine dans le cache des fiches (audit
-    A-37) : chaque affiche était revérifiée chaque nuit."""
+    """_verifier_carte, gardée une semaine dans le cache des fiches : chaque
+    affiche était revérifiée chaque nuit."""
     return detail_cache.get_details(
         url, lambda u: _verifier_carte(session, u), fields=("carte",)).get("carte") or url
 

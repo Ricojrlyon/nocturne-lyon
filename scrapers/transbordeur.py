@@ -22,7 +22,7 @@ from bs4 import BeautifulSoup
 
 from . import detail_cache
 from .base import Event, HORIZON_JOURS, iso, img_src, get as base_get
-from .base import UA
+from .base import UA, taille_proche
 
 VENUE = "Le Transbordeur"
 SLUG  = "transbordeur"
@@ -149,46 +149,22 @@ def _time_from_soup(soup: BeautifulSoup) -> Optional[str]:
     return _parse_hhmm(visible[:800])
 
 
-# Largeur visée pour une affiche : les cartes font 400 px de large au plus,
-# 800 couvre donc les écrans denses.
-LARGEUR_AFFICHE = 800
-
-
-def _taille_proche(img) -> Optional[str]:
-    """Parmi les tailles que la page propose pour cette image (srcset :
-    « url 768w, url 1024w, … »), celle dont la largeur est la plus proche
-    de LARGEUR_AFFICHE. Le src est l'original, qui pesait jusqu'à 3,6 Mo
-    pour une carte de 400 px ; sa taille 768 px, dix fois moins pour une
-    photo. None si la balise n'a pas de srcset."""
-    choix = []
-    for morceau in re.split(r",\s+", (img.get("srcset") or "").strip()):
-        m = re.fullmatch(r"(\S+)\s+(\d+)w", morceau.strip())
-        if not m:
-            continue
-        url = m.group(1)
-        if url.startswith("/") and not url.startswith("//"):
-            url = SITE + url
-        if url.startswith("http"):
-            choix.append((abs(int(m.group(2)) - LARGEUR_AFFICHE), url))
-    return min(choix)[1] if choix else None
-
-
 def _image_from_soup(soup: BeautifulSoup) -> Optional[str]:
     """Affiche de l'événement depuis la page détail.
 
     L'API WP n'expose pas de featured_media (toujours 0) : l'image vit
     dans la section hero (.Single__hero-cover__image), sinon premier
     visuel wp-content de la page (les suivants sont les artistes du
-    line-up). Dans sa taille la plus proche de 800 px (_taille_proche),
+    line-up). Dans sa taille la plus proche de 800 px (taille_proche),
     l'original faute de mieux.
     """
     hero_img = soup.select_one(".Single__hero-cover__image img")
     if hero_img is not None:
-        url = _taille_proche(hero_img) or img_src(hero_img, host=SITE)
+        url = taille_proche(hero_img, SITE) or img_src(hero_img, host=SITE)
         if url:
             return url
     for img in soup.find_all("img"):
-        url = _taille_proche(img) or img_src(img, host=SITE)
+        url = taille_proche(img, SITE) or img_src(img, host=SITE)
         if url and "/wp-content/uploads/" in url:
             return url
     return None

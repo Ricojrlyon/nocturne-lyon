@@ -53,16 +53,18 @@ réclame une relecture.
 """
 from typing import List, Optional
 from datetime import date as Date, datetime, timedelta
+from functools import partial
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import json
-import os
 import sys
 
 import requests
 
 from .base import Event, HORIZON_JOURS, iso, get as base_get
-from .base import UA
+from .base import UA, alerte
+
+_alerte = partial(alerte, "ASVEL", prefixe="[ASVEL] ")
 
 CLUB = "LDLC ASVEL"
 HORIZON_DAYS = HORIZON_JOURS
@@ -124,11 +126,8 @@ LNB_CLUB = "Lyon-Villeurbanne"
 MOIS_BASCULE = 8
 
 
-# Les collecteurs sportifs restent autonomes, sans module commun - c'est
-# voulu -, d'où ces copies : chacune signale ses jumelles. Même calcul dans
-# volley.py, qui rend la saison entière (2026/2027) plutôt que l'année de
-# début. MOIS_BASCULE y vaut aussi 8. Une correction de la bascule se
-# reporte dans les deux.
+# Même calcul dans volley.py, qui rend la saison entière (2026/2027) plutôt
+# que l'année de début : une correction de la bascule s'y reporte.
 def _saison(aujourdhui: Optional[Date] = None) -> int:
     j = aujourdhui or Date.today()
     return j.year if j.month >= MOIS_BASCULE else j.year - 1
@@ -171,15 +170,6 @@ def _euroleague(saison: int, inconnues: list) -> List[dict]:
             "competition": "EuroLeague",
         })
     return out
-
-
-# Même outil dans volley.py, handball.py et rugby.py, au préfixe près : une
-# correction se reporte là-bas.
-def _alerte(message: str) -> None:
-    """Un avertissement qui se voit jusque dans l'en-tête du run."""
-    print("[ASVEL] " + message, file=sys.stderr)
-    if os.environ.get("GITHUB_ACTIONS") == "true":
-        print("::warning title=ASVEL::%s" % message.replace("\n", "%0A"))
 
 
 def _betclic(saison: int) -> List[dict]:

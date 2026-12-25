@@ -45,7 +45,7 @@ from bs4 import BeautifulSoup
 
 from . import detail_cache
 from .base import Event, HORIZON_JOURS, OFFSITE_PLUSIEURS, get as base_get
-from .base import UA, sans_accents
+from .base import UA, sans_accents, taille_proche
 
 # Graphie du Petit Bulletin, qui remonte aussi cette salle : c'est ce qui
 # permet à la dédup de regrouper les deux sources.
@@ -109,28 +109,6 @@ def _titre_et_sous_titre(a) -> tuple:
     return titre, (sous or None)
 
 
-# Largeur visée pour une affiche : les cartes font 400 px de large au plus,
-# 800 couvre donc les écrans denses.
-LARGEUR_AFFICHE = 800
-
-
-def _taille_proche(img) -> Optional[str]:
-    """Parmi les tailles que la page propose pour cette image (srcset :
-    « url 465w, url 800w, … »), celle dont la largeur est la plus proche
-    de LARGEUR_AFFICHE. None si la balise n'a pas de srcset."""
-    choix = []
-    for morceau in re.split(r",\s+", (img.get("srcset") or "").strip()):
-        m = re.fullmatch(r"(\S+)\s+(\d+)w", morceau.strip())
-        if not m:
-            continue
-        url = m.group(1)
-        if url.startswith("/") and not url.startswith("//"):
-            url = BASE + url
-        if url.startswith("http"):
-            choix.append((abs(int(m.group(2)) - LARGEUR_AFFICHE), url))
-    return min(choix)[1] if choix else None
-
-
 def _affiche(session: requests.Session, url: str) -> Optional[str]:
     """L'affiche de la fiche spectacle : son og:image, dans la taille la
     plus proche de 800 px que la page propose pour la même image.
@@ -154,7 +132,7 @@ def _affiche(session: requests.Session, url: str) -> Optional[str]:
     racine = re.compile(re.escape(re.sub(r"\.\w+$", "", urlsplit(src).path)) + r"[-.]")
     for img in soup.find_all("img"):
         if racine.search(img.get("srcset") or ""):
-            reduite = _taille_proche(img)
+            reduite = taille_proche(img, BASE)
             if reduite:
                 return reduite
     return src

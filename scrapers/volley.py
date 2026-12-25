@@ -45,14 +45,15 @@ par la règle de l'entité bien avant d'arriver ici.
 """
 from typing import List, Optional
 from datetime import date as Date, timedelta
+from functools import partial
 import csv
 import io
-import os
-import re
 import sys
 
 from .base import Event, HORIZON_JOURS, iso, post as base_post
-from .base import UA, sans_accents
+from .base import UA, sans_accents, alerte, joli_nom
+
+_alerte = partial(alerte, "VOLLEY", prefixe="[VOLLEY] ")
 
 HORIZON_DAYS = HORIZON_JOURS
 
@@ -110,55 +111,15 @@ MOIS_BASCULE = 8
 SIGLES = frozenset(
     "AS US USC UC VB VBC VC CA CS AC SC SA JS ES EC CFC MJC ASPTT PUC "
     "ACBB TOAC UGS ASUL SCO FC OL".split())
-PARTICULES = frozenset("de du des la le les et en sur aux au d l".split())
 
 # La fédération abrège « Association » en ASS, ce qu'aucune carte ne peut
 # afficher tel quel. On développe plutôt que de laisser le sigle.
 DEVELOPPEMENTS = {"ASS": "Association"}
 
-# Ce qui, dans un mot, doit reprendre une capitale : Croix-Rousse,
-# Saint-Étienne, (Le) Grès. capitalize() ne voit que le premier
-# caractère, et « (LE) » lui rendrait « (le) ».
-_LETTRES = re.compile(r"[A-Za-zÀ-ÿ]+")
 
 
-# Les collecteurs sportifs restent autonomes, sans module commun - c'est
-# voulu -, d'où ces copies : chacune signale ses jumelles. Copie identique
-# dans handball.py, rugby.py et asvel_feminin.py : une correction faite ici
-# se reporte là-bas.
 def _norm(t: str) -> str:
     return sans_accents(t).strip()
-
-
-# Même outil dans handball.py et rugby.py ; celui-ci développe en plus les
-# abréviations (DEVELOPPEMENTS). PARTICULES et _LETTRES y sont les mêmes ;
-# SIGLES est propre à chaque sport. Une correction de la logique commune se
-# reporte dans les trois.
-def _joli(nom: str) -> str:
-    """« AS CALUIRE ET CUIRE » → « AS Caluire et Cuire ».
-
-    La fédération écrit tout en capitales. On rabaisse, en gardant les
-    sigles debout et les particules en minuscules - sauf en tête, où
-    « Le Mans » doit rester « Le Mans ».
-    """
-    mots = re.split(r"(\s+)", (nom or "").strip())
-    out = []
-    for i, mot in enumerate(mots):
-        if not mot.strip():
-            out.append(mot)
-            continue
-        nu = mot.strip(".").upper()
-        if nu in DEVELOPPEMENTS:
-            out.append(DEVELOPPEMENTS[nu])
-        elif nu in SIGLES or "." in mot:   # AS, U.S., V.B.
-            out.append(mot.upper())
-        elif mot.lower() in PARTICULES and i > 0:
-            out.append(mot.lower())
-        elif mot.isupper():
-            out.append(_LETTRES.sub(lambda m: m.group(0).capitalize(), mot))
-        else:
-            out.append(mot)
-    return "".join(out)
 
 
 # Même calcul dans asvel.py, qui rend l'année de début plutôt que la saison
@@ -168,15 +129,6 @@ def _saison(aujourdhui: Optional[Date] = None) -> str:
     j = aujourdhui or Date.today()
     debut = j.year if j.month >= MOIS_BASCULE else j.year - 1
     return "%d/%d" % (debut, debut + 1)
-
-
-# Même outil dans handball.py, rugby.py et asvel.py, au préfixe près : une
-# correction se reporte là-bas.
-def _alerte(message: str) -> None:
-    """Un avertissement qui se voit jusque dans l'en-tête du run."""
-    print("[VOLLEY] " + message, file=sys.stderr)
-    if os.environ.get("GITHUB_ACTIONS") == "true":
-        print("::warning title=VOLLEY::%s" % message.replace("\n", "%0A"))
 
 
 def _lignes(numero: str, saison: str) -> List[dict]:
@@ -246,7 +198,7 @@ def fetch() -> List[Event]:
             # Le club a deux équipes nationales au même gymnase : le F du
             # code de match est ce qui les distingue sur la carte.
             equipe = club + (" féminines" if code[1:2].upper() == "F" else "")
-            adversaire = _joli((l.get("EQB_nom") or "").strip())
+            adversaire = joli_nom(l.get("EQB_nom"), SIGLES, DEVELOPPEMENTS)
             if not adversaire:
                 continue
 

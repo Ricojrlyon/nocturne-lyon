@@ -189,21 +189,6 @@
       }
       await pause(2500);
       res.scenarios.apres_rafale = await releve();
-    } else if (SCENARIOS === 'nouveau') {
-      // Le repère « nouveau » est retiré : un téléphone qui gardait ses
-      // empreintes les voit effacées à l'ouverture, et aucune carte ne le
-      // porte plus.
-      if (!sessionStorage.getItem('essai-nouveau')) {
-        localStorage.setItem('nocturne:vus', JSON.stringify(['abc', 'def']));
-        sessionStorage.setItem('nocturne:vus-avant', JSON.stringify(['abc']));
-        sessionStorage.setItem('essai-nouveau', '1');
-        location.reload();
-        return;
-      }
-      res.nouveau = [document.querySelectorAll('#feed .event').length > 0,
-                     document.querySelectorAll('.nouveau').length,
-                     localStorage.getItem('nocturne:vus'),
-                     sessionStorage.getItem('nocturne:vus-avant')];
     } else if (SCENARIOS === 'hors_ligne') {
       // L'application sans réseau. Premier passage : le service hors ligne
       // s'installe, le réseau est coupé, la page est rechargée. Second

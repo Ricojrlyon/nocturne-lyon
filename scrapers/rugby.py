@@ -36,15 +36,17 @@ même que pour la Betclic à l'Astroballe.
 """
 from typing import List, Optional
 from datetime import date as Date, datetime, timedelta
+from functools import partial
 import json
-import os
 import re
 import sys
 
 from bs4 import BeautifulSoup
 
 from .base import Event, HORIZON_JOURS, iso, get as base_get
-from .base import sans_accents
+from .base import sans_accents, alerte, joli_nom
+
+_alerte = partial(alerte, "RUGBY", prefixe="[RUGBY] ")
 
 HORIZON_DAYS = HORIZON_JOURS
 
@@ -107,52 +109,13 @@ TITRE_BILLET = re.compile(r"^LOU\s+RUGBY\s*[-–]\s*(.+)$", re.I)
 # Les sigles des clubs de rugby, qu'un simple title() abîmerait.
 SIGLES = frozenset("RC USA HR UBB ASM CA SU FC LOU AC US CO SF MHR RCT "
                    "SUA UBB".split())
-PARTICULES = frozenset("de du des la le les et en sur aux au d l".split())
-_LETTRES = re.compile(r"[A-Za-zÀ-ÿ]+")
 
 # Le texte « flight » d'une page Next.js, où la FFR range ses données.
 PUSH = re.compile(r'self\.__next_f\.push\(\[1,\s*"((?:[^"\\]|\\.)*)"\]\)')
 
 
-# Les collecteurs sportifs restent autonomes, sans module commun - c'est
-# voulu -, d'où ces copies : chacune signale ses jumelles. Copie identique
-# dans volley.py, handball.py et asvel_feminin.py : une correction faite ici
-# se reporte là-bas.
 def _norm(t: str) -> str:
     return sans_accents(t).strip()
-
-
-# Même outil dans handball.py et volley.py, qui développe en plus les
-# abréviations ; celui-ci resserre en plus les espaces. PARTICULES et
-# _LETTRES y sont les mêmes ; SIGLES est propre à chaque sport. Une
-# correction de la logique commune se reporte dans les trois.
-def _joli(nom: str) -> str:
-    """« STADE ROCHELAIS » → « Stade Rochelais », « RC TOULON » → « RC Toulon »."""
-    mots = re.split(r"(\s+)", (nom or "").strip())
-    out = []
-    for i, mot in enumerate(mots):
-        if not mot.strip():
-            out.append(" ")
-            continue
-        nu = mot.strip(".").upper()
-        if nu in SIGLES or "." in mot:
-            out.append(mot.upper())
-        elif mot.lower() in PARTICULES and i > 0:
-            out.append(mot.lower())
-        elif mot.isupper():
-            out.append(_LETTRES.sub(lambda m: m.group(0).capitalize(), mot))
-        else:
-            out.append(mot)
-    return re.sub(r"\s{2,}", " ", "".join(out)).strip()
-
-
-# Même outil dans volley.py, handball.py et asvel.py, au préfixe près : une
-# correction se reporte là-bas.
-def _alerte(message: str) -> None:
-    """Un avertissement qui se voit jusque dans l'en-tête du run."""
-    print("[RUGBY] " + message, file=sys.stderr)
-    if os.environ.get("GITHUB_ACTIONS") == "true":
-        print("::warning title=RUGBY::%s" % message.replace("\n", "%0A"))
 
 
 # ── les hommes, par la billetterie ────────────────────────────────────
@@ -182,7 +145,7 @@ def _hommes(today: Date, horizon: Date) -> List[Event]:
         m = TITRE_BILLET.match(brut)
         if not m:                # l'abonnement de saison, les offres…
             continue
-        adversaire = _joli(m.group(1))
+        adversaire = joli_nom(m.group(1), SIGLES)
 
         champ_date = li.find("span", class_="date")
         texte_date = champ_date.get_text(" ", strip=True) if champ_date else ""

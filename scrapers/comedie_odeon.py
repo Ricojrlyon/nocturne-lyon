@@ -47,7 +47,7 @@ from bs4 import BeautifulSoup
 
 from . import detail_cache
 from .base import Event, HORIZON_JOURS, FR_MONTHS, get as base_get
-from .base import UA
+from .base import UA, taille_proche
 
 VENUE = "Comédie Odéon"
 SLUG = "comedie-odeon"
@@ -76,10 +76,6 @@ GENRES = {
     "concert": "concert",                   # → musique
     "conference-spectacle": "conférence",
 }
-# Jetons de data-category qui ne sont pas des genres : état d'affiche,
-# saison, numéros de mois, tranche de public.
-NON_GENRES = ("coursvenir", "weekcurrent", "jeune-public", "avignon",
-              "creation", "ovni")
 
 _HEURE = re.compile(r"\b(\d{1,2})\s*h\s*(\d{2})?\b")
 _EXCEPTION = re.compile(r"\ble\s+(\d{1,2})/(\d{1,2})\s*[àa]\s*(\d{1,2})\s*h\s*(\d{2})?",
@@ -122,31 +118,6 @@ def _heure_du_resume(resume: str) -> Optional[str]:
     14/11/2026."""
     heures = {f"{int(h):02d}:{m or '00'}" for h, m in _HEURE.findall(resume or "")}
     return heures.pop() if len(heures) == 1 else None
-
-
-# Largeur visée pour une affiche : les cartes font 400 px de large au plus,
-# 800 couvre donc les écrans denses.
-LARGEUR_AFFICHE = 800
-
-
-def _taille_proche(img) -> Optional[str]:
-    """Parmi les tailles que la carte propose pour son affiche (srcset :
-    « url 768w, url 1086w, … »), celle dont la largeur est la plus proche
-    de LARGEUR_AFFICHE. Le src est l'original, jusqu'à 3,1 Mo pour une
-    carte de 400 px ; sa taille 768 px, sept à dix fois moins pour une
-    photo.
-    None si la balise n'a pas de srcset."""
-    choix = []
-    for morceau in re.split(r",\s+", (img.get("srcset") or "").strip()):
-        m = re.fullmatch(r"(\S+)\s+(\d+)w", morceau.strip())
-        if not m:
-            continue
-        url = m.group(1)
-        if url.startswith("/") and not url.startswith("//"):
-            url = BASE + url
-        if url.startswith("http"):
-            choix.append((abs(int(m.group(2)) - LARGEUR_AFFICHE), url))
-    return min(choix)[1] if choix else None
 
 
 def _lire_fiche(url: str) -> Optional[dict]:
@@ -237,7 +208,7 @@ def fetch() -> List[Event]:
         genre = _genre(art.get("data-category"))
         spectacles[a["href"]] = {
             "titre": _html.unescape(h2.get_text(" ", strip=True)),
-            "image": (_taille_proche(img) or img.get("src")) if img else None,
+            "image": (taille_proche(img, BASE) or img.get("src")) if img else None,
             "heure": _heure_du_resume(resume),
             "genre": genre,
         }

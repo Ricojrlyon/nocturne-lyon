@@ -22,7 +22,8 @@
 // nocturne-4 : les icônes en style « signal » (*N vert acide, 25/11/2026),
 // à reprendre tout de suite.
 // nocturne-5 : la réserve renouvelée (25/11/2026).
-const CACHE = 'nocturne-5';
+// nocturne-6 : fonts/polices.css réduit à l'alphabet latin (25/12/2026).
+const CACHE = 'nocturne-6';
 // Le préfixe de nos réserves : le ménage ne touche qu'à elles.
 const PREFIXE = 'nocturne-';
 const ATTENTE_RESEAU = 3000;

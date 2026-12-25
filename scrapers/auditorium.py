@@ -55,7 +55,7 @@ from bs4 import BeautifulSoup
 
 from . import detail_cache
 from .base import Event, HORIZON_JOURS, introuvable, get as base_get
-from .base import UA, sans_accents, MOIS_CANON
+from .base import UA, sans_accents, MOIS_CANON, plat
 
 VENUE = "Auditorium de Lyon"
 SLUG = "auditorium-lyon"
@@ -110,10 +110,6 @@ _JOUR = re.compile(r"(\d{1,2})\s+([A-Za-zÀ-ÿ]{3,9})\.?\s+(20\d{2})")
 _HEURE = re.compile(r"(?:à|a|de)\s*(\d{1,2})\s*h\s*(\d{2})?")
 
 
-def _plat(el) -> str:
-    return re.sub(r"\s+", " ", el.get_text(" ", strip=True)) if el else ""
-
-
 def _mois(jeton: str) -> Optional[int]:
     """Numéro du mois d'après une abréviation, si elle est sans ambiguïté.
 
@@ -162,13 +158,13 @@ def _lire_fiche(url: str) -> Optional[dict]:
     soup = BeautifulSoup(r.text, "html.parser")
     bloc: Dict[str, str] = {}
     for dt in soup.select("aside dl dt"):
-        label = sans_accents(_plat(dt)).strip()
+        label = sans_accents(plat(dt)).strip()
         vals = []
         for sib in dt.find_next_siblings():
             if sib.name == "dt":
                 break
             if sib.name == "dd":
-                vals.append(_plat(sib))
+                vals.append(plat(sib))
         if vals:
             bloc[label] = " ".join(vals)
     return {"seances": _seances(bloc.get("dates") or bloc.get("date") or ""),
@@ -216,10 +212,10 @@ def fetch() -> List[Event]:
             img = art.find("img")
             sous = art.select_one(".s-labeur4")
             cartes[a["href"]] = {
-                "titre": _plat(titre),
-                "sous_titre": _plat(sous) or None,
+                "titre": plat(titre),
+                "sous_titre": plat(sous) or None,
                 # Le genre précède la barre ; ce qui suit est un lieu.
-                "genre": (_plat(cat).split("|")[0].strip() if cat else ""),
+                "genre": (plat(cat).split("|")[0].strip() if cat else ""),
                 "image": BASE + img["src"] if img and img.get("src", "")
                          .startswith("/") else (img.get("src") if img else None),
             }

@@ -55,7 +55,7 @@ from bs4 import BeautifulSoup
 
 from . import detail_cache
 from .base import Event, HORIZON_JOURS, introuvable, get as base_get
-from .base import UA, sans_accents, MOIS
+from .base import UA, sans_accents, MOIS, plat
 
 VENUE = "Musée des Beaux-Arts"
 SLUG = "musee-des-beaux-arts"
@@ -107,15 +107,11 @@ _PERIODE = re.compile(r"(\d{1,2})\s+([a-z]+)(?:\s+(20\d{2}))?\s*"
                       r"[-–—]\s*(\d{1,2})\s+([a-z]+)\s+(20\d{2})")
 
 
-def _plat(el) -> str:
-    return re.sub(r"\s+", " ", el.get_text(" ", strip=True)) if el else ""
-
-
 def _seances(soup: BeautifulSoup) -> List[Tuple[str, Optional[str]]]:
     """(date ISO, heure) pour chaque séance de la fiche."""
     out: List[Tuple[str, Optional[str]]] = []
     for el in soup.select(".modal-date-programmation"):
-        m = _SEANCE.search(sans_accents(_plat(el)))
+        m = _SEANCE.search(sans_accents(plat(el)))
         if not m or m.group(2) not in MOIS:
             continue
         try:
@@ -148,7 +144,7 @@ def _lire_fiche(url: str) -> Optional[dict]:
     src = img.get("src") if img else None
     return {
         "seances": _seances(soup),
-        "titre": _plat(soup.select_one(".field--name-title")) or None,
+        "titre": plat(soup.select_one(".field--name-title")) or None,
         "affiche": (BASE + src if src and src.startswith("/") else src),
     }
 
@@ -178,15 +174,15 @@ def _expositions(session: requests.Session, today: Date,
     events: List[Event] = []
     illisibles = 0
     for h1 in bloc.find_all("h1"):
-        titre = _plat(h1)
+        titre = plat(h1)
         sous = periode = lien = image = None
         for el in h1.find_next_siblings():
             if el.name == "h1":
                 break                       # exposition suivante
             if el.name == "h3" and periode is None:
-                periode = _PERIODE.search(sans_accents(_plat(el)))
+                periode = _PERIODE.search(sans_accents(plat(el)))
             elif el.name == "p" and sous is None and not el.find("a"):
-                sous = _plat(el)
+                sous = plat(el)
             if lien is None:
                 a = el.find("a", href=True) if el.name != "a" else el
                 if a and "/fiche-programmation/" in a["href"]:
@@ -250,7 +246,7 @@ def _cartes(session: requests.Session) -> Dict[str, Tuple[str, str]]:
             if not (a and "/fiche-programmation/" in a["href"]):
                 continue
             out.setdefault(a["href"],
-                           (_plat(t).lstrip("#").strip(), _plat(h3)))
+                           (plat(t).lstrip("#").strip(), plat(h3)))
         # La pagination ne dit pas où elle s'arrête : on s'arrête quand
         # une page n'apporte plus rien de neuf.
         if len(out) == avant and page > 2:

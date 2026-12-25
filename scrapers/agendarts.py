@@ -73,7 +73,7 @@ from bs4 import BeautifulSoup
 
 from . import categorie
 from .base import Event, HORIZON_JOURS, introuvable, get as base_get
-from .base import UA, sans_accents, MOIS
+from .base import UA, sans_accents, MOIS, plat
 
 VENUE = "Agend'arts"
 SLUG = "agend-arts"
@@ -129,10 +129,6 @@ ANNEES_CANDIDATES = 3
 # dix soirées « Scène découverte 4 artistes / 4 styles » hériteraient du
 # genre d'un seul des quatre.
 STRONGS_GENRE = 2
-
-
-def _plat(el) -> str:
-    return re.sub(r"\s+", " ", el.get_text(" ", strip=True)) if el else ""
 
 
 def _heure(txt: str) -> Optional[str]:
@@ -300,7 +296,7 @@ def fetch() -> List[Event]:
         # La phrase de dates est le premier paragraphe ; s'en tenir à lui
         # évite de lire les dates citées plus bas dans la description.
         p = soup.find("p")
-        phrase = sans_accents(_plat(p) if p else _plat(soup)[:OUVERTURE])
+        phrase = sans_accents(plat(p) if p else plat(soup)[:OUVERTURE])
 
         ha = _dates_helloasso(brut)
         an_pub = int((b.get("date") or "")[:4] or Date.today().year)
@@ -317,11 +313,11 @@ def fetch() -> List[Event]:
         if not vues:
             continue
 
-        titre = _plat(BeautifulSoup((b.get("title") or {}).get("rendered", ""),
+        titre = plat(BeautifulSoup((b.get("title") or {}).get("rendered", ""),
                                     "html.parser"))
         img = soup.find("img")
         genre = next((g for st in soup.find_all("strong")[:STRONGS_GENRE]
-                      if (g := categorie.deduire(_plat(st), None))), None)
+                      if (g := categorie.deduire(plat(st), None))), None)
 
         for (jj, mois), (heure, jsem) in sorted(vues.items()):
             an_ha, heure_ha = ha.get((jj, mois), (None, None))

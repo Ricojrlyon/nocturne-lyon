@@ -50,7 +50,7 @@ from bs4 import BeautifulSoup
 
 from . import detail_cache
 from .base import Event, HORIZON_JOURS, get as base_get
-from .base import UA, sans_accents, MOIS
+from .base import UA, sans_accents, MOIS, plat
 
 VENUE = "Musée d'Art Contemporain"
 SLUG = "mac-lyon"
@@ -94,10 +94,6 @@ _PERIODE = re.compile(r"du\s+(?:[a-z]+\s+)?(\d{1,2})(?:er)?\s+([a-z]+)(?:\s+(20\
 _JUSQU_AU = re.compile(r"jusqu\W{0,2}au\s+(?:[a-z]+\s+)?(\d{1,2})(?:er)?\s+([a-z]+)\s+(20\d{2})")
 # « Samedi 17 octobre 2026 » - le jour de la semaine est optionnel.
 _JOUR = re.compile(r"(?:\w+\s+)?(\d{1,2})(?:er)?\s+([a-z]+)\s+(20\d{2})")
-
-
-def _plat(el) -> str:
-    return re.sub(r"\s+", " ", el.get_text(" ", strip=True)) if el else ""
 
 
 def _bornes(txt: str) -> Optional[Tuple[Date, Date]]:
@@ -161,10 +157,10 @@ def _cartes(session: requests.Session) -> Dict[str, dict]:
             img = next((i.get("src") for i in bloc.find_all("img")
                         if "/sites/mac/files" in (i.get("src") or "")), None)
             out[a["href"]] = {
-                "titre": _plat(info.select_one(".item-title")),
-                "sous_titre": _plat(info.select_one(".item-subtitle")) or None,
-                "date": _plat(info.select_one(".date")),
-                "type": _plat(info.select_one(".bold")).lstrip("- ").strip(),
+                "titre": plat(info.select_one(".item-title")),
+                "sous_titre": plat(info.select_one(".item-subtitle")) or None,
+                "date": plat(info.select_one(".date")),
+                "type": plat(info.select_one(".bold")).lstrip("- ").strip(),
                 "image": BASE + img if img and img.startswith("/") else img,
             }
     return out
@@ -179,7 +175,7 @@ def _lire_heure(url: str) -> Optional[str]:
     Une fiche qui ne répond pas lève : le cache la relira."""
     r = base_get(url, headers=HEADERS, timeout=30)
     r.raise_for_status()
-    m = _HORAIRE.search(sans_accents(_plat(BeautifulSoup(r.text, "html.parser"))))
+    m = _HORAIRE.search(sans_accents(plat(BeautifulSoup(r.text, "html.parser"))))
     return "%s:%s" % m.groups() if m else None
 
 

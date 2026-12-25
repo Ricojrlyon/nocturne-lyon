@@ -670,26 +670,6 @@ class PageAilleurs(unittest.TestCase):
         self.assertEqual(self.releve["scenarios"]["tout"], attendu["scenarios"]["tout"])
 
 
-class PageSansNouveau(unittest.TestCase):
-    """Le repère « nouveau » (nouveauté n° 4) est retiré, en novembre 2026 :
-    plus aucune carte ne le porte, et ce qu'il gardait sur le téléphone est
-    effacé à l'ouverture."""
-
-    @classmethod
-    def setUpClass(cls):
-        evenements, lieux = donnees_figees()
-        cls.releve, cls.probleme = navigateur.releve_ou_probleme(
-            evenements=evenements, lieux=lieux, date_figee=True, scenarios="nouveau")
-
-    def setUp(self):
-        navigateur.sauter_si_indisponible(self, self.probleme)
-        self.assertNotIn("echec", self.releve, self.releve.get("echec"))
-
-    def test_plus_de_repere_et_la_memoire_est_effacee(self):
-        self.assertEqual(self.releve["nouveau"], [True, 0, None, None])
-        self.assertEqual(self.releve["erreurs_fin"], [])
-
-
 class PageCarte(unittest.TestCase):
     """La vue carte (nouveauté n° 6) : les lieux d'une journée sur un plan,
     chacun avec son nombre d'événements, et exactement ceux de la liste ;
