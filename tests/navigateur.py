@@ -208,6 +208,10 @@ def preparer_site(dossier: Path, evenements: dict, lieux: dict | None,
 
 
 class _Serveur(http.server.ThreadingHTTPServer):
+    # Cinq connexions en attente par défaut : sur une machine chargée, une
+    # demande de la page était refusée - le programme parfois -, et le test
+    # échouait sans que la page y soit pour rien.
+    request_queue_size = 128
     resultats: list
 
 

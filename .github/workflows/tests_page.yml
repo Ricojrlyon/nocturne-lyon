@@ -1,0 +1,62 @@
+name: Tests de la page
+
+# M5.3 (décembre 2026) : la page jouée dans un vrai navigateur, environ cinq
+# minutes. Ces tests tournaient chaque nuit et à chaque envoi, même quand
+# rien de la page n'avait bougé. Ils ne tournent plus que lorsqu'un envoi
+# touche un fichier dont ils dépendent.
+# La liste dit ce qui ne compte PAS : un fichier nouveau, inconnu d'elle,
+# lance les tests. La dernière ligne qui correspond l'emporte, d'où les
+# exceptions en « ! » après « ** », et test_page.py après elles.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**'
+      - '!events.json'
+      - '!venue_arrondissements.json'
+      - '!detail_times.json'
+      - '!asvel_betclic.json'
+      - '!README.md'
+      - '!aggregate.py'
+      - '!alertes.py'
+      - '!passage.py'
+      - '!scrapers/**'
+      - '!tests/pages/**'
+      - '!tests/enregistrer.py'
+      - '!tests/verif_*.py'
+      - '!tests/test_*.py'
+      - 'tests/test_page.py'
+      - '!.github/workflows/tests.yml'
+      - '!.github/workflows/update.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Deux envois rapprochés de la page : seul le dernier est testé.
+concurrency:
+  group: tests-page-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  page:
+    # Même système, écrit en clair, que update.yml (audit A-42).
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      # Mêmes briques, désignées par leur empreinte, que update.yml.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install --require-hashes -r requirements.txt
+
+      - name: Tests de la page
+        run: python -m unittest tests.test_page -v

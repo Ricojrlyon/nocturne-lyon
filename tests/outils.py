@@ -138,7 +138,7 @@ class Atelier:
         """
         d = {"generated_at": (self.jour - timedelta(days=age_jours)).isoformat()
              + "T06:00:00+00:00",
-             "events": [e.to_dict() for e in evenements]}
+             "events": [aggregate._pour_la_page(e) for e in evenements]}
         if reprises:
             d["reprises"] = reprises
         if lieux:

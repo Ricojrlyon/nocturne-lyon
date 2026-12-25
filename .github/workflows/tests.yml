@@ -5,7 +5,9 @@ name: Tests à chaque envoi
 # erreur que le lendemain - le programme du jour n'était alors pas publié
 # non plus. Ce workflow joue les deux suites de tests à chaque envoi de
 # code : une erreur fait passer l'envoi au rouge, et GitHub envoie un e-mail
-# en quelques minutes. Il ne bloque pas la mise en ligne : il prévient.
+# en une minute. Les tests de la page, cinq minutes à eux seuls, ont leur
+# workflow (tests_page.yml, M5.3), lancé quand la page peut avoir changé.
+# Il ne bloque pas la mise en ligne : il prévient.
 # Les envois du robot (ses trois fichiers, poussés par le passage de nuit)
 # ne le déclenchent pas.
 on:
@@ -47,6 +49,8 @@ jobs:
 
       - name: Tests de la logique
         run: python -m unittest discover -s tests -t . -v
+        env:
+          NOCTURNE_SANS_PAGE: '1'      # voir tests_page.yml
 
       - name: Contrôle du fil et de la page
         run: python -m unittest tests.verif_fil tests.verif_page -v

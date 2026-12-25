@@ -131,7 +131,7 @@ class GardeFous(unittest.TestCase):
                 a.veille(veille)
                 self.assertEqual(a.lancer(normales(**{"Célestins": celestins}),
                                           agregateurs(pb=copies(PB + pb + autres))), 0)
-                return sorted((e["title"], e["date_start"][-2:], e["time"])
+                return sorted((e["title"], e["date_start"][-2:], e.get("time"))
                               for e in a.publie()["events"]
                               if e["venue"].startswith("Célestins") and "n°" not in e["title"])
         programme_ = DIRECT["Célestins"] + salle + directs
@@ -172,7 +172,7 @@ class GardeFous(unittest.TestCase):
         par_url = {e["url"]: e for e in fil["events"]}
         self.assertNotIn(plage.url, par_url)
         self.assertIn(ailleurs.url, par_url)
-        self.assertIsNone(par_url[seance.url]["image"])
+        self.assertIsNone(par_url[seance.url].get("image"))
         self.assertEqual(sum(1 for e in fil["events"] if e["venue"] == "HEAT"), 31)
         self.assertIn("1 plage(s) d'agrégateur écartée(s) sur une salle reprise", journal)
 
@@ -287,7 +287,7 @@ class GardeFous(unittest.TestCase):
                      agregateurs(), github=True)
             fil = a.publie()
             journal = a.journal.getvalue()
-        dates = {e["title"]: (e["date_start"], e["date_end"])
+        dates = {e["title"]: (e["date_start"], e.get("date_end"))
                  for e in fil["events"] if e["venue"] == "Le Sucre"}
         self.assertEqual(dates["Day club"], ("2026-09-30", "2026-10-01"))
         self.assertEqual(dates["Coquille"], ("2026-10-05", None))
@@ -371,7 +371,7 @@ class GardeFous(unittest.TestCase):
                      agregateurs(pb=lambda: []))
             fil = a.publie()
         ce_soir = [e for e in fil["events"] if e["venue"] == "Le Sucre"
-                   and e["date_start"] == soir.isoformat() and e["time"] == "23:00"]
+                   and e["date_start"] == soir.isoformat() and e.get("time") == "23:00"]
         self.assertEqual([e["url"] for e in ce_soir], [vu_par_la_salle.url])
 
     # BUG-36 : une exposition déjà ouverte commence, pour sa source,
@@ -391,7 +391,7 @@ class GardeFous(unittest.TestCase):
             a.lancer(normales(HEAT=copies([self.exposition("HEAT", url, J)])), agregateurs())
             fil = a.publie()
             journal = a.journal.getvalue()
-        self.assertEqual([(e["date_start"], e["date_end"]) for e in fil["events"]
+        self.assertEqual([(e["date_start"], e.get("date_end")) for e in fil["events"]
                           if e["url"] == url], [(J.isoformat(), hier.date_end)])
         # Le reste de la salle est bien repris, sans la copie de la veille.
         self.assertEqual(sum(1 for e in fil["events"] if e["venue"] == "HEAT"), 31)
@@ -424,7 +424,7 @@ class GardeFous(unittest.TestCase):
             a.lancer(normales(HEAT=copies([self.exposition("HEAT", url, J), seance_20h])),
                      agregateurs())
             fil = a.publie()
-        self.assertEqual(sorted((e["title"], e["date_start"], e["time"]) for e in fil["events"]
+        self.assertEqual(sorted((e["title"], e["date_start"], e.get("time")) for e in fil["events"]
                                 if e["url"] == url),
                          [("Lecture", soir.isoformat(), "15:00"),
                           ("Lecture", soir.isoformat(), "20:00"),
@@ -454,7 +454,7 @@ class GardeFous(unittest.TestCase):
             a.veille(VEILLE + [hier])
             a.lancer(normales(HEAT=lambda: []), agregateurs())
             fil = a.publie()
-        self.assertEqual([e["date_end"] for e in fil["events"] if e["url"] == url],
+        self.assertEqual([e.get("date_end") for e in fil["events"] if e["url"] == url],
                          [hier.date_end])
 
     def test_baisse_generale_non_publiee(self):
@@ -547,7 +547,7 @@ class GardeFous(unittest.TestCase):
         self.assertNotIn("permissions:", creneau)
         self.assertNotIn("write", creneau)
         self.assertEqual(wf.count("contents: write"), 1)
-        for nom in ("update.yml", "tests.yml"):
+        for nom in ("update.yml", "tests.yml", "tests_page.yml"):
             texte = (RACINE / ".github" / "workflows" / nom).read_text(encoding="utf-8")
             checkouts = re.findall(r"- uses: actions/checkout@.*\n(?:        .*\n)*", texte)
             self.assertTrue(checkouts, nom)
@@ -559,7 +559,7 @@ class GardeFous(unittest.TestCase):
     def test_le_systeme_et_les_paquets_sont_figes(self):
         # Audit A-42 : « ubuntu-latest » a changé de système le 4 novembre
         # 2026 sans prévenir, et six paquets sur huit n'étaient pas figés.
-        for nom in ("update.yml", "tests.yml"):
+        for nom in ("update.yml", "tests.yml", "tests_page.yml"):
             texte = (RACINE / ".github" / "workflows" / nom).read_text(encoding="utf-8")
             systemes = re.findall(r"runs-on: (\S+)", texte)
             self.assertTrue(systemes, nom)
@@ -605,7 +605,7 @@ class GardeFous(unittest.TestCase):
         self.assertEqual(code, 0)
         titres = {e["title"]: e for e in fil["events"]}
         self.assertNotIn("Mal datée", titres)
-        self.assertIsNone(titres["Heure fausse"]["time"])
+        self.assertIsNone(titres["Heure fausse"].get("time"))
         self.assertIn("::warning title=date illisible écartée::[date illisible] 1 événement(s) "
                       "écarté(s) :%0ALe Sucre - Mal datée : '2026-10-5' → '2026-10-12'", journal)
 
@@ -672,6 +672,46 @@ class GardeFous(unittest.TestCase):
         self.assertIn("python -m unittest discover -s tests -t . -v", tests)
         self.assertIn("python -m unittest tests.verif_fil tests.verif_page -v", tests)
         self.assertIn("permissions:\n  contents: read\n", tests)
+
+    def test_les_tests_de_la_page_tournent_quand_elle_change(self):
+        # M5.3 : cinq minutes chaque nuit pour une page qui n'avait pas
+        # changé. Un fichier inconnu de la liste les lance ; la dernière
+        # ligne qui correspond l'emporte, comme sur GitHub.
+        dossier = RACINE / ".github" / "workflows"
+        page = (dossier / "tests_page.yml").read_text(encoding="utf-8")
+        chemins = re.findall(r"^      - '(!?)([^']+)'$",
+                             page.split("paths:", 1)[1].split("workflow_dispatch:", 1)[0], re.M)
+        self.assertEqual(chemins[0], ("", "**"))
+
+        def lance(fichier):
+            verdict = False
+            for non, motif in chemins:
+                regle = re.escape(motif).replace(r"\*\*", ".*").replace(r"\*", "[^/]*")
+                if re.fullmatch(regle, fichier):
+                    verdict = not non
+            return verdict
+        for f in ("index.html", "sw.js", "lieux.json", "manifest.webmanifest", "mentions-legales.html",
+                  "fonts/polices.css", "logos/le-sucre.png", "tests/test_page.py", "tests/navigateur.py",
+                  "tests/page_essais.js", "tests/outils.py", "tests/donnees/page_reference.json.gz",
+                  ".github/workflows/tests_page.yml", "fichier_nouveau.js"):
+            self.assertTrue(lance(f), f)
+        for f in ("events.json", "venue_arrondissements.json", "detail_times.json", "README.md",
+                  "aggregate.py", "scrapers/tnp.py", "scrapers/aggregators/petit_bulletin.py",
+                  "tests/test_tnp.py", "tests/pages/tnp.json.xz", ".github/workflows/update.yml"):
+            self.assertFalse(lance(f), f)
+        self.assertIn("run: python -m unittest tests.test_page -v\n", page)
+        self.assertNotIn("NOCTURNE_SANS_PAGE", page)
+        for nom in ("update.yml", "tests.yml"):
+            texte = (dossier / nom).read_text(encoding="utf-8")
+            self.assertRegex(texte, r"run: python -m unittest discover -s tests -t \. -v\n"
+                                    r"        env:\n          NOCTURNE_SANS_PAGE: '1'")
+            self.assertIn("python -m unittest tests.verif_fil tests.verif_page -v", texte)
+        # Laissés de côté sur demande seulement : un poste les joue toujours.
+        from tests import test_page
+        for reglage, attendu in (("1", 0), ("", None)):
+            with mock.patch.dict(os.environ, {"NOCTURNE_SANS_PAGE": reglage}):
+                n = unittest.defaultTestLoader.loadTestsFromModule(test_page).countTestCases()
+            self.assertEqual(n, attendu) if attendu == 0 else self.assertGreater(n, 50)
 
     def test_les_alertes_disent_comment_forcer(self):
         # Les trois alertes qui conseillent de forcer nomment la case.

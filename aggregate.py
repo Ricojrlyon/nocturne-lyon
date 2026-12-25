@@ -1334,6 +1334,29 @@ def _sources_qui_ont_repondu(report: list, en_panne: dict, reprises: dict,
     return sum(1 for nom, _n, erreur in report if repond(nom, erreur))
 
 
+def _pour_la_page(e: Event) -> dict:
+    """L'événement tel qu'events.json le porte (M5.2) : sans ses champs
+    vides, que la page lit comme absents, ni ce qui ne sert qu'ici, `id` et
+    `venue_slug`. Repris le lendemain, il revient par _event_depuis_dict,
+    qui comble ce qui manque ; l'identifiant, lui, ne sert qu'à l'intérieur
+    d'un collecteur."""
+    return {cle: v for cle, v in e.to_dict().items()
+            if v not in (None, "") and cle not in ("id", "venue_slug")}
+
+
+def _texte_du_fil(payload: dict) -> str:
+    """Le JSON d'events.json : serré, mais un événement par ligne, pour que
+    l'historique Git montre ce qui a changé d'une nuit à l'autre."""
+    def serre(v) -> str:
+        return json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+    lignes = []
+    for cle, v in payload.items():
+        texte = ("[\n" + ",\n".join(map(serre, v)) + "\n]"
+                 if cle == "events" and v else serre(v))
+        lignes.append(serre(cle) + ":" + texte)
+    return "{\n" + ",\n".join(lignes) + "\n}\n"
+
+
 def _contenu_du_fil(unique: List[Event], reprises: dict,
                     lieux: dict, sources: int) -> dict:
     """Ce qu'events.json contiendra : l'en-tête, les événements, le
@@ -1345,7 +1368,7 @@ def _contenu_du_fil(unique: List[Event], reprises: dict,
         # et non toutes celles qu'on interroge - la page disait encore
         # « 37 sources » après sept jours sans le Petit Bulletin.
         "sources": sources,
-        "events": [e.to_dict() for e in unique],
+        "events": [_pour_la_page(e) for e in unique],
     }
     # Le journal des reprises voyage avec le fil : c'est lui qui permet au
     # run suivant de savoir depuis QUAND une salle est reprise, et donc de
@@ -1417,8 +1440,7 @@ def _publier(payload: dict, report: list, out: Path, today_iso: str) -> bool:
                         % (VOLUME_FIGE_JOURS_MAX + 1 - age))
                 wrote = False
         if wrote:
-            out.write_text(json.dumps(payload, ensure_ascii=False, indent=2),
-                           encoding="utf-8")
+            out.write_text(_texte_du_fil(payload), encoding="utf-8")
     return wrote
 
 

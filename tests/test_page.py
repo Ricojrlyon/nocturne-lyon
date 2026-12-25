@@ -25,6 +25,13 @@ from tests.outils import RACINE, lire_gz
 GENERE_LE = "2026-10-01T09:00:00+00:00"
 
 
+def load_tests(chargeur, tests, motif):
+    """M5.3 : ces tests prennent cinq minutes. Le passage de nuit et
+    tests.yml les laissent à tests_page.yml, qui les lance quand la page
+    change ; sur un poste, « discover » les joue toujours."""
+    return unittest.TestSuite() if os.environ.get("NOCTURNE_SANS_PAGE") == "1" else tests
+
+
 def donnees_figees():
     ref = lire_gz("chaine_reference.json.gz")
     evenements = {"generated_at": GENERE_LE, "count": len(ref["publie"]),
@@ -483,6 +490,33 @@ class PageDonneesAbimees(unittest.TestCase):
         self.assertEqual(self.releve["erreurs"], [])
         self.assertEqual(self.releve["evenements"], self.n + 1)
         self.assertTrue(self.releve["scenarios"]["tout"]["jours"])
+
+
+class PageMouvement(unittest.TestCase):
+    """M5.1, décembre 2026 : les rubans et le bandeau bougeaient sans fin,
+    page immobile ou lue plus bas, et occupaient le processeur."""
+
+    @classmethod
+    def setUpClass(cls):
+        evenements, lieux = donnees_figees()
+        cls.releve, cls.probleme = navigateur.releve_ou_probleme(
+            evenements=evenements, lieux=lieux, date_figee=True,
+            scenarios="mouvement", animations=True)
+
+    def setUp(self):
+        navigateur.sauter_si_indisponible(self, self.probleme)
+        self.assertNotIn("echec", self.releve, self.releve.get("echec"))
+        self.assertEqual(self.releve["erreurs_fin"], [])
+
+    def test_rien_ne_bouge_hors_de_l_ecran(self):
+        self.assertEqual(self.releve["plus_bas"], 0)
+
+    def test_le_haut_bouge_huit_secondes_puis_se_pose(self):
+        self.assertGreater(self.releve["retour_en_haut"], 5)
+        self.assertEqual(self.releve["apres_huit_secondes"], 0)
+        self.assertEqual(self.releve["apres_un_filtre"], 0)
+        # Le glitch ne reste pas figé au milieu de son effet.
+        self.assertEqual(self.releve["glitch_cache"], "inset(100% 0px 0px)")
 
 
 class PageRecherche(unittest.TestCase):

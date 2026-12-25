@@ -37,13 +37,14 @@
   const CARTE_A_LIEN = '#feed article.event:has(.event-lien)';
   const lienDe = carte => carte.querySelector('.event-lien').getAttribute('href');
 
-  // On ne conclut que sur trois relevés de suite sans journée nouvelle : une
-  // image de retard du navigateur ne doit pas passer pour la fin du fil.
+  // On ne conclut que sur trois relevés de suite sans journée nouvelle, et
+  // quand la page n'en a plus à construire (suiteDuFil) : une image de retard
+  // du navigateur - 370 ms mesurées - ne doit pas passer pour la fin du fil.
   const toutAfficher = async () => {
     let avant = -1, stable = 0;
     for (let i = 0; i < 1000 && stable < 3; i++) {
       const n = document.querySelectorAll('#feed section.day').length;
-      stable = n === avant ? stable + 1 : 0;
+      stable = n === avant && !suiteDuFil ? stable + 1 : 0;
       avant = n;
       window.scrollTo(0, document.documentElement.scrollHeight);
       await pause(80);
@@ -815,6 +816,22 @@
       document.querySelector('#vueSwitch [data-vue="carte"]').click();
       await pause(700);
       res.carte = [lis('annonce'), norme(document.querySelector('.ct-compte').textContent)];
+    } else if (SCENARIOS === 'mouvement') {
+      // M5.1 : ce qui bouge sans fin s'arrête hors de l'écran, puis huit
+      // secondes après le retour en haut ; un filtre ne le relance pas.
+      const sansFin = () => document.getAnimations().filter(a => a.playState === 'running'
+        && a.effect.getComputedTiming().iterations === Infinity).length;
+      const aller = async y => { scrollTo({ top: y, behavior: 'instant' }); await pause(700); };
+      await aller(3000);
+      res.plus_bas = sansFin();
+      await aller(0);
+      res.retour_en_haut = sansFin();
+      await pause(8200);
+      res.apres_huit_secondes = sansFin();
+      document.querySelector('#filterWhen .chip[data-when="weekend"]').click();
+      await pause(900);
+      res.apres_un_filtre = sansFin();
+      res.glitch_cache = getComputedStyle(document.getElementById('sgGros'), '::after').clipPath;
     } else if (SCENARIOS === 'expositions') {
       // Lot 2 (décembre 2026) : les expositions, sur un fil à elles.
       res.jours = {};

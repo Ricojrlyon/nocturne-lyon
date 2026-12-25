@@ -16,8 +16,8 @@ from tests.outils import RACINE
 ISO = re.compile(r"\d{4}-\d{2}-\d{2}$")
 HEURE = re.compile(r"([01]\d|2[0-3]):[0-5]\d$")
 LIEN = re.compile(r"https?://")
-CHAMPS = {"venue", "venue_slug", "title", "subtitle", "category", "date_start",
-          "date_end", "time", "url", "image", "offsite_venue", "id"}
+TOUJOURS = {"venue", "title", "date_start"}
+PARFOIS = {"subtitle", "category", "date_end", "time", "url", "image", "offsite_venue"}
 
 
 class FilPublie(unittest.TestCase):
@@ -33,8 +33,17 @@ class FilPublie(unittest.TestCase):
         self.assertGreater(len(self.evs), 500, "fil anormalement maigre")
 
     def test_chaque_evenement_a_ses_champs(self):
+        # M5.2 : un champ vide n'est pas écrit, et rien d'autre n'y est.
         for e in self.evs:
-            self.assertEqual(set(e), CHAMPS, e.get("title"))
+            self.assertLessEqual(TOUJOURS, set(e), e)
+            self.assertLessEqual(set(e), TOUJOURS | PARFOIS, e)
+            self.assertTrue(all(isinstance(v, str) and v for v in e.values()), e)
+
+    def test_un_evenement_par_ligne(self):
+        lignes = (RACINE / "events.json").read_text(encoding="utf-8").splitlines()
+        debut = lignes.index('"events":[') + 1
+        self.assertEqual([json.loads(l.rstrip(",")) for l in lignes[debut:debut + len(self.evs)]],
+                         self.evs)
 
     def test_textes_et_dates(self):
         for e in self.evs:
@@ -42,25 +51,25 @@ class FilPublie(unittest.TestCase):
             self.assertTrue(e["title"].strip() and e["venue"].strip(), quoi)
             self.assertRegex(e["date_start"], ISO, quoi)
             date.fromisoformat(e["date_start"])
-            if e["date_end"]:
+            if "date_end" in e:
                 self.assertRegex(e["date_end"], ISO, quoi)
                 self.assertGreaterEqual(e["date_end"], e["date_start"], quoi)
-            if e["time"]:
+            if "time" in e:
                 self.assertRegex(e["time"], HEURE, quoi)
 
     def test_liens_et_images(self):
         for e in self.evs:
-            self.assertTrue(e["url"] == "" or LIEN.match(e["url"]), e["url"])
-            self.assertTrue(e["image"] is None or LIEN.match(e["image"]), e["image"])
+            for champ in ("url", "image"):
+                self.assertTrue(champ not in e or LIEN.match(e[champ]), e.get(champ))
 
     def test_rien_de_passe(self):
         jour = self.fil["generated_at"][:10]
-        passes = [e["title"] for e in self.evs if (e["date_end"] or e["date_start"]) < jour]
+        passes = [e["title"] for e in self.evs if e.get("date_end", e["date_start"]) < jour]
         self.assertEqual(passes, [])
 
-    def test_identifiants_uniques(self):
-        ids = [e["id"] for e in self.evs]
-        self.assertEqual(len(ids), len(set(ids)))
+    def test_aucun_doublon(self):
+        cles = [(e["venue"], e["title"], e["date_start"], e.get("time")) for e in self.evs]
+        self.assertEqual(len(cles), len(set(cles)))
 
 
 if __name__ == "__main__":

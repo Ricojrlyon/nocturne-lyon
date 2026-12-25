@@ -46,7 +46,9 @@ jour est déjà publié (`passage.py`). Le site est en général à jour entre
 6 h 30 et 9 h 40. Les tests tournent avant la collecte, le fil est
 contrôlé avant d'être publié, et la publication fait trois essais. Les
 tests tournent aussi à chaque envoi de code
-([tests.yml](.github/workflows/tests.yml)).
+([tests.yml](.github/workflows/tests.yml)) ; ceux de la page, plus longs,
+seulement quand elle change
+([tests_page.yml](.github/workflows/tests_page.yml)).
 
 ## Fichiers
 

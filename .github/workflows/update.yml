@@ -126,8 +126,14 @@ jobs:
       # Les tests de la logique, AVANT de collecter (voir tests/__init__.py).
       # Un échec arrête le passage : rien n'est publié, et le site garde sa
       # version de la veille plutôt que d'en publier une cassée.
+      # Sans les tests de la page (M5.3) : cinq minutes chaque nuit pour une
+      # page qui n'a pas changé. Ils tournent quand elle change
+      # (tests_page.yml), et le contrôle d'avant publication, plus bas, ouvre
+      # toujours la page avec le programme du jour.
       - name: Tests de la logique
         run: python -m unittest discover -s tests -t . -v
+        env:
+          NOCTURNE_SANS_PAGE: '1'
 
       - name: Run aggregator
         id: collecte

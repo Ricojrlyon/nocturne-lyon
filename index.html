@@ -2411,10 +2411,17 @@
     .sg-sous { font-size: 10px; }
   }
 
+  /* Au repos (sg-repos, posé en fin de page, M5.1) : ce qui bouge sans fin
+     se fige où il en est ; le glitch et l'astérisque, qui se figeraient au
+     milieu d'un effet, reprennent leur état normal. */
+  .sg-repos body::before, .sg-repos .sg-ruban div, .sg-repos .sg-liquide, .sg-repos .sg-bandeau::after,
+  .sg-repos .sg-autocollant, .sg-repos .sg-etoile, .sg-repos .sg-op { animation-play-state: paused; }
+  .sg-repos .sg-raye::after, .sg-repos .wordmark .ast { animation: none; }
+
   /* « Réduire les animations » : tout s'arrête, le glitch aussi */
   @media (prefers-reduced-motion: reduce) {
     body::before, .sg-ruban div, .sg-liquide, .sg-bandeau::after, .sg-raye::after,
-    .sg-autocollant, .sg-etoile, .sg-op { animation: none !important; }
+    .sg-autocollant, .sg-etoile, .sg-op, .wordmark .ast { animation: none !important; }
     .event:hover, .event:focus-within, .day-pill:hover:not(.empty) { transform: none; }
   }
 </style>
@@ -3702,8 +3709,7 @@ document.addEventListener('keydown', e => {
    et oublie une heure qui n'est pas HH:MM. Le robot fait le même tri
    avant de publier (étape 2.55 d'aggregate.py) ; ceci est le filet d'un
    fil abîmé en chemin. */
-const CHAMPS_TEXTE = ['id', 'venue', 'venue_slug', 'title', 'subtitle', 'category',
-                      'url', 'image', 'offsite_venue'];
+const CHAMPS_TEXTE = ['venue', 'title', 'subtitle', 'category', 'url', 'image', 'offsite_venue'];
 function evenementsLisibles(liste) {
   if (!Array.isArray(liste)) return [];
   const out = [];
@@ -6318,6 +6324,30 @@ if ('serviceWorker' in navigator) {
   // gonflaient « ce soir » (cinq des six, un soir de décembre 2026).
   const sorties = liste => liste.filter(o => !estExposition(o));
   const expos = n => n + ' expo' + (n > 1 ? 's' : '');
+  /* Le mouvement s'arrête (M5.1) : huit secondes après l'arrivée du haut de
+     la page à l'écran, et dès qu'il en sort. Sans fin, il occupait le
+     processeur d'un téléphone modeste, page immobile ou lue plus bas. Il
+     reprend, huit secondes encore, quand on remonte. */
+  const MOUVEMENT_MS = 8000;
+  const enVue = new Set();
+  let minuteur;
+  const repos = oui => document.documentElement.classList.toggle('sg-repos', oui);
+  function animer() {
+    clearTimeout(minuteur);
+    repos(false);
+    minuteur = setTimeout(() => repos(true), MOUVEMENT_MS);
+  }
+  animer();
+  if (typeof IntersectionObserver === 'function') {
+    const guetteur = new IntersectionObserver(entrees => {
+      const avant = enVue.size;
+      for (const e of entrees) e.isIntersecting ? enVue.add(e.target) : enVue.delete(e.target);
+      if (!enVue.size) { clearTimeout(minuteur); repos(true); }
+      else if (!avant) animer();
+    });
+    for (const e of document.querySelectorAll('.sg-rubans, #sgBandeau')) guetteur.observe(e);
+  }
+
   let rubansFaits = false;
   function rubans(aujourd, aVenir, ceSoir, exposDuJour, we) {
     if (rubansFaits) return;
@@ -6329,6 +6359,8 @@ if ('serviceWorker' in navigator) {
     ecrire('sgRubanChiffres', (morceaux.join(' ✦ ') + ' ✦ ').repeat(4));
     const titres = [...new Set(ceSoir.map(o => (o.title || '').trim()).filter(Boolean))].slice(0, 14);
     ecrire('sgRubanSoir', ('ce soir ▸ ' + (titres.join(' ✦ ') || 'rien d’annoncé') + ' ✦ ').repeat(3));
+    // Le programme vient d'arriver : les huit secondes comptent d'ici.
+    if (enVue.size) animer();
   }
 
   function maj() {
