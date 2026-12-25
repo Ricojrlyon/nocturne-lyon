@@ -57,8 +57,8 @@ class PetitBulletin(Silencieux):
     def collecter(self, page2):
         def faux_get(url, **options):
             if url == petit_bulletin.URL:
-                return reponse(200, page_pb(["Théâtre", "Jeux"]).encode("utf-8"), url=url)
-            if url.endswith("?p=2"):
+                return reponse(200, page_pb(["Théâtre", "Jeux"], total=3).encode("utf-8"), url=url)
+            if url.endswith("/scenes/"):
                 if isinstance(page2, BaseException):
                     raise page2
                 return reponse(page2, url=url)
@@ -76,7 +76,7 @@ class PetitBulletin(Silencieux):
         with self.assertRaises(requests.ConnectionError):
             self.collecter(requests.ConnectionError("coupée"))
 
-    def test_une_page_introuvable_est_la_fin_de_l_agenda(self):
+    def test_une_rubrique_introuvable_n_est_pas_une_panne(self):
         self.assertEqual(len(self.collecter(404)), 2)
 
 

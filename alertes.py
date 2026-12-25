@@ -38,6 +38,17 @@ TITRE = "[salle en panne] "
 MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet",
         "août", "septembre", "octobre", "novembre", "décembre")
 JOURS_MAX = 7      # comme REPRISE_JOURS_MAX dans aggregate.py
+# Dans le journal des reprises, un agrégateur porte ce préfixe
+# (_PREFIXE_JOURNAL_AGREGATEUR, aggregate.py). Ici, une source n'a qu'UN
+# nom : en décembre 2026, la panne du Petit Bulletin a ouvert deux issues,
+# « agrégateur:Petit Bulletin » puis « Petit Bulletin », et la première ne
+# se serait jamais fermée.
+PREFIXE_AGREGATEUR = "agrégateur:"
+
+
+def _nom(source: str) -> str:
+    """Le nom d'une salle ou d'une source, sans le préfixe du journal."""
+    return source.removeprefix(PREFIXE_AGREGATEUR)
 
 
 def _jour(iso: str) -> str:
@@ -54,7 +65,7 @@ def situations(etat: dict) -> dict:
     out: dict = {}
 
     def sit(salle):
-        return out.setdefault(salle, {"reprise": None, "abandon": None, "raison": None})
+        return out.setdefault(_nom(salle), {"reprise": None, "abandon": None, "raison": None})
     for salle, depuis in (etat.get("reprises") or {}).items():
         sit(salle)["reprise"] = depuis
     for salle, depuis, _jours in etat.get("abandons") or []:
@@ -98,7 +109,8 @@ def decider(etat: dict, ouvertes: dict, presentes: set,
             proprietaire: str = "proprietaire") -> list:
     """Les actions à mener sur les issues.
 
-    `ouvertes` : {salle: {"numero": n, "depuis": iso}} des issues ouvertes.
+    `ouvertes` : {salle: {"numero": n, "depuis": iso}} des issues ouvertes,
+    avec les numéros de leurs doublons (« doublons »), que l'on ferme.
     `presentes` : les salles et sources qui ont des événements ce jour-là.
     Rend des tuples : ("ouvrir", salle, corps), ("modifier", numero, corps),
     ("commenter", numero, texte), ("fermer", numero, texte).
@@ -115,6 +127,10 @@ def decider(etat: dict, ouvertes: dict, presentes: set,
             actions.append(("ouvrir", salle, corps(salle, s, depuis, aujourd_hui, proprietaire)))
     for salle, issue in sorted(ouvertes.items()):
         s = pannes.get(salle)
+        for numero in issue.get("doublons", ()):
+            actions.append(("fermer", numero,
+                            "Doublon de l'issue #%d, qui suit la même panne. Issue "
+                            "fermée." % issue["numero"]))
         if s is None and salle in presentes:
             actions.append(("fermer", issue["numero"],
                             "%s est revenue au passage du %s : elle publie de nouveau "
@@ -154,12 +170,19 @@ class GitHub:
         return r.json() if r.content else None
 
     def ouvertes(self) -> dict:
-        out = {}
+        """Les issues de l'alerte, par salle : la plus ancienne, et les
+        numéros des autres s'il y en a plusieurs pour la même."""
+        out: dict = {}
         for i in self._appel("GET", "/issues?state=open&per_page=100") or []:
             if "pull_request" in i or not i.get("title", "").startswith(TITRE):
                 continue
-            out[i["title"][len(TITRE):]] = {"numero": i["number"],
-                                            "depuis": i["created_at"][:10]}
+            salle = _nom(i["title"][len(TITRE):])
+            ici = {"numero": i["number"], "depuis": i["created_at"][:10]}
+            if salle in out:
+                premiere, autre = sorted((out[salle], ici), key=lambda x: x["numero"])
+                ici = {**premiere, "doublons": sorted(
+                    out[salle].get("doublons", []) + [autre["numero"]])}
+            out[salle] = ici
         return out
 
     def appliquer(self, actions) -> None:

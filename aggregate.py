@@ -14,11 +14,10 @@ septembre 2026 avec la Maison de la Danse ; audit A-43.)
 
 Politique éditoriale (septembre 2026) :
   - Ville Morte remonte l'intégralité de son agenda, sans aucun filtre.
-  - Petit Bulletin remonte tout SAUF quatre catégories d'arts plastiques
-    (voir petit_bulletin.CATEGORIES_ECARTEES). Ce filtre, levé en août,
-    revient pour une raison nouvelle : le frontend affiche désormais les
-    événements longs sur CHACUN de leurs jours, si bien qu'un accrochage
-    de trois mois pèse quatre-vingt-dix cartes et non plus une.
+  - Petit Bulletin remonte tout SAUF les expositions, les visites et les
+    rendez-vous de parole (voir petit_bulletin.GENRES_ECARTES).
+  - Quand une salle publie elle-même un spectacle, ses dates font foi : un
+    agrégateur n'en ajoute pas (voir _sans_les_seances_en_trop).
   - Pour toutes les sources, une exception : un événement que sa source
     dit annulé n'est pas publié (BUG-19, voir _sans_les_annules).
   - Les événements longs (expos, festivals au long cours) ne sont pas
@@ -58,7 +57,7 @@ from scrapers import (
 )
 from scrapers.aggregators import villemorte, petit_bulletin
 from scrapers.categorie import combler as combler_categories
-from scrapers.dedup import deduplicate, canonical_venue_name
+from scrapers.dedup import canonical_venue_name, deduplicate, meme_spectacle
 from scrapers.detail_cache import save_if_dirty as save_detail_cache
 from scrapers.geo import resolve_new_venues
 
@@ -786,6 +785,12 @@ def _collecter() -> tuple[list[tuple[Event, int]], list, dict]:
     for name, fn, prio in AGGREGATORS:
         try:
             events = fn()
+            # Un agenda de toute la ville n'est jamais vide : zéro
+            # événement est une panne, et non une réponse. Le Petit
+            # Bulletin a rendu zéro sept jours durant en décembre 2026,
+            # et chaque passage l'a dit « ok ».
+            if not events:
+                raise RuntimeError("aucun événement lu")
             for e in events:
                 all_tagged.append((e, prio))
             report.append((name, len(events), None))
@@ -839,6 +844,50 @@ def _plage_d_agregateur_sur(e: Event, prio: int, salles: set) -> bool:
     """Une plage d'agrégateur sur l'une de ces salles lues en direct ?"""
     return (prio < 100 and bool(e.date_end) and e.date_end != e.date_start
             and canonical_venue_name(e.venue) in salles)
+
+
+def _sans_les_seances_en_trop(all_tagged: list[tuple[Event, int]]
+                              ) -> list[tuple[Event, int]]:
+    """Étape 2.4c : quand une salle publie elle-même un spectacle, ses dates
+    font foi, et l'agrégateur n'en ajoute pas."""
+    # Depuis le 18 décembre 2026, le Petit Bulletin donne ses séances une à
+    # une, mais les tire souvent d'une période : relâches comprises, et
+    # chaque heure répétée chaque jour. Mesuré le 25 décembre 2026, sur les
+    # spectacles que la salle publie aussi : 28 séances fausses sur 138. La
+    # Comédie Odéon jouait trois pièces à Noël et le 1er janvier, et « Coup
+    # fatal » se donnait deux fois par jour aux Célestins.
+    #
+    # Une séance d'agrégateur est donc écartée quand la salle publie le même
+    # spectacle, mais pas ce jour-là ; ou ce jour-là à une autre heure,
+    # quand l'agrégateur donne AUSSI l'heure de la salle. Le reste passe :
+    # la dédup s'en sert pour compléter la salle (une heure, un genre). Un
+    # spectacle que la salle ne publie pas du tout reste, lui aussi.
+    directs: dict[str, list[Event]] = {}
+    par_fiche: dict[tuple, set] = {}
+    for e, p in all_tagged:
+        if p >= 100:
+            directs.setdefault(canonical_venue_name(e.venue), []).append(e)
+        else:
+            par_fiche.setdefault((e.url, e.date_start), set()).add(e.time)
+
+    def en_trop(e: Event) -> bool:
+        memes = [d for d in directs.get(canonical_venue_name(e.venue), ())
+                 if meme_spectacle(d.title, e.title)]
+        if not memes:
+            return False
+        ce_jour = {d.time for d in memes
+                   if d.date_start <= e.date_start <= (d.date_end or d.date_start)}
+        if not ce_jour:
+            return True
+        return (bool(e.time) and None not in ce_jour and e.time not in ce_jour
+                and bool(ce_jour & par_fiche[(e.url, e.date_start)]))
+
+    gardes = [(e, p) for e, p in all_tagged if p >= 100 or not en_trop(e)]
+    if len(gardes) < len(all_tagged):
+        print(f"[séances] {len(all_tagged) - len(gardes)} séance(s) "
+              f"d'agrégateur écartée(s) : la salle publie ce spectacle à "
+              f"d'autres dates")
+    return gardes
 
 
 def _appliquer_les_regles_des_salles(all_tagged: list[tuple[Event, int]]
@@ -1065,8 +1114,9 @@ def _garde_fou_des_salles(unique: List[Event], out: Path, today_iso: str,
             # salle annonçait hier. Les priorités sont reconstruites sur
             # l'hôte, faute d'être écrites dans events.json.
             avant_reprise = len(unique)
-            unique = deduplicate([(e, _priorite(e.url)) for e in unique]
-                                 + [(e, 100) for e in repris])
+            unique = deduplicate(_sans_les_seances_en_trop(
+                [(e, _priorite(e.url)) for e in unique]
+                + [(e, 100) for e in repris]))
 
             lieux_repris = [canonical_venue_name(e.venue) for e in repris]
 
@@ -1242,18 +1292,28 @@ def _geocoder_les_nouveaux_lieux(unique: List[Event]) -> dict | None:
                               verbose=True)
 
 
+def _sources_qui_ont_repondu(report: list, en_panne: dict, reprises: dict,
+                             lieux: dict) -> int:
+    """Le nombre de sources qui ont répondu à ce passage : ni en échec, ni
+    reprises de la veille. Une salle sans rien à annoncer a répondu."""
+    def repond(nom, erreur):
+        return not (erreur or nom in en_panne
+                    or _PREFIXE_JOURNAL_AGREGATEUR + nom in reprises
+                    or any(lieu in reprises for lieu in lieux.get(nom) or ()))
+    return sum(1 for nom, _n, erreur in report if repond(nom, erreur))
+
+
 def _contenu_du_fil(unique: List[Event], reprises: dict,
-                    lieux: dict) -> dict:
+                    lieux: dict, sources: int) -> dict:
     """Ce qu'events.json contiendra : l'en-tête, les événements, le
     journal des reprises s'il y en a, et les lieux des collecteurs."""
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "count": len(unique),
-        # Le nombre de sources que lit le site, salles et agendas, pour le
-        # pied de page : il suit ainsi les deux listes du haut de ce
-        # fichier, sans chiffre à tenir à la main - la page affichait
-        # encore « 17 sources » quand le site en lisait 37.
-        "sources": len(SCRAPERS) + len(AGGREGATORS),
+        # Pour le pied de page : les sources qui ont répondu à ce passage,
+        # et non toutes celles qu'on interroge - la page disait encore
+        # « 37 sources » après sept jours sans le Petit Bulletin.
+        "sources": sources,
         "events": [e.to_dict() for e in unique],
     }
     # Le journal des reprises voyage avec le fil : c'est lui qui permet au
@@ -1395,6 +1455,7 @@ def main() -> int:
     all_tagged, report, lieux = _collecter()
     all_tagged = _ecarter_les_plages_d_agregateur(all_tagged)
     all_tagged = _appliquer_les_regles_des_salles(all_tagged)
+    all_tagged = _sans_les_seances_en_trop(all_tagged)
 
     # 2.5) Persist the detail-page time cache (url → time), committed by
     # the workflow like venue_arrondissements.json. Without this save,
@@ -1446,8 +1507,9 @@ def main() -> int:
     # 8b) Le périmètre : Lyon, Villeurbanne et cinq communes voisines. Après
     #     le géocodage, pour situer aussi les lieux découverts ce jour-là.
     unique = _dans_le_perimetre(unique, geo)
-    wrote = _publier(_contenu_du_fil(unique, reprises, lieux), report, out,
-                     today_iso)
+    sources = _sources_qui_ont_repondu(report, en_panne, reprises, lieux)
+    wrote = _publier(_contenu_du_fil(unique, reprises, lieux, sources), report,
+                     out, today_iso)
     _resumer(report, wrote, len(unique), out)
     # Un effondrement ne fait plus échouer le run : le fil est publié, la
     # salle tombée reprise, et l'alerte remonte en annotation GitHub. Il

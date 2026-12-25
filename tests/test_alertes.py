@@ -73,6 +73,33 @@ class Decisions(unittest.TestCase):
         e = etat(rapport=[["Petit Bulletin", 600, None], ["HEAT", 0, "Erreur"]])
         self.assertEqual(alertes.presentes(fil, e), {"Le Sucre", "Petit Bulletin"})
 
+    def test_un_agregateur_n_a_qu_une_issue(self):
+        # M1.4 : la reprise l'appelait « agrégateur:Petit Bulletin »,
+        # l'abandon et l'échec « Petit Bulletin » : deux issues pour une
+        # panne, dont la première ne se serait jamais fermée.
+        echec = {"Petit Bulletin": {"raison": "RuntimeError: la page de l'agenda a changé",
+                                    "lieux": ["Petit Bulletin"]}}
+        e = etat(reprises={"agrégateur:Petit Bulletin": "2026-10-23"}, en_echec=echec)
+        (action,) = alertes.decider(e, {}, set())
+        self.assertEqual(action[:2], ("ouvrir", "Petit Bulletin"))
+        self.assertIn("la page de l'agenda a changé", action[2])
+        self.assertIn("jour 3 sur 7", action[2])
+        ouvertes = {"Petit Bulletin": {"numero": 3, "depuis": "2026-10-24"}}
+        e = etat(abandons=[["Petit Bulletin", "2026-10-18", 7]], en_echec=echec)
+        self.assertEqual([a[:2] for a in alertes.decider(e, ouvertes, set())],
+                         [("modifier", 3), ("commenter", 3)])
+        e = etat(rapport=[["Petit Bulletin", 600, None]])
+        self.assertEqual([a[:2] for a in alertes.decider(e, ouvertes, alertes.presentes({}, e))],
+                         [("fermer", 3)])
+
+    def test_le_doublon_d_une_issue_est_ferme(self):
+        ouvertes = {"Petit Bulletin": {"numero": 3, "depuis": "2026-10-24", "doublons": [7]}}
+        encore = alertes.decider(etat(en_echec={"Petit Bulletin": {"raison": "502"}}), ouvertes, set())
+        self.assertEqual([a[:2] for a in encore], [("fermer", 7), ("modifier", 3)])
+        self.assertIn("#3", encore[0][2])
+        revenu = alertes.decider(etat(), ouvertes, {"Petit Bulletin"})
+        self.assertEqual([a[:2] for a in revenu], [("fermer", 7), ("fermer", 3)])
+
 
 class FausseSession:
     def __init__(self, issues=()):
@@ -96,6 +123,17 @@ class Client(unittest.TestCase):
              "created_at": "2026-10-24T07:00:00Z"}])
         gh = alertes.GitHub("Ricojrlyon/nocturne-lyon", "jeton", session=s)
         self.assertEqual(gh.ouvertes(), {"HEAT": {"numero": 3, "depuis": "2026-10-24"}})
+
+    def test_deux_issues_pour_la_meme_source(self):
+        # L'API rend les plus récentes d'abord ; la plus ancienne est gardée.
+        s = FausseSession([
+            {"number": 7, "title": "[salle en panne] Petit Bulletin",
+             "created_at": "2026-12-25T01:00:00Z"},
+            {"number": 3, "title": "[salle en panne] agrégateur:Petit Bulletin",
+             "created_at": "2026-12-19T01:00:00Z"}])
+        gh = alertes.GitHub("Ricojrlyon/nocturne-lyon", "jeton", session=s)
+        self.assertEqual(gh.ouvertes(), {"Petit Bulletin": {
+            "numero": 3, "depuis": "2026-12-19", "doublons": [7]}})
 
     def test_les_actions_deviennent_des_appels(self):
         s = FausseSession()

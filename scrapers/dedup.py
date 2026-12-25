@@ -274,6 +274,23 @@ GENERIC_TITLES = frozenset({
 _MIN_CROSS_VENUE_TITLE_LEN = 15
 
 
+def meme_spectacle(a: str, b: str) -> bool:
+    """Deux titres du même spectacle, dans une même salle, quels que soient
+    les jours ? Le même titre, ou l'un contenu tout entier dans l'autre.
+
+    La ressemblance de la passe 1 ne suffit pas quand les jours diffèrent :
+    elle rapproche « Concert découverte #1 » de « #2 », ou la clôture du
+    Festival Lumière de son ouverture. Un titre très court doit être égal
+    (« Club » n'est pas « Christmas Club »), et un titre passe-partout ne
+    désigne rien."""
+    na, nb = (_normalize_text((t or "").replace("œ", "oe").replace("Œ", "OE"))
+              for t in (a, b))
+    if not na or not nb or na in GENERIC_TITLES or nb in GENERIC_TITLES:
+        return False
+    return na == nb or (min(len(na), len(nb)) >= 6
+                        and _title_similarity(a, b) == 1.0)
+
+
 def _is_unmergeable_across_venues(title: str) -> bool:
     """True if the title is too short or too generic for cross-venue dedup."""
     t = (title or "").strip()

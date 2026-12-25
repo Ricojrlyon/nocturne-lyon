@@ -70,15 +70,77 @@ class GardeFous(unittest.TestCase):
         self.assertEqual(len(fil["events"]), len(VEILLE))
         self.assertNotIn("reprises", fil)
 
-    def test_le_fil_dit_combien_de_sources_le_site_lit(self):
-        # BUG-9 : le pied de page affiche ce nombre. Il suit les listes de
-        # collecteurs - 5 salles et 2 agendas ici -, et compte aussi une
-        # salle tombée ce jour-là : le site la lit toujours.
-        for salles in (normales(), normales(HEAT=panne)):
+    def sources(self, salles, agendas, **veille):
+        with atelier(J) as a:
+            a.veille(VEILLE, **veille)
+            self.assertEqual(a.lancer(salles, agendas), 0)
+            return a.publie()["sources"]
+
+    def test_le_fil_dit_combien_de_sources_ont_repondu(self):
+        # Le pied de page affiche ce nombre (BUG-9). Il disait « 37 sources »
+        # après sept jours sans le Petit Bulletin : une source tombée, ou
+        # reprise de la veille, ne compte plus - 5 salles et 2 agendas ici.
+        toutes = len(SALLES) + 2
+        self.assertEqual(self.sources(normales(), agregateurs()), toutes)
+        for salles in (normales(HEAT=panne), normales(HEAT=lambda: []),
+                       normales(HEAT=copies(DIRECT["HEAT"][:2]))):
+            self.assertEqual(self.sources(salles, agregateurs()), toutes - 1)
+        for pb in (panne, lambda: [], copies(PB[:3])):
+            self.assertEqual(self.sources(normales(), agregateurs(pb=pb)), toutes - 1)
+
+    def test_une_salle_sans_rien_a_annoncer_a_repondu(self):
+        # HEAT en pause : son agenda est vide, et la veille ne l'attendait
+        # plus. Ce n'est pas une panne.
+        salles = normales() + [("Le Repos", lambda: [])]
+        self.assertEqual(self.sources(salles, agregateurs(), lieux={"Le Repos": []}),
+                         len(SALLES) + 3)
+
+    def test_un_agenda_qui_ne_rend_rien_est_en_echec(self):
+        # M1.3 : le Petit Bulletin a rendu zéro sept jours durant, « ok ».
+        with atelier(J) as a:
+            a.veille(VEILLE)
+            self.assertEqual(a.lancer(normales(), agregateurs(pb=lambda: [])), 0)
+            fil, journal = a.publie(), a.journal.getvalue()
+        self.assertEqual(compte(fil, "petit-bulletin"), len(PB))
+        self.assertIn("[source en échec] Petit Bulletin - RuntimeError: aucun événement lu",
+                      journal)
+
+    def pieces(self, *seances, titre="Coup fatal", url="https://www.petit-bulletin.fr/agenda-9"):
+        return [evenement("Célestins", titre, J + timedelta(days=j), heure=h, url=url)
+                for j, h in seances]
+
+    def test_les_dates_de_la_salle_font_foi(self):
+        # Le Petit Bulletin annonçait « Coup fatal » à 16 h et à 20 h tous
+        # les jours, le 25 décembre compris ; le théâtre, à 20 h du 26 au 31.
+        salle = self.pieces((2, "20:00"), (3, "20:00"), titre="COUP FATAL",
+                            url="https://celestins.exemple.org/coup-fatal")
+        pb = self.pieces(*[(j, h) for j in (1, 2, 3) for h in ("16:00", "20:00")])
+        autres = [
+            # La salle ne dit pas l'heure : celle de l'agenda la complète.
+            *self.pieces((4, "15:00"), titre="Sellig", url="https://www.petit-bulletin.fr/agenda-10"),
+            # Un écart d'heure sur la même séance : la salle gagne, une carte.
+            *self.pieces((5, "20:30"), titre="Antichambre", url="https://www.petit-bulletin.fr/agenda-11"),
+            # La salle ne publie pas ce spectacle : il reste.
+            *self.pieces((6, "10:30"), titre="Riquiquis", url="https://www.petit-bulletin.fr/agenda-12")]
+        directs = [
+            *self.pieces((4, None), titre="Sellig", url="https://celestins.exemple.org/sellig"),
+            *self.pieces((5, "20:00"), titre="Antichambre", url="https://celestins.exemple.org/anti")]
+
+        def lues(celestins, veille):
             with atelier(J) as a:
-                a.veille(VEILLE)
-                self.assertEqual(a.lancer(salles, agregateurs()), 0)
-                self.assertEqual(a.publie()["sources"], len(SALLES) + 2)
+                a.veille(veille)
+                self.assertEqual(a.lancer(normales(**{"Célestins": celestins}),
+                                          agregateurs(pb=copies(PB + pb + autres))), 0)
+                return sorted((e["title"], e["date_start"][-2:], e["time"])
+                              for e in a.publie()["events"]
+                              if e["venue"].startswith("Célestins") and "n°" not in e["title"])
+        programme_ = DIRECT["Célestins"] + salle + directs
+        attendu = [("Antichambre", "06", "20:00"), ("COUP FATAL", "03", "20:00"),
+                   ("COUP FATAL", "04", "20:00"), ("Riquiquis", "07", "10:30"),
+                   ("Sellig", "05", "15:00")]
+        self.assertEqual(lues(copies(programme_), VEILLE), attendu)
+        # De même quand la salle est en panne, et reprise de la veille.
+        self.assertEqual(lues(panne, VEILLE + salle + directs), attendu)
 
     def test_salle_tombee_reprise_de_la_veille(self):
         with atelier(J) as a:

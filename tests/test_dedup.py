@@ -4,7 +4,7 @@ import unittest
 from datetime import date, timedelta
 
 from scrapers.base import OFFSITE_PLUSIEURS
-from scrapers.dedup import canonical_venue_name, deduplicate
+from scrapers.dedup import canonical_venue_name, deduplicate, meme_spectacle
 from tests.outils import evenement
 
 J = date(2026, 10, 15)
@@ -14,6 +14,29 @@ VM = "https://agenda.villemorte.fr/event/%d"
 
 def titres(evs):
     return sorted((e.venue, e.date_start, e.time, e.title) for e in evs)
+
+
+class MemeSpectacle(unittest.TestCase):
+
+    def test_le_meme_titre_ou_presque(self):
+        for a, b in (("Rumba", "RUMBA"), ("L'impro FFF", "3 - L'impro FFF"),
+                     ("De quoi je me mêle ?", "De quoi je me mêle !"),
+                     ("Le porteur d'histoire", "Le Porteur d’Histoire"),
+                     ("La Sœur de Jésus-Christ", "LA SOEUR DE JÉSUS-CHRIST"),
+                     ("23:59 - NYE", "[NIGHT CLUB] 23:59 – NYE – 12H MARATHON")):
+            self.assertTrue(meme_spectacle(a, b), (a, b))
+
+    def test_deux_titres_voisins_ne_sont_pas_le_meme_spectacle(self):
+        for a, b in (("Concert découverte #1", "Concert découverte #2"),
+                     ("Séance de clôture du Festival Lumière",
+                      "Soiree D'Ouverture Festival Lumiere"),
+                     ("Les Mardis du 4 – session de mars", "Les Mardis du 4 – session de janvier")):
+            self.assertFalse(meme_spectacle(a, b), (a, b))
+
+    def test_un_titre_court_ou_passe_partout_ne_dit_rien(self):
+        for a, b in (("Club", "Christmas Club"), ("Concert", "Concert"),
+                     ("Rumba", "Antichambre"), ("", "Rumba"), (None, None)):
+            self.assertFalse(meme_spectacle(a, b), (a, b))
 
 
 class PremierePasse(unittest.TestCase):
