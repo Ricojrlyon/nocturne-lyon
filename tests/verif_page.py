@@ -41,7 +41,10 @@ class PageDuJour(unittest.TestCase):
         n = len(self.fil["events"])
         self.assertEqual(self.releve["evenements"], n)
         self.assertEqual(self.releve["index"], str(n))
-        self.assertEqual(len(self.releve["pastilles"]), 14)
+        # Le calendrier : six semaines depuis le 1er du mois, et au moins un
+        # jour où aller.
+        self.assertGreaterEqual(len(self.releve["calendrier"]), 36)
+        self.assertTrue([j for j in self.releve["calendrier"] if j[1] > 0 and not j[2]])
         # Le nombre de sources : celui qu'annonce le fil. Un fil plus ancien
         # n'en porte pas ; la page garde alors le sien.
         if "sources" in self.fil:

@@ -66,6 +66,38 @@
     };
   };
 
+  // Le menu volant : l'icône d'une page, celles qui sont allumées, et le
+  // calendrier qui mène à un jour, d'un seul geste (sans pause : la page
+  // vient parfois d'être redessinée).
+  const icone = page => document.querySelector('#menuVolant [data-page="' + page + '"]');
+  const allumees = () => [...document.querySelectorAll('#menuVolant .mv.ici')].map(b => b.dataset.page);
+  const allerAu = iso => {
+    const jour = () => document.querySelector('#calendrier [data-jour="' + iso + '"]:not([disabled])');
+    icone('calendrier').click();
+    for (let i = 0; i < 7 && !jour(); i++) {
+      const suivant = document.querySelector('.cal-nav[data-sens="1"]:not([disabled])');
+      if (suivant) suivant.click();
+    }
+    if (!jour()) throw new Error('jour introuvable dans le calendrier : ' + iso);
+    jour().click();
+  };
+  // Le calendrier ouvert, puis refermé : chaque jour et son compte.
+  const joursDuCalendrier = async () => {
+    icone('calendrier').click();
+    const jours = [...document.querySelectorAll('#calendrier [data-jour]')].map(b => [
+      b.dataset.jour, Number(norme((b.querySelector('i') || {}).textContent)), b.disabled]);
+    icone('calendrier').click();
+    await pause(200);
+    return jours;
+  };
+  // Plus aucun bouton ne choisit une période ; les anciens liens la gardent.
+  const periode = async (quand, dates = null) => {
+    state.when = quand;
+    state.customRange = dates;
+    render();
+    await pause(400);
+  };
+
   const effacer = async () => {
     document.getElementById('clearFilters').click();
     await pause(400);
@@ -82,7 +114,7 @@
     window.scrollTo(0, 0);
     await effacer();
     await pause(400);
-    document.querySelectorAll('.day-pill')[9].click();
+    allerAu('2026-10-10');
     await pause(800);
     const f = jour().querySelector('.fam-chip:not([disabled])').dataset.famille;
     const toucher = async () => {
@@ -120,7 +152,7 @@
       evenements: (typeof state !== 'undefined' && state.events) ? state.events.length : null,
       pied: norme((document.getElementById('lastUpdated') || {}).textContent),
       index: norme((document.getElementById('footerIndex') || {}).textContent),
-      pastilles: [...document.querySelectorAll('.day-pill')].map(p => norme(p.textContent)),
+      calendrier: await joursDuCalendrier(),
       scenarios: {},
     };
     // Le nombre de sources du pied de page : seul le contrôle du fil du jour
@@ -143,9 +175,9 @@
         await pause(400);
       };
 
-      await cliquer('#filterWhen .chip[data-when="weekend"]');
+      await periode('weekend');
       res.scenarios.ce_weekend = await releve();
-      await cliquer('#filterWhen .chip[data-when="nextweek"]');
+      await periode('nextweek');
       res.scenarios.semaine_pro = await releve();
       await effacer();
 
@@ -183,10 +215,11 @@
     } else if (SCENARIOS === 'rafale') {
       // Un visiteur pressé, AVEC les fondus : cinq filtres en rafale, sans
       // attendre qu'un fondu s'achève, puis le retour à « tout ».
-      for (const quand of ['weekend', 'nextweek', 'all', 'weekend', 'all']) {
-        document.querySelector('#filterWhen .chip[data-when="' + quand + '"]').click();
+      for (const arr of ['7e', '1er', '7e', '1er', '7e']) {
+        document.querySelector('#filterArr .chip[data-arr="' + arr + '"]').click();
         await pause(30);
       }
+      document.getElementById('clearFilters').click();
       await pause(2500);
       res.scenarios.apres_rafale = await releve();
     } else if (SCENARIOS === 'hors_ligne') {
@@ -215,18 +248,18 @@
       const service = await servicePret();
       res.service_hors_ligne = service && [service.active && service.active.state,
                                            new URL(service.scope).pathname];
-      // La barre des 14 jours, touchée juste après un rendu : la journée
+      // Le calendrier, touché juste après un rendu : la journée
       // n'est pas encore construite (affichage par morceaux), et doit
       // pourtant arriver en haut de l'écran. On relève celle qui y est.
-      res.pastilles_suivies = [];
-      for (const i of [1, 6, 13]) {
+      res.jours_suivis = [];
+      for (const iso of ['2026-10-02', '2026-10-07', '2026-10-14']) {
         window.scrollTo(0, 0);
         document.getElementById('clearFilters').click();
-        document.querySelectorAll('.day-pill')[i].click();
+        allerAu(iso);
         await pause(600);
         const s = [...document.querySelectorAll('#feed section.day')]
           .find(s => s.getBoundingClientRect().bottom > 12);
-        res.pastilles_suivies.push(s ? [s.id, Math.round(s.getBoundingClientRect().top)] : null);
+        res.jours_suivis.push(s ? [s.id, Math.round(s.getBoundingClientRect().top)] : null);
       }
       // La recherche du navigateur (Ctrl+F) porte sur tout le fil : il se
       // construit d'un coup avant qu'elle ne s'ouvre.
@@ -237,29 +270,45 @@
       res.journees_apres_ctrl_f = document.querySelectorAll('#feed section.day').length;
       res.familles_suivies = await familleAuMilieu();
       // Audit n° 18 : le jour courant signalé aux lecteurs d'écran ; Échap
-      // qui ferme le calendrier et rend la main au bouton « date » ; la
-      // hauteur des boutons de famille.
+      // qui ferme le calendrier et rend la main à son icône ; la hauteur des
+      // boutons de famille.
       await effacer();
       window.scrollTo(0, 0);
-      document.getElementById('dateBtn').click();
+      icone('calendrier').click();
       await pause(200);
-      const pastilles = [...document.querySelectorAll('.day-pill')];
-      res.aujourd_hui = [...document.querySelectorAll('[aria-current="date"]')]
-        .map(b => b.dataset.day || 'pastille ' + pastilles.indexOf(b));
-      const caseDuJour = document.querySelector('#datepicker [data-day]:not([disabled])');
-      caseDuJour.focus();
-      caseDuJour.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      res.aujourd_hui = [...document.querySelectorAll('[aria-current="date"]')].map(b => b.dataset.jour);
+      res.calendrier_ouvert = [calendrierOuvert(), allumees(), icone('calendrier').getAttribute('aria-expanded'),
+                               (document.activeElement.dataset || {}).jour];
+      document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
       await pause(200);
-      res.apres_echap = [document.getElementById('datepicker').classList.contains('open'),
-                         document.activeElement ? document.activeElement.id : null];
+      res.apres_echap = [calendrierOuvert(), document.activeElement === icone('calendrier'), allumees()];
+      // Toucher à côté, puis « retour », le referment sans quitter la page.
+      res.autres_fermetures = [];
+      for (const fermer of [() => document.getElementById('calFond').click(), () => history.back()]) {
+        icone('calendrier').click();
+        await pause(150);
+        fermer();
+        await pause(300);
+        res.autres_fermetures.push(calendrierOuvert());
+      }
+      // Sous chaque jour, le nombre d'événements de sa journée ; les
+      // filtres du moment comptent.
+      document.querySelector('.fam-chip[data-famille="musique"]:not([disabled])').click();
+      await pause(400);
+      const comptes = (await joursDuCalendrier()).filter(j => j[1]);
+      construireTout();
+      res.comptes_du_calendrier = [comptes.length, comptes.filter(([iso, n]) => n !== parseInt(
+        document.querySelector('#day-' + iso + ' .db-count').textContent, 10)).length];
+      await effacer();
+      // Les familles absentes d'une journée n'ont pas de bouton.
+      res.familles_a_zero = [...document.querySelectorAll('.fam-n')].filter(n => norme(n.textContent) === '0').length;
       res.boutons_de_famille = [...new Set([...document.querySelectorAll('.fam-chip')]
         .map(c => Math.round(c.getBoundingClientRect().height)))];
       // Le lien suit les filtres, et « partager » le copie (sans écran
       // tactile, pas de menu de partage).
       await effacer();
       res.adresses = [location.search];
-      document.querySelector('#filterWhen .chip[data-when="weekend"]').click();
-      await pause(300);
+      await periode('weekend');
       res.adresses.push(location.search);
       document.querySelector('#filterArr .chip[data-arr="7e"]').click();
       await pause(300);
@@ -271,8 +320,15 @@
       const message = document.getElementById('toast');
       res.partage = [window.__copie === location.href, !message.hidden,
                      norme(message.textContent).startsWith('lien copié · 127.0.0.1')];
-      await effacer();
-      res.adresses.push(location.search);
+      // Tiroir fermé, les filtres restent écrits ; toucher l'un d'eux le retire.
+      const actifs = () => [...document.querySelectorAll('#filtresActifs .chip')].map(b => norme(b.textContent));
+      res.filtres_actifs = [actifs(), document.getElementById('mvN').textContent];
+      for (const type of ['quand', 'arr']) {
+        document.querySelector('#filtresActifs [data-type="' + type + '"]').click();
+        await pause(300);
+        res.adresses.push(location.search);
+      }
+      res.filtres_actifs.push(actifs(), document.getElementById('filtresActifs').hidden);
       // L'agenda : un menu de trois choix ; « iPhone et autres » donne le
       // fichier de la première carte simple, sans ouvrir son lien. Le
       // téléchargement est intercepté.
@@ -399,17 +455,18 @@
       const cleGardee = etoile.dataset.evenement;
       res.favoris = { presse: etoile.getAttribute('aria-pressed'), lien_ouvert: ouvert,
                       memoire: memoire('nocturne:favoris').length };
-      document.getElementById('voirFavoris').click();
+      icone('favoris').click();
       await pause(500);
       const visibles = () => [...document.querySelectorAll('#feed .event')];
       res.favoris.seul = visibles().length > 0
         && visibles().every(c => (c.querySelector('.carte-etoile') || {}).dataset?.evenement === cleGardee);
-      // Une période touchée ne l'éteint pas : le filtre reste actif.
-      document.querySelector('#filterWhen .chip[data-when="weekend"]').click();
+      // Le calendrier n'y propose que les jours des favoris, et n'en sort pas.
+      construireTout();
+      const joursGardes = [...document.querySelectorAll('#feed section.day')].map(j => j.id.slice(4));
+      const proposes = (await joursDuCalendrier()).filter(j => !j[2]).map(j => j[0]);
+      allerAu(joursGardes[0]);
       await pause(300);
-      res.favoris.apres_une_periode = document.getElementById('voirFavoris').getAttribute('aria-pressed');
-      document.querySelector('#filterWhen .chip[data-when="all"]').click();
-      await pause(300);
+      res.favoris.calendrier = [proposes.length > 0 && proposes.every(j => joursGardes.includes(j)), allumees()];
       if (document.getElementById('filterDrawer').hidden) document.getElementById('drawerToggle').click();
       const sucre = [...document.querySelectorAll('#filterLieux label')]
         .find(l => norme(l.querySelector('.fl-nom').textContent) === 'Le Sucre');
@@ -428,27 +485,19 @@
       await pause(300);
       etoile.isConnected || (await pause(100));
       await effacer();
-      res.favoris.apres_effacer = [document.getElementById('voirFavoris').getAttribute('aria-pressed'),
+      res.favoris.apres_effacer = [allumees(),
                                    visibles().length > 1];
       document.getElementById('drawerToggle').click();
-      // Audit n° 20 : le bouton « date » dit la période choisie, puis
-      // redevient « date → » ; un filtre sans résultat le dit, et son
-      // « tout effacer » ramène tout le fil.
-      const bouton = document.getElementById('dateBtn');
-      const choisir = async (a, b) => {
-        bouton.click();
-        await pause(200);
-        document.querySelector('#datepicker [data-day="' + a + '"]').click();
-        await pause(100);
-        document.querySelector('#datepicker [data-day="' + b + '"]').click();
-        await pause(600);
-        return [norme(bouton.textContent), bouton.getAttribute('aria-label')];
-      };
-      res.bouton_date = [await choisir('2026-10-12', '2026-10-18'),
-                         await choisir('2026-10-28', '2026-11-01'),
-                         await choisir('2026-10-15', '2026-10-15')];
+      // Un ancien lien vers une période : elle reste écrite, et se retire. Un
+      // filtre sans résultat le dit, et son « tout effacer » ramène tout le fil.
+      res.periodes = [];
+      for (const [start, end] of [['2026-10-12', '2026-10-18'], ['2026-10-28', '2026-11-01'],
+                                  ['2026-10-15', '2026-10-15']]) {
+        await periode('custom', { start, end });
+        res.periodes.push(norme(document.getElementById('filtresActifs').textContent));
+      }
       await effacer();
-      res.bouton_date.push([norme(bouton.textContent), bouton.getAttribute('aria-label')]);
+      res.periodes.push(norme(document.getElementById('filtresActifs').textContent));
       const champ = document.getElementById('filterSearch');
       champ.value = 'aucun événement ne porte ce titre';
       champ.dispatchEvent(new Event('input', { bubbles: true }));
@@ -459,11 +508,10 @@
       if (vide) vide.querySelector('.vide-effacer').click();
       await pause(700);
       res.apres_tout_effacer = [document.querySelectorAll('#feed .event').length > 0, champ.value];
-      // Le bouton des filtres d'une journée : au milieu de la page, il
-      // épingle le haut (filtres et barre des jours) en haut de l'écran sans
-      // rien faire bouger ; la barre de la journée se cale dessous, une
-      // journée rejointe par la barre des jours aussi ; un second clic le
-      // rend à sa place.
+      // L'icône « chercher », au milieu de la page : elle épingle la recherche
+      // en haut de l'écran sans rien faire bouger, et lui donne la main ; la
+      // barre de la journée se cale dessous. Une recherche tapée de là montre
+      // son premier résultat ; un second toucher rend la recherche à sa place.
       window.scrollTo(0, 0);
       await pause(200);
       const jourLoin = document.querySelectorAll('#feed section.day')[2];
@@ -477,26 +525,29 @@
       jourLoin.scrollIntoView();
       await pause(300);
       const hautF = document.getElementById('hautFiltres');
-      const boutonF = jourLoin.querySelector('.db-filtres');
+      const chercher = icone('chercher');
       const cache = hautF.getBoundingClientRect().bottom <= 0;
       const yAvant = window.scrollY;
-      boutonF.click();
+      chercher.click();
       await pause(300);
       const barreF = jourLoin.querySelector('.day-bar');
-      const epingle = [cache, boutonF.getAttribute('aria-expanded'), Math.round(hautF.getBoundingClientRect().top),
+      const epingle = [cache, chercher.getAttribute('aria-expanded'), Math.round(hautF.getBoundingClientRect().top),
                        Math.round(barreF.getBoundingClientRect().top - hautF.getBoundingClientRect().bottom),
-                       window.scrollY === yAvant];
-      document.querySelectorAll('.day-pill')[6].click();
-      await pause(700);
-      epingle.push(Math.round(document.getElementById('day-2026-10-07').getBoundingClientRect().top
-                              - hautF.getBoundingClientRect().bottom));
-      const boutonF2 = document.querySelector('#day-2026-10-07 .db-filtres');
-      const y2 = window.scrollY;
-      boutonF2.click();
+                       window.scrollY === yAvant, document.activeElement === champ, allumees()];
+      chercher.click();
       await pause(300);
-      epingle.push(boutonF2.getAttribute('aria-expanded'), document.body.classList.contains('filtres-epingles'),
+      epingle.push(chercher.getAttribute('aria-expanded'), document.body.classList.contains('filtres-epingles'),
                    getComputedStyle(document.documentElement).getPropertyValue('--haut-filtres').trim(),
-                   window.scrollY === y2, getComputedStyle(hautF).position);
+                   window.scrollY === yAvant, getComputedStyle(hautF).position, allumees());
+      chercher.click();
+      champ.value = 'comedy';
+      champ.dispatchEvent(new Event('input', { bubbles: true }));
+      await pause(700);
+      const premiere = document.querySelector('#feed section.day').getBoundingClientRect().top
+        - hautF.getBoundingClientRect().bottom;
+      res.premier_resultat = premiere >= -2 && premiere < 60;
+      chercher.click();
+      await effacer();
       res.filtres_epingles = epingle;
       window.scrollTo(0, 0);
     } else if (SCENARIOS === 'service') {
@@ -688,7 +739,7 @@
       // comprise, même quand le même titre se joue deux fois le même soir.
       // Le 3 octobre, « Le banquet d'Astérix » se donne deux fois au musée
       // des Confluences : la journée est amenée à l'écran, son groupe déplié.
-      document.querySelectorAll('.day-pill')[2].click();
+      allerAu('2026-10-03');
       await pause(700);
       const groupe = [...document.querySelectorAll('#feed button.event[data-venue-day]')]
         .find(b => b.dataset.venueDay.includes('2026-10-03') && b.dataset.venueDay.includes('Confluences'));
@@ -793,12 +844,10 @@
       await taper('peintures');
       res.une_expo = [lis('sgSous').split(' · ')[0], lis('sgAutoN'), lis('annonce')];
       await taper('');
-      document.querySelector('#filterWhen .chip[data-when="weekend"]').click();
-      await pause(500);
+      await periode('weekend');
       res.weekend = [lis('sgGros'), lis('annonce')];
-      document.querySelector('#filterWhen .chip[data-when="all"]').click();
-      await pause(300);
-      document.querySelector('#vueSwitch [data-vue="carte"]').click();
+      await periode('all');
+      icone('carte').click();
       await pause(700);
       res.carte = [lis('annonce'), norme(document.querySelector('.ct-compte').textContent)];
     } else if (SCENARIOS === 'mouvement') {
@@ -813,8 +862,8 @@
       res.retour_en_haut = sansFin();
       await pause(8200);
       res.apres_huit_secondes = sansFin();
-      document.querySelector('#filterWhen .chip[data-when="weekend"]').click();
-      await pause(900);
+      await periode('weekend');
+      await pause(500);
       res.apres_un_filtre = sansFin();
       res.glitch_cache = getComputedStyle(document.getElementById('sgGros'), '::after').clipPath;
     } else if (SCENARIOS === 'expositions') {
@@ -836,9 +885,9 @@
       state.favoris = avant;
       ecrireMemoire('nocturne:favoris', [...avant]);
     } else if (SCENARIOS === 'carte') {
-      // La vue carte (nouveauté n° 6). Premier passage : l'interrupteur, le
-      // plan du 1er octobre, sa fiche, ses gestes, la barre des jours, le
-      // retour à la liste. Second passage : la page rouverte par un lien.
+      // La vue carte (nouveauté n° 6). Premier passage : l'icône du menu, le
+      // plan du 1er octobre, sa fiche, ses gestes, le calendrier, le retour
+      // au programme. Second passage : la page rouverte par un lien.
       const etape = sessionStorage.getItem('essai-carte');
       if (etape) {
         const avant = JSON.parse(etape);
@@ -848,16 +897,16 @@
           adresse: location.search,
           titre: norme((document.querySelector('.carte-vue .ct-jour') || {}).textContent),
           journees: document.querySelectorAll('#feed section.day').length,
-          interrupteur: [...document.querySelectorAll('#vueSwitch [data-vue]')].map(b => b.getAttribute('aria-pressed')),
+          allumees: allumees(),
         };
       } else {
         const c = {};
         const jourDeListe = document.getElementById('day-2026-10-01');
         c.compte_de_la_liste = parseInt(jourDeListe.querySelector('.db-count').textContent, 10);
-        document.querySelector('#vueSwitch [data-vue="carte"]').click();
+        icone('carte').click();
         await pause(800);
         c.adresse = location.search;
-        c.interrupteur = [...document.querySelectorAll('#vueSwitch [data-vue]')].map(b => b.getAttribute('aria-pressed'));
+        c.menu = [allumees(), icone('carte').getAttribute('aria-current')];
         c.titre = norme(document.querySelector('.carte-vue .ct-jour').textContent);
         c.compte = norme(document.querySelector('.carte-vue .ct-compte').textContent);
         c.journees = document.querySelectorAll('#feed section.day').length;
@@ -1021,44 +1070,47 @@
         document.querySelector('.carte-vue .fam-chip[data-famille="' + cle + '"]').click();
         await pause(500);
         c.famille.push(total() === avantFamille);
-        // La barre des 14 jours choisit la journée du plan ; les flèches de
-        // l'en-tête passent à la suivante et reviennent.
-        document.querySelectorAll('.day-pill')[2].click();
+        // Le calendrier choisit la journée du plan ; les flèches de l'en-tête
+        // passent à la suivante et reviennent.
+        allerAu('2026-10-03');
         await pause(500);
-        c.pastille = [norme(document.querySelector('.ct-jour').textContent), location.search,
-                      [...document.querySelectorAll('.day-pill.choisi')].map(p => p.dataset.jour)];
-        // Le jour montré, plein ; aujourd'hui garde son fond ocre léger.
-        c.couleurs_des_jours = [getComputedStyle(document.querySelector('.day-pill.choisi')).backgroundColor,
-                                getComputedStyle(document.querySelector('.day-pill.today')).backgroundColor];
+        c.jour_choisi = [norme(document.querySelector('.ct-jour').textContent), location.search];
+        // Rouvert, il montre ce jour en plein ; aujourd'hui, cerclé.
+        icone('calendrier').click();
+        await pause(200);
+        const plein = document.querySelector('.cal-jour.ici'), auj = document.querySelector('.cal-jour.auj');
+        c.jours_du_calendrier = [plein.dataset.jour, getComputedStyle(plein).backgroundColor,
+                                 auj.dataset.jour, getComputedStyle(auj).borderTopColor];
+        icone('calendrier').click();
+        await pause(300);
         document.querySelector('.carte-saut[data-saut="1"]').click();
         await pause(500);
         c.suivant = norme(document.querySelector('.ct-jour').textContent);
         document.querySelector('.carte-saut[data-saut="-1"]').click();
         await pause(500);
         c.precedent = norme(document.querySelector('.ct-jour').textContent);
-        // « tout effacer » garde la carte ; « liste » ramène les journées.
+        // « tout effacer » garde la carte ; « programme » ramène les journées.
         await effacer();
         c.apres_effacer = !!document.querySelector('.carte-vue');
-        document.querySelector('#vueSwitch [data-vue="liste"]').click();
+        icone('programme').click();
         await pause(800);
         c.retour = [location.search, document.querySelectorAll('#feed section.day').length > 0,
-                    document.querySelectorAll('.day-pill.choisi').length, !!document.querySelector('.carte-vue')];
+                    allumees(), !!document.querySelector('.carte-vue')];
         sessionStorage.setItem('essai-carte', JSON.stringify({ carte: c, erreurs: window.__erreurs }));
         location.href = location.pathname + '?vue=carte&jour=2026-10-03';
         return;
       }
-    } else if (SCENARIOS === 'pastilles_fondues') {
-      // Avec les fondus : la pastille d'un jour proche fait défiler la page
-      // en douceur, celle d'un jour lointain la fait sauter, par-dessus des
+    } else if (SCENARIOS === 'jours_fondus') {
+      // Avec les fondus : le calendrier mène au jour touché, par-dessus des
       // journées qui, juste après un rendu, n'ont encore jamais été
       // affichées. On attend que la page s'arrête, puis on relève la
       // journée arrivée en haut de l'écran.
-      res.pastilles_suivies = [];
-      for (const i of [0, 6, 13]) {
+      res.jours_suivis = [];
+      for (const iso of ['2026-10-01', '2026-10-07', '2026-10-14']) {
         window.scrollTo(0, 0);
         await effacer();
         await pause(400);
-        document.querySelectorAll('.day-pill')[i].click();
+        allerAu(iso);
         for (let k = 0; k < 30 && window.scrollY === 0; k++) await pause(100);
         let y = -1, stable = 0;
         for (let k = 0; k < 100 && stable < 3; k++) {
@@ -1068,7 +1120,7 @@
         }
         const s = [...document.querySelectorAll('#feed section.day')]
           .find(s => s.getBoundingClientRect().bottom > 12);
-        res.pastilles_suivies.push(s ? [s.id, Math.round(s.getBoundingClientRect().top)] : null);
+        res.jours_suivis.push(s ? [s.id, Math.round(s.getBoundingClientRect().top)] : null);
       }
       res.familles_suivies = await familleAuMilieu();
     }

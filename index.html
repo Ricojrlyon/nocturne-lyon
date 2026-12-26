@@ -91,14 +91,8 @@
 
   /* ---------- haut de page ---------- */
   /* Même marge que le reste du contenu, pour que les bords s'alignent. */
-  .masthead .container {
-    display: flex;
-    align-items: stretch;
-  }
   /* « partager » : au bout de la ligne du titre. */
   .partager {
-    margin: auto 0 auto auto;
-    background: none;
     border: 1px solid var(--rule-strong);
     font-family: 'JetBrains Mono', monospace;
     cursor: pointer;
@@ -323,121 +317,6 @@
   .chip:hover {
     color: var(--ink);
   }
-  /* Le calendrier */
-  .datepicker-wrap { position: relative; display: inline-block; }
-  .datepicker {
-    display: none;
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    z-index: 30;
-    background: var(--bg-elev);
-    border: 1px solid var(--ink-mute);
-    border-radius: var(--radius);
-    padding: 14px;
-    box-shadow: 0 6px 32px rgba(0,0,0,0.5);
-    min-width: 280px;
-  }
-  .datepicker.open { display: block; }
-  .datepicker-head {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink);
-  }
-  .datepicker-nav {
-    background: transparent;
-    border: 1px solid var(--rule-strong);
-    border-radius: var(--radius);
-    width: 26px; height: 26px;
-    cursor: pointer;
-    color: var(--ink);
-    font-size: 14px;
-    line-height: 1;
-    transition: all 0.14s ease;
-  }
-  .datepicker-nav:hover {
-    border-color: var(--ink);
-    background: var(--bg-elev-2);
-  }
-  .datepicker-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 2px;
-  }
-  .datepicker-dow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-    text-align: center;
-    padding: 4px 0;
-    letter-spacing: 0.1em;
-  }
-  .datepicker-day {
-    background: transparent;
-    border: none;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--ink);
-    padding: 6px 0;
-    border-radius: var(--radius);
-    cursor: pointer;
-    transition: all 0.12s ease;
-  }
-  .datepicker-day:hover:not(.disabled) {
-    background: var(--bg-elev-2);
-  }
-  .datepicker-day.disabled { color: var(--ink-mute); cursor: not-allowed; opacity: 0.5; }
-  .datepicker-day.muted { color: var(--ink-mute); }
-  .datepicker-day.selected,
-  .datepicker-day.range-start,
-  .datepicker-day.range-end {
-    background: var(--ink);
-    color: var(--bg);
-  }
-  .datepicker-day.in-range {
-    background: var(--bg-elev-2);
-    color: var(--ink);
-    border-radius: 0;
-  }
-  .datepicker-day.range-start { border-radius: var(--radius) 0 0 var(--radius); }
-  .datepicker-day.range-end { border-radius: 0 var(--radius) var(--radius) 0; }
-  .datepicker-day.range-start.range-end { border-radius: var(--radius); }
-  .datepicker-day.today {
-    box-shadow: inset 0 0 0 1px var(--warm);
-  }
-  .datepicker-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 14px;
-    padding-top: 10px;
-    border-top: 1px solid var(--rule);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    text-transform: lowercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-soft);
-    gap: 8px;
-  }
-  .datepicker-foot span { flex: 1; }
-  .datepicker-foot button {
-    background: transparent;
-    border: none;
-    color: var(--warm);
-    font-family: inherit;
-    font-size: inherit;
-    text-transform: inherit;
-    letter-spacing: inherit;
-    cursor: pointer;
-    padding: 0;
-  }
-  .datepicker-foot button:hover { text-decoration: underline; }
-
   .clear-link {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
@@ -457,57 +336,6 @@
   }
 
   /* ---------- le programme ---------- */
-  /* ---------- bandeau de jours ---------- */
-  .daystrip {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding: 10px 0 12px;
-    scrollbar-width: thin;
-    scroll-snap-type: x proximity;
-  }
-  .day-pill {
-    flex: 0 0 auto;
-    min-width: 62px;
-    text-align: center;
-    cursor: pointer;
-    border: 1px solid var(--rule);
-    padding: 6px 9px 5px;
-    font-family: 'JetBrains Mono', monospace;
-    scroll-snap-align: start;
-  }
-  .day-pill:hover { border-color: var(--ink-soft); }
-  .day-pill:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
-  .day-pill .dp-dow {
-    display: block;
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-mute);
-  }
-  .day-pill .dp-num {
-    display: block;
-    font-size: 15px;
-    line-height: 1.2;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
-  .day-pill .dp-mon {
-    font-style: normal;
-    font-size: 8.5px;
-    letter-spacing: 0.04em;
-    color: var(--ink-mute);
-    font-variant-numeric: tabular-nums;
-  }
-  .day-pill .dp-count {
-    font-size: 9px;
-    font-variant-numeric: tabular-nums;
-  }
-  .day-pill.empty { opacity: 0.38; cursor: default; }
-  .day-pill.today {
-    background: rgba(200, 255, 58, 0.09);     /* --warm à 9 % */
-  }
-
   main.feed { padding: 34px 0 80px; }
   /* La place du programme, réservée tant qu'il n'est pas arrivé : sinon le
      pied de page saute. Sans JavaScript, rien n'est réservé. */
@@ -619,30 +447,8 @@
     margin-left: auto;
     white-space: nowrap;
   }
-  /* Le bouton des filtres : il épingle le haut de la page en haut de l'écran,
-     ou le rend à sa place. */
-  .db-filtres {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 24px;
-    padding: 0;
-    border: 1px solid var(--rule-strong);
-    background: transparent;
-    color: var(--ink-soft);
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .db-filtres svg { display: block; }
-  .db-filtres:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
-  @media (hover: hover) {
-    .db-filtres:hover { border-color: var(--ink-soft); color: var(--ink); }
-    .db-filtres[aria-expanded="true"]:hover { color: var(--bg); }
-  }
-  /* Épinglé, le haut de la page pousse la barre de la journée ; --haut-filtres
-     est sa hauteur, mesurée par la page. */
+  /* « Chercher » épingle la recherche en haut de l'écran : elle pousse la barre
+     de la journée ; --haut-filtres est sa hauteur, mesurée par la page. */
   body.filtres-epingles .haut-filtres {
     position: sticky;
     top: 0;
@@ -655,16 +461,16 @@
   body.filtres-epingles .day-bar { top: calc(var(--haut-filtres, 0px) - 2px); }
   body.filtres-epingles .day { scroll-margin-top: calc(8px + var(--haut-filtres, 0px)); }
   @media (max-width: 560px) {
-    .day-bar { gap: 9px; flex-wrap: wrap; }
-    /* Les familles prennent leur propre ligne : à côté de la date, elles
-       écraseraient le nom du jour. */
-    .day-bar .db-familles { flex: 1 0 100%; order: 3; }
+    /* Deux lignes, pour laisser la place aux cartes : le jour et son compte, puis
+       les familles, qui défilent si elles sont trop nombreuses. */
+    .day-bar { gap: 6px 9px; flex-wrap: wrap; }
+    .day-bar .db-label { flex: 1 1 0; }
+    .day-bar .db-familles {
+      flex: 1 0 100%; order: 3; gap: 4px; padding: 3px 0;
+      overflow-x: auto; scrollbar-width: none;
+    }
     .day-bar .db-count { order: 2; }
-    .day-bar .db-filtres { order: 2; }
-    /* Cinq pastilles sur une ligne de téléphone : l'interlettrage se resserre
-       plutôt que le corps, déjà au minimum lisible. */
-    .fam-chip { letter-spacing: 0.04em; padding: 4px 6px; gap: 4px; }
-    .day-bar .db-familles { gap: 4px; flex-wrap: wrap; row-gap: 4px; }
+    .fam-chip { flex: 0 0 auto; letter-spacing: 0; padding: 4px 6px; gap: 4px; }
   }
 
   /* ---------- grille des cartes ---------- */
@@ -1148,14 +954,7 @@
     outline-offset: 2px;
   }
 
-  /* ---------- vue carte : l'interrupteur « liste | carte » ---------- */
-  .vue-switch { display: inline-flex; }
-  .vue-switch .vue-choix:first-child { border-radius: var(--radius) 0 0 var(--radius); }
-  .vue-switch .vue-choix:last-child { border-radius: 0 var(--radius) var(--radius) 0; margin-left: -1px; }
-  /* La journée montrée par le plan garde le cadre d'aujourd'hui quand c'est elle. */
-  .day-pill.choisi.today { border-color: var(--warm); box-shadow: inset 0 0 0 1px var(--warm); }
-  .day-pill.choisi .dp-dow, .day-pill.choisi .dp-num,
-  .day-pill.choisi .dp-mon, .day-pill.choisi .dp-count { color: var(--bg); }
+  /* ---------- vue carte ---------- */
   .carte-vue { padding: 18px 0 40px; }
   .carte-tete {
     display: flex;
@@ -1347,7 +1146,7 @@
   .vide-effacer:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
   /* L'aide et le détail ne sont pas des <p>, qui prendraient les parenthèses
      du titre. */
-  .erreur-chargement .ec-aide {
+  .empty-state .ec-aide {
     max-width: 34em;
     margin: 14px auto 22px;
     font-size: 14px;
@@ -1454,33 +1253,140 @@
     60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); }
   }
 
-  /* ---------- haut de page : le titre décalé rose et bleu ---------- */
-  header.masthead { border-bottom: 0; }
+  /* ---------- haut de page : un seul bloc, comme sur *films ----------
+     Un écran de télé qui dit ce que montre la page ; l'enseigne et « partager »
+     posés dessus, les deux rubans croisés à cheval sur son bord bas. */
+  .sg-haut { position: relative; padding-top: 14px; }
+  .sg-haut > .container { position: relative; }
+  .masthead {
+    position: absolute; z-index: 6; top: 22px; left: 56px; right: 56px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  }
   .wordmark {
-    background: none; color: var(--warm); padding: 20px 0 12px; font-size: 26px;
-    text-shadow: -2px 0 var(--hot), 2px 0 var(--cyan);
+    padding: 16px 22px 13px; font-size: 46px; line-height: 0.8; color: var(--warm);
+    background: var(--profond); border: 3px solid var(--warm); border-radius: 10px;
+    text-shadow: -3px 0 var(--hot), 3px 0 var(--cyan);
+    box-shadow: 0 0 34px rgba(200, 255, 58, 0.35), inset 0 0 22px rgba(200, 255, 58, 0.14);
   }
-  .wordmark .ast { color: var(--warm); }
   .partager {
-    border-radius: 999px; padding: 8px 15px; color: var(--ink);
-    font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 10px;
+    display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 15px; border-radius: 999px;
+    background: var(--profond); color: var(--ink); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
   }
+  .partager svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
   .partager:hover { background: var(--warm); border-color: var(--warm); color: #161f25;
     box-shadow: 0 0 18px rgba(200, 255, 58, 0.55); }
 
-  /* Les deux rubans, en sens inverse : les chiffres du programme et ce qui se
-     joue ce soir. */
-  .sg-rubans { position: relative; height: 92px; margin: 0 0 4px; overflow: hidden; pointer-events: none; }
+  .sg-bandeau {
+    --sg-couleur: var(--warm);
+    position: relative; height: 344px; overflow: hidden; background: var(--profond);
+    border: 2px solid var(--sg-couleur); border-radius: 30px;
+  }
+  .sg-bandeau::before {
+    content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+    box-shadow: inset 0 0 110px 20px rgba(5, 9, 12, 0.85);
+  }
+  .sg-teinte { position: absolute; inset: 0; filter: hue-rotate(var(--sg-teinte, 0deg)); }
+  .sg-liquide {
+    position: absolute; left: -10%; top: -10%; width: 120%; height: 120%;
+    animation: sg-liquide 30s ease-in-out infinite alternate; will-change: transform, filter;
+  }
+  @keyframes sg-liquide { to { transform: translate3d(4%, 3%, 0) scale(1.15); filter: hue-rotate(160deg); } }
+  .sg-bandeau::after {
+    content: ''; position: absolute; left: 0; right: 0; top: -40px; bottom: 0; pointer-events: none; opacity: 0.55;
+    background: repeating-linear-gradient(var(--profond) 0 2px, transparent 2px 4px);
+    animation: sg-balaye 6s linear infinite;
+  }
+  @keyframes sg-balaye { to { transform: translateY(40px); } }
+  /* Une autre page, une autre chaîne : un instant de neige. */
+  .sg-neige {
+    position: absolute; inset: 0; z-index: 5; opacity: 0; pointer-events: none; animation: sg-zap 0.42s steps(6);
+    background: repeating-linear-gradient(var(--ink) 0 2px, var(--profond) 2px 5px, var(--cyan) 5px 6px, var(--profond) 6px 9px);
+  }
+  @keyframes sg-zap {
+    0% { opacity: 0.95; } 40% { opacity: 0.8; transform: translateY(-30px) scaleY(3); }
+    80% { opacity: 0.5; transform: translateY(20px) scaleY(1.4); }
+  }
+  /* À côté de l'enseigne : le point « en direct », le lieu, la chaîne. */
+  .sg-coords {
+    position: absolute; left: 402px; top: 42px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 4px 8px;
+    background: var(--profond); color: var(--ink); font: 600 11px 'JetBrains Mono', monospace; letter-spacing: 0.14em; white-space: nowrap;
+  }
+  .sg-coords::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--hot); animation: sg-direct 1.6s steps(2) infinite; }
+  @keyframes sg-direct { 50% { opacity: 0.15; } }
+  /* Le nombre, son texte à côté ; dessous quand la place manque. */
+  .sg-txt { position: absolute; left: 26px; right: 236px; bottom: 34px; z-index: 3; }
+  .sg-n { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin: 0; font-weight: 400; }
+  .sg-raye {
+    position: relative; font: 180px/0.8 'Bungee', sans-serif; color: var(--ink);
+    text-shadow: -5px 0 var(--hot), 5px 0 var(--cyan), 0 0 30px rgba(0, 0, 0, 0.6);
+  }
+  .sg-raye.sg-mot { font-size: min(clamp(48px, 7.5vw, 104px), calc((100vw - 330px) / var(--sg-signes) * 1.4)); }
+  .sg-raye.sg-mot-long { font-size: min(clamp(36px, 4.6vw, 62px), calc((100vw - 330px) / var(--sg-signes) * 1.4)); overflow-wrap: anywhere; text-wrap: balance; }
+  .sg-raye::after {
+    content: attr(data-t); position: absolute; left: 0; top: 0; color: var(--sg-couleur); text-shadow: none;
+    clip-path: inset(100% 0 0 0); animation: sg-glitch 2.6s steps(1) infinite;
+  }
+  @keyframes sg-glitch {
+    0%, 86% { clip-path: inset(100% 0 0 0); }
+    88% { clip-path: inset(40% 0 45% 0); transform: translateX(-14px); }
+    91% { clip-path: inset(10% 0 70% 0); transform: translateX(12px); }
+    94% { clip-path: inset(70% 0 10% 0); transform: translateX(-6px); }
+  }
+  .sg-sous {
+    padding: 9px 14px; background: var(--sg-couleur); color: #161f25;
+    font: 700 14px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.12em;
+  }
+  .sg-autocollant {
+    position: absolute; right: 44px; top: 98px; z-index: 4; width: 172px;
+    animation: sg-tourne 22s linear infinite; filter: drop-shadow(4px 6px 0 var(--profond));
+  }
+  .sg-autocollant circle { fill: var(--sg-couleur); }
+  .sg-autocollant text { font: 700 13px 'JetBrains Mono', monospace; fill: #161f25; letter-spacing: 0.1em; text-transform: uppercase; }
+  .sg-autocollant .sg-auto-gros { font: 44px 'Bungee', sans-serif; letter-spacing: 0; }
+  @keyframes sg-tourne { to { transform: rotate(360deg); } }
+
+  /* Les rubans : les chiffres du programme (vert) et ce qui se joue ce soir
+     (rose), en sens inverse, d'un bord à l'autre de la fenêtre. */
+  .sg-rubans { position: relative; z-index: 2; height: 92px; margin-top: -46px; overflow-x: clip; pointer-events: none; }
   .sg-ruban {
     position: absolute; left: -2%; width: 104%; overflow: hidden; white-space: nowrap; padding: 8px 0;
     border-top: 2px solid var(--bg); border-bottom: 2px solid var(--bg);
     font: 700 13px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; color: #161f25;
   }
+  /* Le texte est répété : un quart de sa longueur, et ça boucle. */
   .sg-ruban div { display: inline-block; animation: sg-defile 70s linear infinite; }
-  .sg-ruban-1 { top: 14px; background: var(--warm); transform: rotate(-1.6deg); z-index: 1; }
-  .sg-ruban-2 { top: 46px; background: var(--hot); transform: rotate(1.2deg); }
+  .sg-ruban-1 { top: 19px; background: var(--warm); transform: rotate(-1.6deg); z-index: 1; }
+  .sg-ruban-2 { top: 38px; background: var(--hot); transform: rotate(1.2deg); }
   .sg-ruban-2 div { animation-direction: reverse; animation-duration: 90s; }
-  @keyframes sg-defile { to { transform: translateX(-50%); } }
+  @keyframes sg-defile { to { transform: translateX(-25%); } }
+
+  @media (max-width: 1000px) {
+    .sg-coords .sg-lieu { display: none; }
+    .sg-sous { padding: 7px 12px; font-size: 12px; letter-spacing: 0.08em; }
+  }
+  @media (max-width: 720px) {
+    .sg-haut { padding-top: 8px; }
+    .sg-haut > .container { padding: 0 8px; }
+    .masthead { top: 10px; left: 18px; right: 18px; }
+    .wordmark { padding: 10px 11px 8px; font-size: 24px; border-width: 2px; border-radius: 8px; text-shadow: -2px 0 var(--hot), 2px 0 var(--cyan); }
+    .partager { justify-content: center; width: 44px; min-height: 36px; padding: 0; }
+    .partager span { display: none; }
+    .sg-bandeau { height: 232px; border-radius: 22px; }
+    .sg-bandeau::before { box-shadow: inset 0 0 46px 8px rgba(5, 9, 12, 0.8); }
+    .sg-coords { left: 204px; top: 15px; letter-spacing: 0.04em; }
+    .sg-txt { left: 10px; right: 10px; bottom: 32px; }
+    .sg-n { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
+    .sg-raye { font-size: 88px; }
+    .sg-raye.sg-mot { max-width: calc(100% - 104px); font-size: min(44px, calc((100vw - 144px) / var(--sg-signes) * 1.4)); }
+    .sg-raye.sg-mot-long { max-width: calc(100% - 104px); font-size: min(24px, calc((100vw - 144px) / var(--sg-signes) * 1.4)); line-height: 0.95; }
+    .sg-sous { max-width: 100%; padding: 5px 7px; font-size: 11px; letter-spacing: 0.02em; }
+    .sg-autocollant { width: 96px; right: 14px; top: 62px; }
+    .sg-rubans { height: 78px; margin-top: -36px; }
+    .sg-ruban { font-size: 11px; padding: 6px 0; }
+    .sg-ruban-1 { top: 19px; transform: rotate(-3.5deg); }
+    .sg-ruban-2 { top: 28px; transform: rotate(2.8deg); }
+  }
+  @media (max-width: 345px) { .sg-coords { display: none; } }
 
   /* ---------- filtres ---------- */
   nav.filters { border-bottom: 0; background: none; }
@@ -1489,6 +1395,7 @@
     background: var(--profond); border: 1px solid var(--rule-strong); border-radius: 18px;
     box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
   }
+  @media (min-width: 721px) { nav.filters > .container { width: calc(100% - 64px); max-width: 1216px; padding-left: 20px; padding-right: 20px; } }
   .chip {
     border-radius: 999px; padding: 8px 14px; border-color: var(--rule-strong);
     font-weight: 700; letter-spacing: 0.06em;
@@ -1502,15 +1409,6 @@
   .drawer-toggle:hover, .drawer-toggle[aria-expanded="true"] {
     background: var(--cyan); border-color: var(--cyan); color: #10171c; box-shadow: 0 0 18px rgba(54, 201, 255, 0.45);
   }
-  #voirFavoris { border-style: dashed; }
-  #voirFavoris[aria-pressed="true"] {
-    border-style: solid; background: var(--hot); border-color: var(--hot); color: #161f25;
-    box-shadow: 0 0 18px rgba(255, 61, 110, 0.55);
-  }
-  #dateBtn { border-style: dashed; }
-  .vue-switch .chip { border-radius: 0; }
-  .vue-switch .chip:first-child { border-radius: 999px 0 0 999px; }
-  .vue-switch .chip:last-child { border-radius: 0 999px 999px 0; }
   .filter-search {
     background: var(--bg); border: 1px dashed var(--rule-strong); border-radius: 999px;
     caret-color: var(--hot);
@@ -1533,81 +1431,6 @@
   .filter-label { color: var(--warm); font-weight: 700; }
   .clear-link { color: var(--hot); }
 
-  /* ---------- bandeau des jours ---------- */
-  .daystrip-wrap { border-bottom: 0; background: none; }
-  .day-pill { border-radius: 12px; background: var(--profond); border-color: var(--rule-strong);
-    transition: transform 0.2s, border-color 0.2s; }
-  .day-pill:hover:not(.empty) { transform: rotate(-2deg) translateY(-2px); border-color: var(--warm); }
-  .day-pill .dp-count { color: var(--hot); font-weight: 700; }
-  .day-pill .dp-num { font-family: 'Bungee', sans-serif; font-weight: 400; }
-  .day-pill.today { border-color: var(--warm); box-shadow: 0 0 0 1px var(--warm), 0 0 16px rgba(200, 255, 58, 0.35); }
-  /* Le mois n'est écrit qu'au premier jour et au 1er du mois. */
-  .day-pill .dp-mon.muet { display: none; }
-  .day-pill.choisi { background: var(--warm); border-color: var(--warm); }
-  .day-pill.choisi .dp-count { color: #161f25; }
-
-  /* ---------- le bandeau « liquide » : ce que montre la page, en grand ---------- */
-  .sg-bandeau {
-    --sg-couleur: var(--warm);
-    position: relative; height: 280px; margin: 22px 0 30px; overflow: hidden;
-    border: 2px solid var(--sg-couleur); background: var(--profond);
-    box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--rule), 0 0 40px color-mix(in srgb, var(--sg-couleur) 30%, transparent);
-  }
-  .sg-teinte { position: absolute; inset: 0; filter: hue-rotate(var(--sg-teinte, 0deg)); transition: filter 0.6s; }
-  .sg-liquide {
-    position: absolute; left: -10%; top: -10%; width: 120%; height: 120%;
-    animation: sg-liquide 30s ease-in-out infinite alternate; will-change: transform, filter;
-  }
-  @keyframes sg-liquide { to { transform: translate3d(4%, 3%, 0) scale(1.15); filter: hue-rotate(160deg); } }
-  .sg-bandeau::after {
-    content: ''; position: absolute; left: 0; right: 0; top: -40px; bottom: 0; pointer-events: none; opacity: 0.55;
-    background: repeating-linear-gradient(var(--profond) 0 2px, transparent 2px 4px);
-    animation: sg-balaye 6s linear infinite;
-  }
-  @keyframes sg-balaye { to { transform: translateY(40px); } }
-  .sg-coords {
-    position: absolute; left: 22px; top: 16px; z-index: 2; padding: 4px 8px; background: var(--profond); color: var(--ink);
-    font: 600 11px 'JetBrains Mono', monospace; letter-spacing: 0.14em;
-  }
-  .sg-barres {
-    position: absolute; right: 230px; top: 22px; z-index: 2; width: 120px; height: 40px;
-    background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px, var(--ink) 9px 12px, transparent 12px 13px);
-  }
-  .sg-txt { position: absolute; left: 22px; right: 22px; bottom: 14px; z-index: 3; }
-  .sg-n { margin: 0; font-weight: 400; }
-  .sg-raye {
-    position: relative; display: block; padding-top: 0.12em; font: 180px/0.8 'Bungee', sans-serif; color: var(--ink);
-    text-shadow: -6px 0 var(--hot), 6px 0 var(--cyan), 0 0 30px rgba(0, 0, 0, 0.6);
-  }
-  .sg-raye.sg-mot { font-size: clamp(52px, 9vw, 130px); }
-  .sg-raye.sg-mot-long { font-size: clamp(36px, 6vw, 88px); }
-  .sg-raye::after {
-    content: attr(data-t); position: absolute; left: 0; top: 0.12em; color: var(--sg-couleur); text-shadow: none;
-    clip-path: inset(100% 0 0 0); animation: sg-glitch 2.6s steps(1) infinite;
-  }
-  @keyframes sg-glitch {
-    0%, 86% { clip-path: inset(100% 0 0 0); }
-    88% { clip-path: inset(40% 0 45% 0); transform: translateX(-14px); }
-    91% { clip-path: inset(10% 0 70% 0); transform: translateX(12px); }
-    94% { clip-path: inset(70% 0 10% 0); transform: translateX(-6px); }
-  }
-  .sg-sous {
-    display: inline-block; margin-top: 10px; padding: 5px 10px; background: var(--sg-couleur); color: #161f25;
-    transform: rotate(-1.5deg); font: 700 12px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.14em;
-  }
-  .sg-autocollant {
-    position: absolute; right: 26px; top: 18px; z-index: 4; width: 160px;
-    animation: sg-tourne 22s linear infinite; filter: drop-shadow(4px 6px 0 var(--profond));
-  }
-  .sg-autocollant circle { fill: var(--sg-couleur); }
-  .sg-autocollant text { font: 700 13px 'JetBrains Mono', monospace; fill: #161f25; letter-spacing: 0.1em; text-transform: uppercase; }
-  .sg-autocollant .sg-auto-gros { font: 40px 'Bungee', sans-serif; letter-spacing: 0; }
-  @keyframes sg-tourne { to { transform: rotate(360deg); } }
-  .sg-etoile { position: absolute; right: 210px; bottom: 22px; z-index: 4; width: 112px; animation: sg-tourne 18s linear infinite; }
-  .sg-etoile polygon { fill: var(--hot); }
-  .sg-etoile text { font: 20px 'Bungee', sans-serif; fill: #fff; }
-  .sg-op { position: absolute; right: 40px; bottom: -56px; z-index: 2; width: 170px; animation: sg-tourne 26s linear infinite reverse; }
-  .sg-op circle { fill: none; stroke: var(--sg-couleur); stroke-width: 7; }
 
   /* ---------- la barre de chaque journée ---------- */
   .day-bar { border-top: 3px solid var(--warm); padding-top: 13px; }
@@ -1635,8 +1458,6 @@
   }
   .fam-chip[aria-pressed="true"] .fam-n { background: #161f25; color: var(--warm); }
   .fam-chip:disabled { opacity: 0.3; }
-  .db-filtres { border-radius: 999px; }
-  .db-filtres[aria-expanded="true"] { background: var(--warm); border-color: var(--warm); color: #161f25; }
 
   /* Le titre d'une famille. */
   .fam-titre {
@@ -1715,50 +1536,164 @@
   /* ---------- téléphone : plus petit, sans grain ni étoile (batterie) ---------- */
   @media (max-width: 720px) {
     body::before { display: none; }
-    nav.filters > .container { margin: 0 10px; border-radius: 16px; }
-    .sg-rubans { height: 78px; }
-    .sg-ruban { font-size: 11px; }
-    .sg-ruban-2 { top: 40px; }
-    .sg-bandeau { height: 200px; margin: 16px 0 22px; }
-    .sg-raye { font-size: 110px; }
-    .sg-autocollant { width: 110px; right: 10px; top: 12px; }
-    .sg-etoile, .sg-barres { display: none; }
-    .sg-op { width: 130px; bottom: -50px; }
-    .sg-coords { left: 12px; top: 12px; font-size: 9.5px; }
-    .sg-txt { left: 14px; bottom: 10px; }
-    .sg-sous { font-size: 10px; }
+    .filters { padding: 8px 0 6px; }
+    nav.filters > .container { margin: 0 10px; padding: 8px 12px; border-radius: 16px; }
+    .filter-row.primary .filter-search-wrap { flex: 1 1 150px; }
+    .filter-search { text-overflow: ellipsis; }
+    .drawer-toggle { padding: 7px 9px; letter-spacing: 0.02em; }
+    main.feed { padding-top: 8px; }
   }
 
+  /* ---------- les filtres du tiroir, tiroir fermé ---------- */
+  .filtres-actifs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0 2px; }
+  .filtres-actifs[hidden] { display: none; }
+  /* Une longue recherche se coupe à la largeur de l'écran. */
+  .filtres-actifs .chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; border-color: var(--cyan); color: var(--cyan); padding: 4px 10px; }
+
+  /* ---------- téléphone : la barre du jour ---------- */
+  @media (max-width: 560px) {
+    .day-bar { padding-bottom: 6px; background: var(--bg); }
+    .day-bar .db-label { font-size: 14px; }
+    .day-bar .db-count { letter-spacing: 0.02em; }
+  }
+
+  /* ---------- menu volant : une icône par page, à portée de pouce ----------
+     Le même que sur *films et *musique : une pilule sombre légèrement
+     transparente, sans flou (coûteux au défilement). */
+  .menu-volant {
+    position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 48; transform: translateX(-50%);
+    display: flex; background: rgba(16, 23, 28, 0.8); border: 1px solid var(--rule-strong); border-radius: 999px;
+  }
+  .mv {
+    position: relative; display: grid; place-items: center; width: 58px; height: 46px; padding: 0;
+    background: none padding-box; border: 4px solid transparent; border-radius: 999px; color: var(--ink);
+    cursor: pointer; transition: color 0.15s; -webkit-tap-highlight-color: transparent;
+  }
+  .mv svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  @media (hover: hover) { .mv:not(.ici):hover { color: var(--warm); } }
+  .mv:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+  .mv.ici { background-color: var(--warm); color: #161f25; transform: rotate(-3deg); }
+  .mv-nom {
+    position: absolute; left: 50%; bottom: calc(100% + 12px); padding: 5px 10px 6px; border-radius: 6px; pointer-events: none;
+    background: var(--cyan); color: #10171c; box-shadow: 2px 3px 0 var(--profond); white-space: nowrap;
+    font: 700 11px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.12em;
+    transform: translateX(-50%) rotate(-2deg); opacity: 0; transition: opacity 0.12s;
+  }
+  .mv:focus-visible .mv-nom { opacity: 1; }
+  @media (hover: hover) { .mv:hover .mv-nom { opacity: 1; } }
+  /* Combien de filtres réduisent le programme. */
+  .mv-n {
+    position: absolute; top: 2px; left: calc(50% + 6px); min-width: 16px; padding: 0 4px; border-radius: 999px;
+    background: var(--hot); color: #161f25; font: 700 11px/16px 'JetBrains Mono', monospace; transform: rotate(8deg);
+  }
+  .mv-n[hidden] { display: none; }
+  /* Rien ne reste caché dessous. */
+  html { scroll-padding-bottom: 76px; }
+  body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  @media (max-width: 720px) {
+    .menu-volant { width: min(460px, calc(100vw - 24px)); }
+    .mv { flex: 1 1 0; width: auto; min-width: 48px; }
+    /* La recherche et le tiroir n'apparaissent qu'avec l'icône « chercher ». */
+    body:not(.filtres-epingles) .filter-row.primary { display: none; }
+    body:not(.filtres-epingles) nav.filters:has(.filtres-actifs[hidden]) { display: none; }
+  }
+
+  /* ---------- le calendrier, au-dessus du menu volant ---------- */
+  .cal-fond { position: fixed; inset: 0; z-index: 47; background: rgba(13, 19, 23, 0.4); }
+  .calendrier {
+    position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 48; transform: translateX(-50%);
+    width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 90px); overflow-y: auto; padding: 14px 12px 12px;
+    /* La teinte du menu volant ; le flou évite que les titres se mêlent aux jours. */
+    background: rgba(16, 23, 28, 0.8); backdrop-filter: blur(7px); border: 1px solid var(--rule-strong); border-radius: 22px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .cal-fond[hidden], .calendrier[hidden] { display: none; }
+  .cal-tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .cal-mois { font: 17px 'Bungee', sans-serif; text-transform: lowercase; text-shadow: -1.5px 0 rgba(255, 61, 110, 0.75), 1.5px 0 rgba(54, 201, 255, 0.75); }
+  .cal-nav { width: 44px; height: 40px; background: none; border: 1px solid var(--rule-strong); border-radius: 999px; color: var(--ink); font: 700 17px/1 'JetBrains Mono', monospace; cursor: pointer; }
+  .cal-nav:disabled { opacity: 0.25; cursor: default; }
+  /* Toujours six semaines : les flèches ne bougent pas d'un mois à l'autre. */
+  .cal-grille { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: 24px repeat(6, 46px); gap: 2px; }
+  .cal-js { align-self: center; text-align: center; font-size: 11px; text-transform: uppercase; color: var(--ink-mute); }
+  .cal-jour {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0;
+    background: none; border: 1px solid transparent; border-radius: 12px; color: var(--ink); cursor: pointer;
+    font: 15px/1.15 'Bungee', sans-serif; -webkit-tap-highlight-color: transparent;
+  }
+  .cal-jour i { font: 700 11px/1.1 'JetBrains Mono', monospace; color: var(--hot); }
+  .cal-jour:disabled { color: var(--ink-mute); opacity: 0.4; cursor: default; }
+  /* Le mois suivant, un ton plus bas. */
+  .cal-jour.suiv { color: var(--ink-soft); }
+  .cal-jour.auj { border-color: var(--warm); }
+  .cal-jour.ici { background: var(--warm); color: #161f25; }
+  .cal-jour.ici i { color: #161f25; }
+  @media (hover: hover) { .cal-jour:not(:disabled, .ici):hover, .cal-nav:not(:disabled):hover { border-color: var(--warm); color: var(--warm); } }
+  .cal-jour:focus-visible, .cal-nav:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+  /* Ouvert, l'étiquette de l'icône cacherait un jour. */
+  .menu-volant .mv[data-page="calendrier"][aria-expanded="true"] .mv-nom { opacity: 0; }
+  .carte-vue .db-familles { display: flex; flex-wrap: wrap; gap: 5px; font-family: 'JetBrains Mono', monospace; }
   /* Au repos (classe posée en fin de page) : ce qui bouge sans fin se fige ;
      le glitch et l'astérisque reprennent leur état normal. */
   .sg-repos body::before, .sg-repos .sg-ruban div, .sg-repos .sg-liquide, .sg-repos .sg-bandeau::after,
-  .sg-repos .sg-autocollant, .sg-repos .sg-etoile, .sg-repos .sg-op { animation-play-state: paused; }
+  .sg-repos .sg-autocollant, .sg-repos .sg-coords::before { animation-play-state: paused; }
   .sg-repos .sg-raye::after, .sg-repos .wordmark .ast { animation: none; }
 
   /* « Réduire les animations » : tout s'arrête, le glitch aussi */
   @media (prefers-reduced-motion: reduce) {
     body::before, .sg-ruban div, .sg-liquide, .sg-bandeau::after, .sg-raye::after,
-    .sg-autocollant, .sg-etoile, .sg-op, .wordmark .ast { animation: none !important; }
-    .event:hover, .event:focus-within, .day-pill:hover:not(.empty) { transform: none; }
+    .sg-autocollant, .sg-coords::before, .sg-neige, .wordmark .ast { animation: none !important; }
+    .event:hover, .event:focus-within { transform: none; }
   }
 </style>
 </head>
 <body>
 
-<header class="masthead">
+<!-- Le haut de page, d'un seul bloc : l'enseigne et « partager » posés sur le
+     bandeau, où le script « signal » écrit ce que montre la page, puis les deux
+     rubans ; décoratifs, les lecteurs d'écran les sautent. -->
+<div class="sg-haut" id="sgHaut">
   <div class="container">
+  <header class="masthead">
     <h1 class="wordmark"><span class="ast">*</span>nocturne</h1>
-    <button class="partager" id="partager" type="button">partager ↗</button>
+    <button class="partager" id="partager" type="button" aria-label="partager"><span>partager</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M5 12v7.5h14V12"/></svg></button>
+  </header>
+  <section class="sg-bandeau" id="sgBandeau" aria-labelledby="sgTitre">
+    <div class="sg-teinte"><svg class="sg-liquide" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <filter id="sg-liquide-f" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.006" numOctaves="2" seed="3"/>
+        <feColorMatrix type="matrix" values=".5 .5 0 0 0  0 .5 .5 0 0  .5 0 .5 0 0  0 0 0 0 1" result="bruit"/>
+        <feFlood flood-color="#161f25" result="fond"/>
+        <feComponentTransfer in="bruit">
+          <feFuncR type="discrete" tableValues="0 0 1 0 0 0 1 1 0 0 0 1 0 0 1 0 0 0 1 0"/>
+          <feFuncG type="discrete" tableValues="0 1 0 0 1 0 0 1 0 0 1 0 0 1 1 0 1 0 0 0"/>
+          <feFuncB type="discrete" tableValues="1 0 0 1 1 0 0 0 1 0 0 1 1 0 0 0 0 1 0 1"/>
+        </feComponentTransfer>
+        <feBlend in2="fond" mode="lighten"/>
+      </filter>
+      <rect width="800" height="420" filter="url(#sg-liquide-f)"/>
+    </svg></div>
+    <span class="sg-coords" aria-hidden="true"><span class="sg-lieu">lat 45.76 · long 4.83 ·</span><span id="sgCoords">ch. 01</span></span>
+    <svg class="sg-autocollant" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <defs><path id="sg-cercle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+      <circle cx="100" cy="100" r="96"/>
+      <text><textPath href="#sg-cercle" id="sgAnneau" textLength="484"></textPath></text>
+      <text x="100" y="94" text-anchor="middle" class="sg-auto-gros" id="sgAutoN"></text>
+      <text x="100" y="122" text-anchor="middle" id="sgAutoL"></text>
+    </svg>
+    <div class="sg-txt">
+      <h2 class="sg-n" id="sgTitre"><span class="sg-raye" id="sgGros" data-t=""></span><span class="sg-sous" id="sgSous"></span></h2>
+    </div>
+    <div class="sg-neige" aria-hidden="true"></div>
+  </section>
   </div>
-</header>
-<!-- Les deux rubans, remplis par le script « signal » ; décoratifs, les lecteurs
-     d'écran les sautent. -->
-<div class="sg-rubans" aria-hidden="true">
-  <div class="sg-ruban sg-ruban-1"><div id="sgRubanChiffres"></div></div>
-  <div class="sg-ruban sg-ruban-2"><div id="sgRubanSoir"></div></div>
+  <div class="sg-rubans" aria-hidden="true">
+    <div class="sg-ruban sg-ruban-1"><div id="sgRubanChiffres"></div></div>
+    <div class="sg-ruban sg-ruban-2"><div id="sgRubanSoir"></div></div>
+  </div>
 </div>
 
-<!-- Ce que le bouton des filtres d'une journée épingle en haut de l'écran. -->
+<!-- Ce que l'icône « chercher » épingle en haut de l'écran. -->
 <div class="haut-filtres" id="hautFiltres">
 <nav class="filters" id="filters">
   <div class="container">
@@ -1773,21 +1708,10 @@
       </div>
       <button class="chip drawer-toggle" id="drawerToggle" type="button"
               aria-expanded="false" aria-controls="filterDrawer">+ filtres</button>
-      <div class="filter-group" id="filterWhen">
-        <button class="chip active" data-when="all" aria-pressed="true">tout</button>
-        <button class="chip" data-when="weekend" aria-pressed="false">ce weekend</button>
-        <button class="chip" data-when="nextweek" aria-pressed="false">semaine pro</button>
-        <span class="datepicker-wrap">
-          <button class="chip" id="dateBtn" type="button" aria-pressed="false">date →</button>
-          <div class="datepicker" id="datepicker"></div>
-        </span>
-        <button class="chip" id="voirFavoris" type="button" aria-pressed="false">★ favoris</button>
-        <span class="vue-switch" id="vueSwitch" role="group" aria-label="affichage">
-          <button class="chip vue-choix active" type="button" data-vue="liste" aria-pressed="true">liste</button>
-          <button class="chip vue-choix" type="button" data-vue="carte" aria-pressed="false">carte</button>
-        </span>
-      </div>
     </div>
+
+    <!-- Tiroir fermé, ce qu'il filtre reste écrit ici ; un toucher le retire. -->
+    <div class="filtres-actifs" id="filtresActifs" role="group" aria-label="filtres actifs" hidden></div>
 
     <div class="filter-drawer" id="filterDrawer" hidden>
       <div class="filter-row">
@@ -1811,54 +1735,11 @@
   </div>
 </nav>
 
-<!-- Les 14 prochains jours : un toucher y mène. -->
-<nav class="daystrip-wrap">
-  <div class="container">
-    <div class="daystrip" id="daystrip"></div>
-  </div>
-</nav>
 </div>
 
 <main class="feed">
   <!-- Le nombre de résultats, dit aux lecteurs d'écran seulement. -->
   <p class="pour-lecteurs" id="annonce" role="status" aria-live="polite"></p>
-  <!-- Le bandeau du programme : le script « signal » y écrit ce que montre la page. -->
-  <div class="container">
-  <section class="sg-bandeau" id="sgBandeau" aria-labelledby="sgTitre">
-    <div class="sg-teinte"><svg class="sg-liquide" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <filter id="sg-liquide-f" x="0" y="0" width="100%" height="100%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.006" numOctaves="2" seed="3"/>
-        <feColorMatrix type="matrix" values=".5 .5 0 0 0  0 .5 .5 0 0  .5 0 .5 0 0  0 0 0 0 1" result="bruit"/>
-        <feFlood flood-color="#161f25" result="fond"/>
-        <feComponentTransfer in="bruit">
-          <feFuncR type="discrete" tableValues="0 0 1 0 0 0 1 1 0 0 0 1 0 0 1 0 0 0 1 0"/>
-          <feFuncG type="discrete" tableValues="0 1 0 0 1 0 0 1 0 0 1 0 0 1 1 0 1 0 0 0"/>
-          <feFuncB type="discrete" tableValues="1 0 0 1 1 0 0 0 1 0 0 1 1 0 0 0 0 1 0 1"/>
-        </feComponentTransfer>
-        <feBlend in2="fond" mode="lighten"/>
-      </filter>
-      <rect width="800" height="420" filter="url(#sg-liquide-f)"/>
-    </svg></div>
-    <span class="sg-coords" id="sgCoords" aria-hidden="true">lat 45.76 · long 4.83 · ch. 01</span>
-    <span class="sg-barres" aria-hidden="true"></span>
-    <svg class="sg-autocollant" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-      <defs><path id="sg-cercle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-      <circle cx="100" cy="100" r="96"/>
-      <text><textPath href="#sg-cercle" id="sgAnneau"></textPath></text>
-      <text x="100" y="94" text-anchor="middle" class="sg-auto-gros" id="sgAutoN"></text>
-      <text x="100" y="122" text-anchor="middle" id="sgAutoL"></text>
-    </svg>
-    <svg class="sg-etoile" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-      <polygon points="198.0,100.0 170.9,112.5 192.1,133.5 162.4,136.0 175.1,163.0 146.3,155.2 149.0,184.9 124.6,167.7 117.0,196.5 100.0,172.0 83.0,196.5 75.4,167.7 51.0,184.9 53.7,155.2 24.9,163.0 37.6,136.0 7.9,133.5 29.1,112.5 2.0,100.0 29.1,87.5 7.9,66.5 37.6,64.0 24.9,37.0 53.7,44.8 51.0,15.1 75.4,32.3 83.0,3.5 100.0,28.0 117.0,3.5 124.6,32.3 149.0,15.1 146.3,44.8 175.1,37.0 162.4,64.0 192.1,66.5 170.9,87.5"/>
-      <text x="100" y="96" text-anchor="middle" id="sgE1"></text><text x="100" y="124" text-anchor="middle" id="sgE2"></text>
-    </svg>
-    <svg class="sg-op" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="8"/><circle cx="100" cy="100" r="22"/><circle cx="100" cy="100" r="36"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="92"/></svg>
-    <div class="sg-txt">
-      <h2 class="sg-n" id="sgTitre"><span class="sg-raye" id="sgGros" data-t=""></span><span class="sg-sous" id="sgSous"></span></h2>
-    </div>
-  </section>
-  </div>
-
   <div class="container" id="feed"></div>
   <!-- Sans JavaScript, la page dit pourquoi elle est vide. -->
   <noscript>
@@ -1891,6 +1772,17 @@
   </div>
 </footer>
 
+<div class="cal-fond" id="calFond" hidden></div>
+<div class="calendrier" id="calendrier" role="dialog" aria-label="aller à un jour" hidden></div>
+<!-- Le menu volant : une icône par page ; le nom est lu par les lecteurs d'écran
+     et montré au survol. -->
+<nav class="menu-volant" id="menuVolant" aria-label="pages">
+  <button type="button" class="mv" data-page="programme" aria-label="programme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="14" width="17" height="7" rx="2"/></svg><span class="mv-nom" aria-hidden="true">programme</span></button>
+  <button type="button" class="mv" data-page="calendrier" aria-label="calendrier" aria-controls="calendrier" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.5v4M16 2.5v4"/><path d="M8 14.2h.01M12 14.2h.01M16 14.2h.01M8 17.2h.01M12 17.2h.01" stroke-width="2.4"/></svg><span class="mv-nom" aria-hidden="true">calendrier</span></button>
+  <button type="button" class="mv" data-page="carte" aria-label="carte"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.5s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span class="mv-nom" aria-hidden="true">carte</span></button>
+  <button type="button" class="mv" data-page="favoris" aria-label="favoris"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg><span class="mv-nom" aria-hidden="true">favoris</span></button>
+  <button type="button" class="mv" data-page="chercher" aria-label="chercher" aria-controls="hautFiltres" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="mv-nom" aria-hidden="true">chercher</span><span class="mv-n" id="mvN" hidden></span></button>
+</nav>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="menu-agenda" id="menuAgenda" role="menu" aria-label="ajouter à mon agenda" hidden>
   <div class="ma-titre" aria-hidden="true">ajouter à</div>
@@ -1901,7 +1793,6 @@
 
 <script>
 const FR_DAYS_FULL = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-const FR_DAYS_SHORT = ['dim','lun','mar','mer','jeu','ven','sam'];
 const FR_MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 
 /* ---------- groupes de lieux ---------- */
@@ -2066,6 +1957,10 @@ function bucketOf(rawCategory) {
 function estExposition(e) {
   return !e.time && bucketOf(e.category) === 'expo';
 }
+/* Le soir commence à 17 h ; une sortie sans heure connue en fait partie. */
+function estDuSoir(e) {
+  return !estExposition(e) && (!e.time || e.time >= '17:00');
+}
 const ALL_BUCKETS = [...TYPE_BUCKETS, { key: 'autre', label: 'autre' }];
 
 /* Une teinte par genre, posée sur la carte en --t. Elle sert à retrouver du même,
@@ -2171,9 +2066,9 @@ function famillesHtml(comptes) {
     const eteinte = state.famillesOff.has(f.key);
     // Une famille choisie reste cliquable même à zéro, pour pouvoir la retirer.
     const choisie = state.famillesOff.size > 0 && !eteinte;
-    const inerte = n === 0 && !choisie;
+    if (n === 0 && !choisie) return '';
     return '<button type="button" class="fam-chip' + (eteinte ? ' masquee' : '') + '" data-famille="' + f.key + '"'
-         + ' aria-pressed="' + choisie + '"' + (inerte ? ' disabled' : '')
+         + ' aria-pressed="' + choisie + '"'
          + ' title="' + escapeHtml(f.label) + ' - ' + n + ' événement'
          + (n > 1 ? 's' : '') + (eteinte ? ', masquée' : '') + '">'
          + escapeHtml(f.label) + '<span class="fam-n">' + n + '</span></button>';
@@ -2361,97 +2256,93 @@ function aujourdhui() {
   return parseIso(p.year + '-' + p.month + '-' + p.day);
 }
 
-/* ---------- calendrier ---------- */
-let dpMonth = (() => { const d = aujourdhui(); d.setDate(1); return d; })();
-let dpRangeAnchor = null;
+/* ---------- le calendrier ----------
+   Il mène au jour touché, sans rien filtrer : sous chaque jour, ce que la page
+   y montre avec les filtres du moment. */
+let calMois = null, calComptes = new Map(), jourDuPlan = null;
 
-function renderDatepicker() {
-  const dp = document.getElementById('datepicker');
-  const ref = new Date(dpMonth);
-  const year = ref.getFullYear();
-  const month = ref.getMonth();
-  const today = aujourdhui();
-
-  const monthName = FR_MONTHS[month] + ' ' + year;
-  const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const daysInPrevMonth = new Date(year, month, 0).getDate();
-
-  const rangeStart = state.customRange ? parseIso(state.customRange.start) : null;
-  const rangeEnd   = state.customRange ? parseIso(state.customRange.end)   : null;
-
-  const cells = [];
-  for (let i = firstWeekday; i > 0; i--) {
-    const day = daysInPrevMonth - i + 1;
-    const d = new Date(year, month - 1, day);
-    cells.push({ d, muted: true, disabled: d < today });
+function comptesDesJours() {
+  const parJour = new Map();
+  for (const e of filtered()) {
+    if (!parJour.has(e._date)) parJour.set(e._date, []);
+    parJour.get(e._date).push(e);
   }
-  for (let day = 1; day <= daysInMonth; day++) {
-    const d = new Date(year, month, day);
-    cells.push({ d, muted: false, disabled: d < today });
-  }
-  while (cells.length % 7 !== 0) {
-    const last = cells[cells.length - 1].d;
-    const d = new Date(last); d.setDate(last.getDate() + 1);
-    cells.push({ d, muted: true, disabled: false });
-  }
-
-  let html = '';
-  html += '<div class="datepicker-head">';
-  html += '  <button class="datepicker-nav" data-nav="prev" aria-label="mois précédent">‹</button>';
-  html += '  <span>' + monthName + '</span>';
-  html += '  <button class="datepicker-nav" data-nav="next" aria-label="mois suivant">›</button>';
-  html += '</div>';
-  html += '<div class="datepicker-grid">';
-  for (const dow of ['lu','ma','me','je','ve','sa','di']) {
-    html += '<div class="datepicker-dow">' + dow + '</div>';
-  }
-  for (const cell of cells) {
-    const cls = ['datepicker-day'];
-    if (cell.muted) cls.push('muted');
-    if (cell.disabled) cls.push('disabled');
-    if (cell.d.getTime() === today.getTime()) cls.push('today');
-    if (rangeStart && rangeEnd) {
-      const sameStart = cell.d.getTime() === rangeStart.getTime();
-      const sameEnd = cell.d.getTime() === rangeEnd.getTime();
-      if (sameStart) cls.push('range-start');
-      if (sameEnd) cls.push('range-end');
-      if (cell.d > rangeStart && cell.d < rangeEnd) cls.push('in-range');
-      if (sameStart && sameEnd) cls.push('selected');
-    } else if (dpRangeAnchor && cell.d.getTime() === dpRangeAnchor.getTime()) {
-      cls.push('range-start');
-    }
-    const iso = isoOf(cell.d);
-    const dis = cell.disabled ? 'disabled' : '';
-    // Le jour courant, pour les lecteurs d'écran.
-    const courant = cell.d.getTime() === today.getTime() ? ' aria-current="date"' : '';
-    html += '<button class="' + cls.join(' ') + '" data-day="' + iso + '" ' + dis + courant + '>'
-          + cell.d.getDate() + '</button>';
-  }
-  html += '</div>';
-  html += '<div class="datepicker-foot">';
-  if (state.customRange) {
-    const s = parseIso(state.customRange.start);
-    const e = parseIso(state.customRange.end);
-    if (state.customRange.start === state.customRange.end) {
-      html += '<span>' + s.getDate() + ' ' + FR_MONTHS[s.getMonth()].slice(0,4) + '</span>';
-    } else {
-      html += '<span>' + s.getDate() + ' ' + FR_MONTHS[s.getMonth()].slice(0,4)
-            + ' → ' + e.getDate() + ' ' + FR_MONTHS[e.getMonth()].slice(0,4) + '</span>';
-    }
-    html += '<button data-action="clear">effacer</button>';
-  } else if (dpRangeAnchor) {
-    html += '<span>début : ' + dpRangeAnchor.getDate() + ' '
-          + FR_MONTHS[dpRangeAnchor.getMonth()].slice(0,4) + '</span>';
-    html += '<button data-action="cancel">annuler</button>';
-  } else {
-    html += '<span>1 jour ou 2 clics</span>';
-    html += '<button data-action="close">fermer</button>';
-  }
-  html += '</div>';
-
-  dp.innerHTML = html;
+  for (const [iso, liste] of parJour) parJour.set(iso, filtrerParFamille(liste).length);
+  return parJour;
 }
+// La journée sous la barre collée en haut, ou celle du plan.
+function journeeEnVue() {
+  if (state.vue === 'carte') return jourDuPlan;
+  let vue = null;
+  for (const j of document.querySelectorAll('#feed section.day')) {
+    if (vue && j.getBoundingClientRect().top > window.innerHeight / 3) break;
+    vue = j.id.slice(4);
+  }
+  return vue;
+}
+function dessinerCalendrier() {
+  const an = calMois.getFullYear(), mois = calMois.getMonth();
+  const jours = [...calComptes.keys()].sort(), ceJour = isoOf(aujourdhui()), vue = journeeEnVue();
+  const cle = isoOf(calMois).slice(0, 7);
+  const bouton = (sens, nom, signe, fini) => '<button type="button" class="cal-nav" data-sens="' + sens + '" aria-label="'
+    + nom + '"' + (fini ? ' disabled' : '') + '>' + signe + '</button>';
+  const html = ['<div class="cal-tete">', bouton(-1, 'mois précédent', '‹', cle <= ceJour.slice(0, 7)),
+    '<span class="cal-mois" aria-live="polite">' + FR_MONTHS[mois] + ' ' + an + '</span>',
+    bouton(1, 'mois suivant', '›', !jours.length || cle >= jours[jours.length - 1].slice(0, 7)),
+    '</div><div class="cal-grille">'];
+  for (const j of ['lu', 'ma', 'me', 'je', 've', 'sa', 'di']) html.push('<span class="cal-js" aria-hidden="true">' + j + '</span>');
+  // Les six semaines vont jusqu'au début du mois suivant : fin décembre, les
+  // premiers jours de janvier sont déjà là.
+  const premier = (calMois.getDay() + 6) % 7, dernier = new Date(an, mois + 1, 0).getDate();
+  for (let j = 1; j <= 42 - premier; j++) {
+    const d = new Date(an, mois, j), iso = isoOf(d), n = calComptes.get(iso) || 0;
+    html.push('<button type="button" class="cal-jour' + (iso === ceJour ? ' auj' : '') + (iso === vue ? ' ici' : '') + (j > dernier ? ' suiv' : '')
+      + '" data-jour="' + iso + '"' + (j === 1 ? ' style="grid-column:' + (premier + 1) + '"' : '')
+      + (iso === ceJour ? ' aria-current="date"' : '') + (n ? '' : ' disabled')
+      + ' aria-label="' + FR_DAYS_FULL[d.getDay()] + ' ' + d.getDate() + ' ' + FR_MONTHS[d.getMonth()] + ', ' + evenementsAnnonces(n) + '">'
+      + d.getDate() + (n ? '<i>' + n + '</i>' : '') + '</button>');
+  }
+  document.getElementById('calendrier').innerHTML = html.join('') + '</div>';
+}
+function calendrierOuvert() { return !document.getElementById('calendrier').hidden; }
+function ouvrirCalendrier() {
+  calComptes = comptesDesJours();
+  const d = parseIso(journeeEnVue() || isoOf(aujourdhui()));
+  calMois = new Date(d.getFullYear(), d.getMonth(), 1);
+  dessinerCalendrier();
+  document.getElementById('calendrier').hidden = document.getElementById('calFond').hidden = false;
+  coucheOuverte('calendrier');
+  majMenu();
+  const la = document.querySelector('.cal-jour.ici, .cal-jour:not(:disabled)');
+  if (la) la.focus({ preventScroll: true });
+}
+function fermerCalendrier() {
+  if (!calendrierOuvert()) return;
+  document.getElementById('calendrier').hidden = document.getElementById('calFond').hidden = true;
+  coucheFermee('calendrier');
+  majMenu();
+}
+function allerAuJour(iso) {
+  fermerCalendrier();
+  if (state.vue === 'carte') { state.jourCarte = iso; render(); return; }
+  revenirALaJournee({ iso, haut: 0 });
+}
+document.getElementById('calendrier').addEventListener('click', e => {
+  const nav = e.target.closest('[data-sens]'), jour = e.target.closest('[data-jour]');
+  if (nav) {
+    const sens = nav.dataset.sens;
+    calMois = new Date(calMois.getFullYear(), calMois.getMonth() + Number(sens), 1);
+    dessinerCalendrier();
+    const meme = document.querySelector('.cal-nav[data-sens="' + sens + '"]:not(:disabled)');
+    if (meme) meme.focus({ preventScroll: true });
+  } else if (jour) allerAuJour(jour.dataset.jour);
+});
+document.getElementById('calFond').addEventListener('click', fermerCalendrier);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !calendrierOuvert()) return;
+  fermerCalendrier();
+  document.querySelector('.mv[data-page="calendrier"]').focus();
+});
 
 /* ---------- le bouton « retour » ----------
    Ce qui s'ouvre par-dessus la page (calendrier, menu, carte, fiche) ajoute
@@ -2477,10 +2368,11 @@ function coucheFermee(nom) {
 }
 // « Retour » : refermer ce qui dépasse l'étape atteinte
 function fermerCouche(nom) {
-  if (nom === 'calendrier') closeDatepicker();
+  if (nom === 'calendrier') fermerCalendrier();
   else if (nom === 'menu') fermerMenuAgenda(true);
   else if (nom === 'fiche') fermerFiche();
   else if (nom === 'carte') { state.vue = 'liste'; render(); }
+  else if (nom === 'recherche') epinglerLesFiltres(false);
 }
 window.addEventListener('popstate', ev => {
   const n = (ev.state && ev.state.n) || 0;
@@ -2493,90 +2385,6 @@ window.addEventListener('popstate', ev => {
 if (history.state && history.state.n) {
   try { history.replaceState({ n: 0 }, '', location.href); } catch (_) {}
 }
-
-function openDatepicker() {
-  document.getElementById('datepicker').classList.add('open');
-  dpRangeAnchor = null;
-  renderDatepicker();
-  coucheOuverte('calendrier');
-}
-function closeDatepicker() {
-  document.getElementById('datepicker').classList.remove('open');
-  dpRangeAnchor = null;
-  coucheFermee('calendrier');
-}
-function isDatepickerOpen() {
-  return document.getElementById('datepicker').classList.contains('open');
-}
-
-document.getElementById('dateBtn').addEventListener('click', e => {
-  e.stopPropagation();
-  if (isDatepickerOpen()) closeDatepicker();
-  else openDatepicker();
-});
-
-document.getElementById('datepicker').addEventListener('click', e => {
-  e.stopPropagation();
-  const navBtn = e.target.closest('[data-nav]');
-  if (navBtn) {
-    const dir = navBtn.dataset.nav === 'prev' ? -1 : 1;
-    dpMonth = new Date(dpMonth.getFullYear(), dpMonth.getMonth() + dir, 1);
-    renderDatepicker();
-    return;
-  }
-  const dayBtn = e.target.closest('[data-day]:not([disabled])');
-  if (dayBtn) {
-    const isoStr = dayBtn.dataset.day;
-    const d = parseIso(isoStr);
-    if (!dpRangeAnchor) {
-      dpRangeAnchor = d;
-      renderDatepicker();
-    } else {
-      let start = dpRangeAnchor, end = d;
-      if (end < start) { [start, end] = [end, start]; }
-      state.customRange = { start: isoOf(start), end: isoOf(end) };
-      state.when = 'custom';
-      document.querySelectorAll('#filterWhen .chip[data-when]').forEach(c => c.classList.remove('active'));
-      document.getElementById('dateBtn').classList.add('active');
-      dpRangeAnchor = null;
-      renderDatepicker();
-      setTimeout(closeDatepicker, 250);
-      render();
-    }
-    return;
-  }
-  const action = e.target.closest('[data-action]');
-  if (action) {
-    if (action.dataset.action === 'clear') {
-      state.customRange = null;
-      state.when = 'all';
-      document.querySelectorAll('#filterWhen .chip[data-when]').forEach(c => c.classList.remove('active'));
-      document.querySelector('#filterWhen .chip[data-when="all"]').classList.add('active');
-      document.getElementById('dateBtn').classList.remove('active');
-      renderDatepicker();
-      render();
-    } else if (action.dataset.action === 'cancel') {
-      dpRangeAnchor = null;
-      renderDatepicker();
-    } else if (action.dataset.action === 'close') {
-      closeDatepicker();
-    }
-  }
-});
-
-document.addEventListener('click', e => {
-  if (!isDatepickerOpen()) return;
-  if (e.target.closest('#dateBtn') || e.target.closest('#datepicker')) return;
-  closeDatepicker();
-});
-
-/* Échap ferme le calendrier et rend la main au bouton « date ». */
-document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape' || !isDatepickerOpen()) return;
-  const dedans = document.getElementById('datepicker').contains(document.activeElement);
-  closeDatepicker();
-  if (dedans) document.getElementById('dateBtn').focus();
-});
 
 /* Un événement abîmé ne doit pas faire tomber la page : date impossible, il
    est écarté ; autre champ, il est mis en texte. Le robot fait le même tri
@@ -2702,63 +2510,7 @@ async function load() {
   buildArrondissementFilters();
   buildLieuxFilters();
   buildTagsFilters();
-  buildDaystrip();
   render();
-}
-
-/* ---------- bandeau de jours ----------
-   Un jour sans événement reste grisé. */
-function buildDaystrip() {
-  const strip = document.getElementById('daystrip');
-  if (!strip) return;
-  strip.innerHTML = '';
-  const counts = new Map();
-  for (const occ of state.occurrences) {
-    counts.set(occ._date, (counts.get(occ._date) || 0) + 1);
-  }
-  const today = aujourdhui();
-  for (let i = 0; i < 14; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() + i);
-    const iso = isoOf(d);
-    const n = counts.get(iso) || 0;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'day-pill' + (n === 0 ? ' empty' : '') + (i === 0 ? ' today' : '');
-    btn.dataset.jour = iso;
-    // Le jour courant, pour les lecteurs d'écran.
-    if (i === 0) btn.setAttribute('aria-current', 'date');
-    // Le mois : au premier jour du bandeau et au 1er du mois.
-    const moisVisible = (i === 0 || d.getDate() === 1);
-    btn.innerHTML = '<span class="dp-dow">' + FR_DAYS_SHORT[d.getDay()] + '</span>'
-                  + '<span class="dp-num">' + d.getDate()
-                  + '<i class="dp-mon' + (moisVisible ? '' : ' muet') + '">/'
-                  + String(d.getMonth() + 1).padStart(2, '0')
-                  + '</i></span>'
-                  + '<span class="dp-count">' + (n ? n : '·') + '</span>';
-    if (n) {
-      btn.title = n + (n > 1 ? ' événements' : ' événement');
-      btn.addEventListener('click', () => {
-        // En vue carte, la pastille choisit la journée du plan.
-        if (state.vue === 'carte') { state.jourCarte = iso; render(); return; }
-        // Construire jusqu'à ce jour, puis de quoi remplir l'écran dessous.
-        construireJusqua(iso);
-        const target = document.getElementById('day-' + iso);
-        if (!target) return;
-        remplirJusqua(target.getBoundingClientRect().top + window.scrollY
-                      + window.innerHeight);
-        // Une journée lointaine se rejoint d'un saut : la hauteur des journées
-        // jamais affichées n'est qu'estimée, et un défilement en douceur
-        // s'arrêtait trop tôt.
-        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const loin = Math.abs(target.getBoundingClientRect().top) > window.innerHeight;
-        target.scrollIntoView({ behavior: reduce || loin ? 'auto' : 'smooth', block: 'start' });
-      });
-    } else {
-      btn.disabled = true;
-    }
-    strip.appendChild(btn);
-  }
 }
 
 /* ---------- tiroir des filtres ---------- */
@@ -2771,6 +2523,7 @@ function buildDaystrip() {
     drawer.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? '− filtres' : '+ filtres';
+    resumeDesFiltres();
   });
 })();
 
@@ -2905,6 +2658,7 @@ function construireListe(idConteneur, entrees, ensemble, etoiles = false) {
     const label = document.createElement('label');
     const box = document.createElement('input');
     box.type = 'checkbox';
+    box.value = cle;
     box.checked = ensemble.has(cle);
     box.addEventListener('change', () => {
       if (box.checked) ensemble.add(cle); else ensemble.delete(cle);
@@ -3002,40 +2756,60 @@ function buildArrondissementFilters() {
 /* ---------- état des boutons, pour les lecteurs d'écran ----------
    aria-pressed est recopié de la classe active, en un seul endroit. */
 function etatDesBoutons() {
-  // Dans la même rangée que les périodes, mais indépendant d'elles : son
-  // allumage vient de l'état.
-  document.getElementById('voirFavoris').classList.toggle('active', state.voirFavoris);
-  document.querySelectorAll('#vueSwitch [data-vue]')
-    .forEach(b => b.classList.toggle('active', b.dataset.vue === state.vue));
-  document.querySelectorAll('#filterWhen .chip, #filterArr .chip').forEach(b => {
+  majMenu();
+  document.querySelectorAll('#filterArr .chip').forEach(b => {
     b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false');
   });
-  libelleDuBoutonDate();
+  resumeDesFiltres();
 }
 
-/* Le bouton « date » dit la période choisie : « 12 → 18 oct. », ou « date → »
-   sans période. */
+/* Les filtres du tiroir, quand il est fermé : un lien partagé dit ainsi pourquoi
+   la liste est réduite, sans repousser le programme. */
+function resumeDesFiltres() {
+  const zone = document.getElementById('filtresActifs');
+  const q = document.getElementById('filterSearch').value.trim();
+  const actifs = [
+    ...(q && !filtresEpingles() && matchMedia('(max-width: 720px)').matches ? [['q', 'q', '« ' + q + ' »']] : []),
+    ...(state.when !== 'all' ? [['quand', 'quand', nomDeLaPeriode()]] : []),
+    ...(state.vue === 'carte' && state.voirFavoris ? [['favoris', 'favoris', '★ favoris']] : []),
+    ...[...state.arrondissements].map(a => ['arr', a, a]),
+    ...[...state.lieux].map(l => ['lieu', l, l]),
+    ...[...state.tags].map(t => ['tag', t, ALL_BUCKETS.find(b => b.key === t).label]),
+  ];
+  zone.hidden = !actifs.length || !document.getElementById('filterDrawer').hidden;
+  zone.innerHTML = zone.hidden ? '' : actifs.map(([type, cle, nom]) =>
+    '<button type="button" class="chip" data-type="' + type + '" data-cle="' + escapeHtml(cle) + '"'
+    + ' aria-label="retirer le filtre ' + escapeHtml(nom) + '">' + escapeHtml(nom) + ' ✕</button>').join('');
+}
+document.getElementById('filtresActifs').addEventListener('click', e => {
+  const b = e.target.closest('[data-cle]');
+  if (!b) return;
+  const { type, cle } = b.dataset;
+  if (type === 'q') { document.getElementById('filterSearchClear').click(); return; }
+  if (type === 'quand') { state.when = 'all'; state.customRange = null; }
+  else if (type === 'favoris') state.voirFavoris = false;
+  else if (type === 'arr') {
+    state.arrondissements.delete(cle);
+    document.querySelector('#filterArr [data-arr="' + CSS.escape(cle) + '"]').classList.remove('active');
+  } else {
+    state[type === 'lieu' ? 'lieux' : 'tags'].delete(cle);
+    document.querySelectorAll(type === 'lieu' ? '#filterLieux input' : '#filterTags input')
+      .forEach(x => { if (x.value === cle) x.checked = false; });
+  }
+  render();
+});
+
 const MOIS_COURTS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin',
                      'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-function libelleDuBoutonDate() {
-  const btn = document.getElementById('dateBtn');
-  const p = state.when === 'custom' ? state.customRange : null;
-  if (!p) {
-    btn.textContent = 'date →';
-    btn.removeAttribute('aria-label');
-    return;
-  }
-  const s = parseIso(p.start), e = parseIso(p.end);
-  const court = d => d.getDate() + ' ' + MOIS_COURTS[d.getMonth()];
-  const long = d => (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + FR_MONTHS[d.getMonth()];
-  if (p.start === p.end) {
-    btn.textContent = court(s);
-    btn.setAttribute('aria-label', 'date choisie : le ' + long(s));
-  } else {
-    const memeMois = s.getMonth() === e.getMonth() && s.getFullYear() === e.getFullYear();
-    btn.textContent = (memeMois ? s.getDate() : court(s)) + ' → ' + court(e);
-    btn.setAttribute('aria-label', 'dates choisies : du ' + long(s) + ' au ' + long(e));
-  }
+/* La période d'un lien partagé : plus rien ne la choisit dans la page, mais les
+   anciens liens la gardent. */
+function nomDeLaPeriode() {
+  if (state.when === 'weekend') return 'ce weekend';
+  if (state.when === 'nextweek') return 'semaine pro';
+  if (state.when !== 'custom' || !state.customRange) return '';
+  const court = iso => { const d = parseIso(iso); return d.getDate() + ' ' + MOIS_COURTS[d.getMonth()]; };
+  const { start, end } = state.customRange;
+  return start === end ? court(start) : court(start) + ' → ' + court(end);
 }
 
 /* ---------- le lien qui garde les filtres ----------
@@ -3098,14 +2872,6 @@ function lireLAdresse() {
     document.getElementById('filterSearchClear').style.display = '';
     state.search = normSearch(q);
   }
-  document.querySelectorAll('#filterWhen .chip[data-when]')
-    .forEach(c => c.classList.toggle('active', c.dataset.when === state.when));
-  document.getElementById('dateBtn').classList.toggle('active', state.when === 'custom');
-  // Un filtre du tiroir est actif : on l'ouvre, pour montrer pourquoi la liste
-  // est réduite.
-  if (state.arrondissements.size || state.lieux.size || state.tags.size) {
-    if (document.getElementById('filterDrawer').hidden) document.getElementById('drawerToggle').click();
-  }
 }
 
 /* Un message bref en bas de l'écran. */
@@ -3139,18 +2905,6 @@ document.getElementById('partager').addEventListener('click', async () => {
   }
 });
 
-/* ---------- périodes ---------- */
-document.getElementById('filterWhen').addEventListener('click', e => {
-  if (!e.target.matches('.chip[data-when]')) return;
-  document.querySelectorAll('#filterWhen .chip[data-when]').forEach(c => c.classList.remove('active'));
-  document.getElementById('dateBtn').classList.remove('active');
-  e.target.classList.add('active');
-  state.when = e.target.dataset.when;
-  state.customRange = null;
-  closeDatepicker();
-  render();
-});
-
 document.getElementById('clearFilters').addEventListener('click', () => {
   state.when = 'all';
   state.customRange = null;
@@ -3168,9 +2922,6 @@ document.getElementById('clearFilters').addEventListener('click', () => {
   document.querySelectorAll('.chip.active').forEach(c => {
     c.classList.remove('active');
   });
-  document.querySelector('#filterWhen .chip[data-when="all"]').classList.add('active');
-  document.getElementById('dateBtn').classList.remove('active');
-  closeDatepicker();
   render();
 });
 
@@ -3194,7 +2945,15 @@ function normSearch(s) {
     state.search = normSearch(searchEl.value.trim());
     clearBtn.style.display = state.search ? '' : 'none';
     clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(render, 180);
+    debounceTimer = setTimeout(() => {
+      // Cherché depuis le milieu de la page, le premier résultat se voit tout de suite.
+      if (filtresEpingles()) {
+        const haut = document.getElementById('feed').getBoundingClientRect().top + window.scrollY
+          - document.getElementById('hautFiltres').getBoundingClientRect().height;
+        if (window.scrollY > haut) window.scrollTo(0, haut);
+      }
+      render();
+    }, 180);
   });
 
   searchEl.addEventListener('keydown', e => {
@@ -3349,13 +3108,7 @@ function nomDuJour(iso) {
   const d = parseIso(iso);
   const ecart = Math.round((d - aujourdhui()) / 86400000);
   const date = FR_DAYS_FULL[d.getDay()] + ' ' + d.getDate() + ' ' + FR_MONTHS[d.getMonth()];
-  return (ecart === 0 ? 'ce soir · ' : ecart === 1 ? 'demain · ' : '') + date;
-}
-
-/* Dans la barre des 14 jours ; aucune en liste. */
-function marquerLeJourDeLaCarte(iso) {
-  document.querySelectorAll('.day-pill')
-    .forEach(p => p.classList.toggle('choisi', p.dataset.jour === iso));
+  return (ecart === 0 ? 'aujourd’hui · ' : ecart === 1 ? 'demain · ' : '') + date;
 }
 
 function renderCarte(feed, events) {
@@ -3363,7 +3116,7 @@ function renderCarte(feed, events) {
   // Le jour demandé, sinon le suivant qui a quelque chose, sinon le dernier.
   const voulu = state.jourCarte;
   const jour = voulu ? (jours.find(j => j >= voulu) || jours[jours.length - 1]) : jours[0];
-  marquerLeJourDeLaCarte(jour);
+  jourDuPlan = jour;
   const duJour = events.filter(e => e._date === jour);
   const comptes = comptesParFamille(duJour);
   const visibles = filtrerParFamille(duJour);
@@ -3888,13 +3641,70 @@ window.addEventListener('resize', () => {
   if (carte && carte.cadre.isConnected) dessiner();
 });
 
-/* L'interrupteur « liste | carte ». */
-document.getElementById('vueSwitch').addEventListener('click', ev => {
-  const b = ev.target.closest('[data-vue]');
-  if (!b || b.dataset.vue === state.vue) return;
-  state.vue = b.dataset.vue;
-  if (state.vue === 'carte') coucheOuverte('carte');
+/* ---------- le menu volant ----------
+   Une seule icône allumée : la page à l'écran. Elle se lit dans l'état, qui
+   reste celui des filtres. */
+function pageOuverte() {
+  if (state.vue === 'carte') return 'carte';
+  if (state.voirFavoris) return 'favoris';
+  return 'programme';
+}
+function majMenu() {
+  const cherche = filtresEpingles(), dates = calendrierOuvert();
+  const page = dates ? 'calendrier' : cherche ? 'chercher' : pageOuverte();
+  document.querySelectorAll('#menuVolant .mv').forEach(b => {
+    b.classList.toggle('ici', b.dataset.page === page);
+    if (b.dataset.page === 'chercher') b.setAttribute('aria-expanded', String(cherche));
+    else if (b.dataset.page === 'calendrier') b.setAttribute('aria-expanded', String(dates));
+    else if (b.dataset.page === page) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  const n = state.arrondissements.size + state.lieux.size + state.tags.size + (state.search ? 1 : 0);
+  const compte = document.getElementById('mvN');
+  compte.hidden = !n;
+  compte.textContent = n || '';
+}
+function changerDeVue(vue) {
+  if (vue === state.vue) return;
+  state.vue = vue;
+  if (vue === 'carte') coucheOuverte('carte');
   else { coucheFermee('fiche'); coucheFermee('carte'); }
+}
+document.getElementById('menuVolant').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-page]');
+  if (!b) return;
+  const page = b.dataset.page;
+  if (page === 'calendrier') {
+    if (calendrierOuvert()) { fermerCalendrier(); return; }
+    epinglerLesFiltres(false);
+    ouvrirCalendrier();
+    return;
+  }
+  fermerCalendrier();
+  if (page === 'chercher') {
+    const ouvrir = !filtresEpingles();
+    epinglerLesFiltres(ouvrir);
+    if (ouvrir) {
+      // Sur téléphone, elle vient en haut de l'écran : le clavier prend le bas.
+      const haut = document.getElementById('hautFiltres').getBoundingClientRect().top;
+      if (haut > 0 && matchMedia('(max-width: 720px)').matches) window.scrollBy(0, haut);
+      document.getElementById('filterSearch').focus({ preventScroll: true });
+    }
+    return;
+  }
+  epinglerLesFiltres(false);
+  if (page === pageOuverte()) {
+    // Déjà là : remonter en haut.
+    const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: doux ? 'smooth' : 'auto' });
+    return;
+  }
+  changerDeVue(page === 'carte' ? 'carte' : 'liste');
+  // La carte montre la même sélection ; les autres pages ont la leur.
+  if (page !== 'carte') {
+    state.voirFavoris = page === 'favoris';
+  }
+  window.scrollTo(0, 0);
   render();
 });
 
@@ -3931,10 +3741,17 @@ function renderFeed() {
   arreterLaSuite();
   const ancre = ancreDuRendu;           // voir revenirALaJournee
   ancreDuRendu = null;
-  marquerLeJourDeLaCarte(null);
+  jourDuPlan = null;
   if (state.vue !== 'carte') carte = null;
   coucheFermee('fiche');
 
+  if (events.length === 0 && state.voirFavoris && !state.favoris.size && !state.salles.size) {
+    annoncer('aucun favori pour l’instant');
+    feed.innerHTML = '<div class="empty-state"><p>aucun favori pour l’instant</p>'
+                   + '<div class="ec-aide">touchez ☆ sur une carte pour la retrouver ici.</div></div>';
+    carte = null;
+    return;
+  }
   if (events.length === 0) {
     // Aucun résultat : le dire, et offrir de tout effacer sans ouvrir le tiroir.
     annoncer('aucun événement pour ces filtres');
@@ -4034,11 +3851,6 @@ function journeeHtml({ iso, comptes, visibles }) {
   html.push('    ' + famillesHtml(comptes));
   html.push('    <span class="db-count">' + String(n).padStart(2, '0')
                + ' évt' + (n > 1 ? 's' : '') + '</span>');
-  const epingles = filtresEpingles();
-  html.push('    <button type="button" class="db-filtres" aria-controls="hautFiltres"'
-               + ' aria-expanded="' + epingles + '" aria-label="filtres en haut de l\'écran"'
-               + ' title="' + (epingles ? 'remettre les filtres à leur place' : 'garder les filtres en haut de l\'écran')
-               + '">' + ICONE_FILTRES + '</button>');
   html.push('  </div>');
   html.push('  <div class="day-body">');
   html.push(dayCardsHtml(iso, visibles));
@@ -4468,12 +4280,6 @@ function basculerSalle(nom) {
   if (state.voirFavoris) render();
 }
 
-document.getElementById('voirFavoris').addEventListener('click', () => {
-  state.voirFavoris = !state.voirFavoris;
-  document.getElementById('voirFavoris').classList.toggle('active', state.voirFavoris);
-  render();
-});
-
 /* ---------- « + agenda » ----------
    Un fichier .ics, écrit sur place et téléchargé : rien ne part vers un
    serveur. Sans heure connue, la journée entière. */
@@ -4731,7 +4537,6 @@ function toggleGroup(key, deplier) {
 
 /* Épingle le haut de la page en haut de l'écran, ou le rend à sa place, sans
    rien bouger sous le doigt. */
-const ICONE_FILTRES = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M2 3h12l-4.5 5.5V13l-3 1.5V8.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 function filtresEpingles() {
   return document.body.classList.contains('filtres-epingles');
 }
@@ -4742,10 +4547,14 @@ function mesurerLeHautDesFiltres() {
 }
 function epinglerLesFiltres(oui) {
   document.body.classList.toggle('filtres-epingles', oui);
-  document.querySelectorAll('.db-filtres').forEach(b => {
-    b.setAttribute('aria-expanded', String(oui));
-    b.title = oui ? 'remettre les filtres à leur place' : 'garder les filtres en haut de l\'écran';
-  });
+  // « Retour » referme la recherche ; le tiroir se range avec elle.
+  if (oui) coucheOuverte('recherche');
+  else {
+    coucheFermee('recherche');
+    if (!document.getElementById('filterDrawer').hidden) document.getElementById('drawerToggle').click();
+  }
+  majMenu();
+  resumeDesFiltres();
   mesurerLeHautDesFiltres();
 }
 // Sa hauteur change quand le tiroir s'ouvre.
@@ -4754,8 +4563,6 @@ if (typeof ResizeObserver === 'function') {
 }
 
 document.getElementById('feed').addEventListener('click', ev => {
-  const epingle = ev.target.closest('.db-filtres');
-  if (epingle) { epinglerLesFiltres(!filtresEpingles()); return; }
   const bouton = ev.target.closest('.carte-bouton');
   if (bouton) {
     ev.preventDefault();               // rien d'autre ne réagit au bouton
@@ -4826,14 +4633,16 @@ if ('serviceWorker' in navigator) {
   const anneau = t => (t + ' ').repeat(Math.max(1, Math.round(52 / (t.length + 1))));
   const JOURS_COURTS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
 
-  // Chaque réglage a sa chaîne, sa couleur, sa teinte et son motif
+  // Chaque page a sa chaîne, sa couleur, sa teinte et son motif
   const CHAINES = {
     all:      { ch: '01', couleur: 'var(--warm)',   teinte: 150, graine: 3 },
-    weekend:  { ch: '02', couleur: 'var(--hot)',    teinte: 300, graine: 7 },
-    nextweek: { ch: '03', couleur: 'var(--cyan)',   teinte: 150, graine: 23 },
-    custom:   { ch: '04', couleur: 'var(--orange)', teinte: 220, graine: 31 },
-    favoris:  { ch: '05', couleur: 'var(--violet)', teinte: 80,  graine: 47 },
-    recherche:{ ch: '06', couleur: 'var(--cyan)',   teinte: 40,  graine: 11 },
+    carte:    { ch: '02', couleur: 'var(--cyan)',   teinte: 150, graine: 23 },
+    favoris:  { ch: '03', couleur: 'var(--violet)', teinte: 80,  graine: 47 },
+    recherche:{ ch: '04', couleur: 'var(--orange)', teinte: 220, graine: 31 },
+    // Un ancien lien vers une période
+    weekend:  { ch: '05', couleur: 'var(--hot)',    teinte: 300, graine: 7 },
+    nextweek: { ch: '05', couleur: 'var(--hot)',    teinte: 300, graine: 7 },
+    custom:   { ch: '05', couleur: 'var(--hot)',    teinte: 300, graine: 7 },
   };
 
   function weekendDe(iso) {
@@ -4873,7 +4682,7 @@ if ('serviceWorker' in navigator) {
       if (!enVue.size) { clearTimeout(minuteur); repos(true); }
       else if (!avant) animer();
     });
-    for (const e of document.querySelectorAll('.sg-rubans, #sgBandeau')) guetteur.observe(e);
+    for (const e of document.querySelectorAll('#sgHaut')) guetteur.observe(e);
   }
 
   let rubansFaits = false;
@@ -4884,9 +4693,9 @@ if ('serviceWorker' in navigator) {
     const morceaux = [nb(compterEvenements(aVenir)) + ' événements', nb(lieux) + ' lieux',
       ($('footerSources') || {}).textContent + ' sources', ceSoir.length + ' ce soir',
       ...(exposDuJour ? [expos(exposDuJour) + ' aujourd’hui'] : []), we + ' ce weekend', 'mis à jour ' + (($('lastUpdated') || {}).textContent || '')];
-    ecrire('sgRubanChiffres', (morceaux.join(' ✦ ') + ' ✦ ').repeat(4));
+    ecrire('sgRubanChiffres', (morceaux.join(' ✦ ') + ' ✦ ').repeat(8));
     const titres = [...new Set(ceSoir.map(o => (o.title || '').trim()).filter(Boolean))].slice(0, 14);
-    ecrire('sgRubanSoir', ('ce soir ▸ ' + (titres.join(' ✦ ') || 'rien d’annoncé') + ' ✦ ').repeat(3));
+    ecrire('sgRubanSoir', ('ce soir ▸ ' + (titres.join(' ✦ ') || 'rien d’annoncé') + ' ✦ ').repeat(4));
     // Le programme vient d'arriver : les huit secondes comptent d'ici.
     if (enVue.size) animer();
   }
@@ -4896,43 +4705,45 @@ if ('serviceWorker' in navigator) {
     const aujourd = isoOf(aujourdhui());
     const aVenir = state.occurrences.filter(o => o._date >= aujourd);
     const duJour = aVenir.filter(o => o._date === aujourd);
-    const ceSoir = sorties(duJour);
+    const ceSoir = duJour.filter(estDuSoir);
+    const nExposDuJour = duJour.length - sorties(duJour).length;
     const [ven, dim] = weekendDe(aujourd);
     const we = compterEvenements(aVenir.filter(o => o._date >= ven && o._date <= dim));
-    rubans(aujourd, aVenir, ceSoir, duJour.length - ceSoir.length, we);
+    rubans(aujourd, aVenir, ceSoir, nExposDuJour, we);
 
     // Ce que la page montre : la première journée, ou tout le résultat
     const vus = filtered();
     const jours = [...new Set(vus.map(o => o._date))].sort();
-    const premier = jours[0];
+    const premier = state.vue === 'carte' && jourDuPlan || jours[0];
     const duPremier = vus.filter(o => o._date === premier);
     const trouves = compterEvenements(vus);
     const cle = state.search ? 'recherche' : state.voirFavoris ? 'favoris' : state.when;
-    const c = CHAINES[cle] || CHAINES.all;
-    let gros, mot = false, sous, n, l, texteAnneau, e1, e2;
+    const c = CHAINES[cle === 'all' && state.vue === 'carte' ? 'carte' : cle] || CHAINES.all;
+    let gros, mot = false, sous, n, l, texteAnneau;
     if (!vus.length) {
-      gros = '0'; sous = 'rien pour ces filtres'; n = '0'; l = 'lieux';
-      texteAnneau = '★ aucun événement ★ essayez « tout »'; e1 = 'tout'; e2 = nb(compterEvenements(aVenir));
+      gros = '0'; n = '0'; l = 'lieux';
+      sous = cle === 'favoris' ? 'aucun favori pour l’instant' : 'rien pour ces filtres';
+      texteAnneau = cle === 'favoris' ? '★ touchez ☆ sur une carte' : '★ aucun événement ★ retirez un filtre';
     } else if (cle === 'all') {
       const soir = sorties(duPremier), nExpos = duPremier.length - soir.length;
       gros = String(soir.length);
-      sous = (premier === aujourd ? 'ce soir · ' : '') + jourEnClair(premier)
+      sous = (premier === aujourd ? 'aujourd’hui · ' : '') + jourEnClair(premier)
         + (nExpos ? ' +\u00a0' + expos(nExpos).replace(' ', '\u00a0') : '');
       n = String(new Set(soir.map(o => o.venue)).size); l = 'lieux';
       texteAnneau = `★ ${ceSoir.length} ce soir ★ ${we} ce weekend`;
-      e1 = 'w-e'; e2 = String(we);
     } else if (cle === 'recherche') {
-      gros = '« ' + state.search + ' »'; mot = true;
+      // Tel qu'il a été tapé, avec ses accents ; les guillemets ne se détachent pas.
+      const tape = $('filterSearch').value.trim() || state.search;
+      gros = '«\u00a0' + (tape.length > 40 ? tape.slice(0, 39).trim() + '…' : tape) + '\u00a0»'; mot = true;
       sous = trouves + ' résultat' + (trouves > 1 ? 's' : '') + ' · dès ' + court(premier);
       n = String(trouves); l = 'trouvés';
-      texteAnneau = '★ lieu ★ artiste ★ genre'; e1 = 'jours'; e2 = String(jours.length);
+      texteAnneau = '★ lieu ★ artiste ★ genre';
     } else {
       gros = String(trouves);
       const libelle = { weekend: 'ce weekend', nextweek: 'semaine pro', custom: 'à ces dates', favoris: 'favoris' }[cle];
       sous = libelle + ' · ' + (jours.length > 1 ? 'du ' + court(premier) + ' au ' + court(jours[jours.length - 1]) : jourEnClair(premier));
       n = String(new Set(vus.map(o => o.venue)).size); l = 'lieux';
       texteAnneau = `★ ${trouves} ${libelle} ★ ${jours.length} jour${jours.length > 1 ? 's' : ''}`;
-      e1 = 'ce soir'; e2 = String(ceSoir.length);
     }
 
     const b = $('sgBandeau');
@@ -4940,18 +4751,23 @@ if ('serviceWorker' in navigator) {
     b.style.setProperty('--sg-teinte', c.teinte + 'deg');
     const turb = b.querySelector('feTurbulence');
     if (turb.getAttribute('seed') !== String(c.graine)) turb.setAttribute('seed', c.graine);
-    ecrire('sgCoords', 'lat 45.76 · long 4.83 · ch. ' + c.ch);
+    if ($('sgCoords').textContent !== 'ch. ' + c.ch) {
+      ecrire('sgCoords', 'ch. ' + c.ch);
+      // Un élément neuf rejoue son animation.
+      const neige = b.querySelector('.sg-neige');
+      neige.replaceWith(neige.cloneNode());
+    }
     const g = $('sgGros');
     ecrire('sgGros', gros);
     g.dataset.t = gros;
     g.classList.toggle('sg-mot', mot && gros.length <= 12);
     g.classList.toggle('sg-mot-long', mot && gros.length > 12);
+    // La taille suit le plus long morceau sans espace : aucun mot n'est coupé.
+    g.style.setProperty('--sg-signes', Math.max(...(gros.length > 12 ? gros.split(' ') : [gros]).map(x => x.length)));
     ecrire('sgSous', sous);
     ecrire('sgAutoN', n);
     ecrire('sgAutoL', l);
     ecrire('sgAnneau', anneau(texteAnneau));
-    ecrire('sgE1', e1);
-    ecrire('sgE2', e2);
   }
 
   let prevu = false;

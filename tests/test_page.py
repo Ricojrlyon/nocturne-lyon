@@ -57,7 +57,7 @@ def premier_ecart(attendu, obtenu):
                     if ca != co:
                         return "« %s », %s, carte %d :\n    %r\n →  %r" % (nom, ja[0], i + 1, ca, co)
                 return "« %s », %s : %d cartes → %d" % (nom, ja[0], len(ja[2]), len(jo[2]))
-    for cle in ("evenements", "pied", "index", "pastilles"):
+    for cle in ("evenements", "pied", "index", "calendrier"):
         if attendu[cle] != obtenu[cle]:
             return "%s : %r → %r" % (cle, attendu[cle], obtenu[cle])
     return "écart non localisé"
@@ -124,9 +124,9 @@ class PageAvecFondus(unittest.TestCase):
 class PageNavigation(unittest.TestCase):
     """Ce que l'affichage par morceaux (PERF-1) ne doit pas changer.
 
-    La page ne construit d'abord que les premières journées. La barre des
-    14 jours doit pourtant amener chacune en haut de l'écran, même pas
-    encore construite ; et la recherche du navigateur, Ctrl+F, doit
+    La page ne construit d'abord que les premières journées. Le calendrier
+    doit pourtant amener chacune en haut de l'écran, même pas encore
+    construite ; et la recherche du navigateur, Ctrl+F, doit
     trouver tout le fil.
     """
 
@@ -141,9 +141,9 @@ class PageNavigation(unittest.TestCase):
         navigateur.sauter_si_indisponible(self, self.probleme)
         self.assertNotIn("echec", self.releve, self.releve.get("echec"))
 
-    def test_la_barre_des_jours_amene_au_bon_jour(self):
+    def test_le_calendrier_amene_au_bon_jour(self):
         # Le 2, le 7 et le 14 octobre ; 8 px : la marge de la journée.
-        self.assertEqual(self.releve["pastilles_suivies"],
+        self.assertEqual(self.releve["jours_suivis"],
                          [["day-2026-10-02", 8], ["day-2026-10-07", 8],
                           ["day-2026-10-14", 8]])
 
@@ -157,26 +157,38 @@ class PageNavigation(unittest.TestCase):
         verifier_famille_au_milieu(self, self.releve["familles_suivies"])
 
     def test_aujourd_hui_signale_echap_et_boutons_de_24_px(self):
-        # Audit n° 18, à la date figée du 1er octobre 2026 : la case du
-        # calendrier et la première pastille portent aria-current="date" ;
-        # Échap ferme le calendrier et rend la main au bouton « date » ;
-        # les boutons de famille font 24 px de haut.
-        self.assertEqual(self.releve["aujourd_hui"], ["2026-10-01", "pastille 0"])
-        self.assertEqual(self.releve["apres_echap"], [False, "dateBtn"])
+        # Audit n° 18, à la date figée du 1er octobre 2026 : le jour courant
+        # du calendrier porte aria-current="date" ; Échap ferme le
+        # calendrier et rend la main à son icône ; les boutons de famille
+        # font 24 px de haut.
+        self.assertEqual(self.releve["aujourd_hui"], ["2026-10-01"])
+        self.assertEqual(self.releve["calendrier_ouvert"], [True, ["calendrier"], "true", "2026-10-01"])
+        self.assertEqual(self.releve["apres_echap"], [False, True, ["programme"]])
+        self.assertEqual(self.releve["autres_fermetures"], [False, False])
         self.assertEqual(self.releve["boutons_de_famille"], [24])
 
-    def test_le_bouton_date_dit_la_periode_et_le_filtre_vide_en_sort(self):
-        # Audit n° 20 : la période choisie, en court à l'écran et en toutes
-        # lettres pour un lecteur d'écran, puis « date → » une fois
-        # effacée ; un filtre sans résultat le dit, et son bouton « tout
-        # effacer » ramène tout le fil.
-        self.assertEqual(self.releve["bouton_date"], [
-            ["12 → 18 oct.", "dates choisies : du 12 octobre au 18 octobre"],
-            ["28 oct. → 1 nov.", "dates choisies : du 28 octobre au 1er novembre"],
-            ["15 oct.", "date choisie : le 15 octobre"],
-            ["date →", None]])
+    def test_le_calendrier_compte_ce_que_la_page_montre(self):
+        # Décembre 2026 : une famille choisie, chaque jour du calendrier
+        # annonce le nombre d'événements de sa journée ; et une famille
+        # absente d'une journée n'y a plus de bouton (M3.6).
+        jours, faux = self.releve["comptes_du_calendrier"]
+        self.assertGreater(jours, 20)
+        self.assertEqual(faux, 0)
+        self.assertEqual(self.releve["familles_a_zero"], 0)
+
+    def test_un_ancien_lien_dit_sa_periode_et_le_filtre_vide_en_sort(self):
+        # Plus aucun bouton ne choisit une période, mais les liens déjà
+        # partagés la gardent : elle est écrite, et se retire. Un filtre sans
+        # résultat le dit, et son bouton « tout effacer » ramène tout le fil.
+        self.assertEqual(self.releve["periodes"],
+                         ["12 oct. → 18 oct. ✕", "28 oct. → 1 nov. ✕", "15 oct. ✕", ""])
         self.assertEqual(self.releve["filtre_vide"], ["aucun événement pour ces filtres", "tout effacer"])
         self.assertEqual(self.releve["apres_tout_effacer"], [True, ""])
+
+    def test_les_filtres_restent_ecrits_tiroir_ferme(self):
+        # M3.5 : un lien partagé dit pourquoi la liste est réduite.
+        self.assertEqual(self.releve["filtres_actifs"],
+                         [["ce weekend ✕", "7e ✕"], "1", [], True])
 
     def test_le_service_hors_ligne_s_installe(self):
         # L'application installable : sw.js s'active, et couvre tout le site.
@@ -184,7 +196,7 @@ class PageNavigation(unittest.TestCase):
 
     def test_l_adresse_suit_les_filtres_et_partager_la_copie(self):
         self.assertEqual(self.releve["adresses"],
-                         ["", "?quand=weekend", "?quand=weekend&arr=7e", ""])
+                         ["", "?quand=weekend", "?quand=weekend&arr=7e", "?arr=7e", ""])
         self.assertEqual(self.releve["partage"], [True, True, True])
 
     def test_plus_agenda_donne_le_fichier_de_la_soiree(self):
@@ -233,16 +245,14 @@ class PageNavigation(unittest.TestCase):
         self.assertEqual(self.releve["ecouter"],
                          {"juste": True, "carte_ouverte": False, "seulement_musique": True})
 
-    def test_le_bouton_des_filtres_d_une_journee(self):
+    def test_l_icone_chercher_epingle_la_recherche(self):
         f = list(self.releve["filtres_epingles"])
-        # La ligne de la journée passe d'un ou deux pixels SOUS les filtres
-        # épinglés (selon l'arrondi de leur hauteur) : jamais d'écart.
+        # La ligne de la journée passe d'un ou deux pixels SOUS la recherche
+        # épinglée (selon l'arrondi de sa hauteur) : jamais d'écart.
         self.assertIn(f.pop(3), (-2, -1))
-        # La journée choisie se pose 8 px sous les filtres épinglés, à
-        # l'arrondi près : leur hauteur peut tomber sur un demi-pixel
-        # (273,5 px en style « signal », arrondie à 274 par la page).
-        self.assertIn(f.pop(4), (8, 9))
-        self.assertEqual(f, [True, "true", 0, True, "false", False, "0px", True, "static"])
+        self.assertEqual(f, [True, "true", 0, True, True, ["chercher"],
+                             "false", False, "0px", True, "static", ["programme"]])
+        self.assertTrue(self.releve["premier_resultat"])
 
     def test_la_ligne_de_la_date_colle_sans_laisser_de_fil(self):
         self.assertEqual(self.releve["ligne_collee"], -2)
@@ -254,18 +264,18 @@ class PageNavigation(unittest.TestCase):
 
     def test_favoris_et_mes_salles(self):
         # Nouveauté n° 3 : l'étoile garde l'événement sans ouvrir la carte ;
-        # « ★ favoris » ne montre plus que lui, puis aussi la salle suivie,
-        # remontée en tête de liste ; « tout effacer » éteint le bouton.
+        # la page « favoris » ne montre plus que lui, puis aussi la salle
+        # suivie, remontée en tête de liste ; « tout effacer » en sort.
         f = self.releve["favoris"]
         self.assertEqual((f["presse"], f["lien_ouvert"], f["memoire"]), ("true", False, 1))
         self.assertTrue(f["seul"])
-        self.assertEqual(f["apres_une_periode"], "true")
+        self.assertEqual(f["calendrier"], [True, ["favoris"]])
         self.assertEqual(f["salles"], ["Le Sucre"])
         self.assertIs(f["case_cochee"], False)
         self.assertEqual(f["en_tete"], "Le Sucre")
         self.assertEqual(f["ligne"], "★ mes salles : 1 · gardées sur ce téléphone")
         self.assertTrue(f["avec_la_salle"])
-        self.assertEqual(f["apres_effacer"], ["false", True])
+        self.assertEqual(f["apres_effacer"], [["programme"], True])
 
     def test_l_impro_est_du_theatre(self):
         # « Impro », catégorie du Petit Bulletin pour le théâtre
@@ -287,8 +297,9 @@ class PageNavigation(unittest.TestCase):
 
 class PageDepuisUnLien(unittest.TestCase):
     """Un lien partagé rouvre la même vue : la page ouverte avec
-    « ?quand=weekend » montre exactement les cartes qu'on obtient en
-    touchant « ce weekend », et ainsi de suite."""
+    « ?lieu=Le+Sucre » montre exactement les cartes qu'on obtient en
+    cochant ce lieu, et ainsi de suite ; les anciens liens « ce weekend »
+    marchent encore."""
     # Une date impossible dans l'adresse est ignorée (audit A-40) : la page
     # montre alors tout, et non « NaN undefined ».
     CAS = {"ce_weekend": "?quand=weekend", "recherche_comedy": "?q=comedy",
@@ -588,7 +599,7 @@ class PageRecherche(unittest.TestCase):
 
     def test_la_carte_annonce_sa_journee(self):
         annonce, compte = self.releve["carte"]
-        self.assertEqual(annonce, "ce soir · jeudi 1 octobre : 5 événements")
+        self.assertEqual(annonce, "aujourd’hui · jeudi 1 octobre : 5 événements")
         self.assertTrue(compte.startswith("5 événements · "), compte)
 
 
@@ -638,7 +649,7 @@ class PageExpositions(unittest.TestCase):
 
     def test_ce_soir_ne_compte_pas_les_expositions(self):
         self.assertEqual(self.releve["bandeau"],
-                         ["1", "ce soir · jeudi 1 octobre + 1 expo", "1"])
+                         ["1", "aujourd’hui · jeudi 1 octobre + 1 expo", "1"])
         self.assertEqual(self.releve["rubans"],
                          [["1 ce soir", "1 expo aujourd’hui"], "ce soir ▸ Une soirée"])
 
@@ -666,14 +677,14 @@ class PageAilleurs(unittest.TestCase):
         if self.releve.get("fuseau") != "Pacific/Honolulu":
             self.skipTest("le navigateur garde le fuseau du système (%s)" % self.releve.get("fuseau"))
         attendu = lire_gz("page_reference.json.gz")
-        self.assertEqual(self.releve["pastilles"], attendu["pastilles"])
+        self.assertEqual(self.releve["calendrier"], attendu["calendrier"])
         self.assertEqual(self.releve["scenarios"]["tout"], attendu["scenarios"]["tout"])
 
 
 class PageCarte(unittest.TestCase):
     """La vue carte (nouveauté n° 6) : les lieux d'une journée sur un plan,
     chacun avec son nombre d'événements, et exactement ceux de la liste ;
-    sa fiche, ses gestes, la barre des jours, et le lien qui la rouvre."""
+    sa fiche, ses gestes, le calendrier, et le lien qui la rouvre."""
 
     @classmethod
     def setUpClass(cls):
@@ -690,12 +701,12 @@ class PageCarte(unittest.TestCase):
         self.assertEqual(self.releve["erreurs_premier_passage"], [])
         self.assertEqual(self.releve["erreurs_fin"], [])
 
-    def test_l_interrupteur_et_l_adresse(self):
+    def test_l_icone_et_l_adresse(self):
         self.assertEqual(self.c["adresse"], "?vue=carte")
-        self.assertEqual(self.c["interrupteur"], ["false", "true"])
+        self.assertEqual(self.c["menu"], [["carte"], "page"])
         self.assertEqual(self.c["journees"], 0)
         self.assertTrue(self.c["apres_effacer"])
-        self.assertEqual(self.c["retour"], ["", True, 0, False])
+        self.assertEqual(self.c["retour"], ["", True, ["programme"], False])
 
     def test_les_evenements_du_soir_sont_ceux_de_la_liste(self):
         # Pastilles et « pas sur la carte » comptent, à eux tous, les
@@ -703,7 +714,7 @@ class PageCarte(unittest.TestCase):
         n = self.c["compte_de_la_liste"]
         self.assertGreater(n, 10)
         self.assertEqual(self.c["total"], n)
-        self.assertEqual(self.c["titre"], "ce soir · jeudi 1 octobre")
+        self.assertEqual(self.c["titre"], "aujourd’hui · jeudi 1 octobre")
         self.assertRegex(self.c["compte"], r"^%d événements · [0-9]+ lieux$" % n)
         self.assertGreater(self.c["pastilles"], 5)
 
@@ -754,19 +765,18 @@ class PageCarte(unittest.TestCase):
         # la retire.
         self.assertEqual(self.c["famille"], ["true", True, True])
 
-    def test_la_barre_des_jours_et_les_fleches(self):
-        self.assertEqual(self.c["pastille"], ["samedi 3 octobre", "?vue=carte&jour=2026-10-03",
-                                              ["2026-10-03"]])
+    def test_le_calendrier_et_les_fleches(self):
+        self.assertEqual(self.c["jour_choisi"], ["samedi 3 octobre", "?vue=carte&jour=2026-10-03"])
         self.assertEqual(self.c["suivant"], "dimanche 4 octobre")
-        # Le jour choisi en vert acide plein, aujourd'hui en vert à 9 % :
-        # style « signal » (25/11/2026 ; avant, le crème et le hâle).
-        self.assertEqual(self.c["couleurs_des_jours"], ["rgb(200, 255, 58)", "rgba(200, 255, 58, 0.09)"])
+        # Le jour montré en vert acide plein, aujourd'hui cerclé du même vert.
+        self.assertEqual(self.c["jours_du_calendrier"],
+                         ["2026-10-03", "rgb(200, 255, 58)", "2026-10-01", "rgb(200, 255, 58)"])
         self.assertEqual(self.c["precedent"], "samedi 3 octobre")
 
     def test_un_lien_rouvre_la_carte_du_jour(self):
         self.assertEqual(self.releve["carte_par_lien"],
                          {"adresse": "?vue=carte&jour=2026-10-03", "titre": "samedi 3 octobre",
-                          "journees": 0, "interrupteur": ["false", "true"]})
+                          "journees": 0, "allumees": ["carte"]})
 
 
 class PageHorsLigne(unittest.TestCase):
@@ -808,28 +818,25 @@ def verifier_famille_au_milieu(cas, suivi):
     cas.assertAlmostEqual(p3, a3, delta=1)  # la journée ne bouge pas
 
 
-class PastillesAvecFondus(unittest.TestCase):
-    """BUG-7 : avec les fondus, la pastille d'un jour proche fait défiler la
-    page en douceur, celle d'un jour lointain la fait sauter, par-dessus des
-    journées jamais affichées. Dans les deux cas, la page doit s'arrêter sur
-    SA journée - le défilement en douceur s'arrêtait quelques jours plus
-    tôt."""
+class CalendrierAvecFondus(unittest.TestCase):
+    """BUG-7 : avec les fondus, le calendrier saute par-dessus des journées
+    jamais affichées. La page doit s'arrêter sur SA journée, et non
+    quelques jours plus tôt."""
 
     @classmethod
     def setUpClass(cls):
         evenements, lieux = donnees_figees()
         cls.releve, cls.probleme = navigateur.releve_ou_probleme(
             evenements=evenements, lieux=lieux, date_figee=True,
-            scenarios="pastilles_fondues", animations=True)
+            scenarios="jours_fondus", animations=True)
 
     def setUp(self):
         navigateur.sauter_si_indisponible(self, self.probleme)
         self.assertNotIn("echec", self.releve, self.releve.get("echec"))
 
-    def test_la_pastille_amene_au_bon_jour_meme_en_douceur(self):
-        # Le 1er octobre, proche : en douceur ; le 7 et le 14, lointains :
-        # d'un saut. 8 px : la marge de la journée.
-        self.assertEqual(self.releve["pastilles_suivies"],
+    def test_le_calendrier_amene_au_bon_jour(self):
+        # 8 px : la marge de la journée.
+        self.assertEqual(self.releve["jours_suivis"],
                          [["day-2026-10-01", 8], ["day-2026-10-07", 8],
                           ["day-2026-10-14", 8]])
         self.assertEqual(self.releve["erreurs_fin"], [])

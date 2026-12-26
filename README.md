@@ -74,20 +74,24 @@ Données écrites par le robot, jamais à la main : `events.json`,
 
 `index.html` se suffit à lui-même : pas de framework ni d'étape de build.
 On y trouve :
-- les filtres « tout », « ce weekend », « semaine pro », une date, les
-  favoris, la recherche, l'arrondissement, les lieux et les tags ;
+- un menu volant en bas de l'écran : le programme, un calendrier qui mène
+  au jour touché, la carte, les favoris et la recherche ;
+- dans le tiroir de la recherche, l'arrondissement, les lieux et les tags ;
+  tiroir fermé, les filtres choisis restent écrits, et un toucher les
+  retire ;
 - les familles (musique, scène, expos, sport, autres) dans la barre de
   chaque journée : toucher une famille ne montre plus qu'elle, en toucher
   une seconde l'ajoute ;
 - une vue carte (fond OpenStreetMap) ;
 - sur chaque carte : l'étoile des favoris (gardés sur le téléphone),
   l'ajout à l'agenda et l'écoute sur YouTube ;
-- des liens partageables qui rouvrent la même vue.
+- des liens partageables qui rouvrent la même vue ; ceux d'avant décembre
+  2026 vers « ce weekend », « semaine pro » ou des dates marchent encore.
 
-Le style « signal » : vert acide, rose et bleu sur fond sombre quadrillé,
-deux rubans sous le titre, un bandeau au-dessus du programme dont le
-chiffre suit le réglage choisi. Il tient dans un bloc à la fin de la
-feuille de style.
+Le style « signal » : vert acide, rose et bleu sur fond sombre quadrillé.
+En haut, d'un seul bloc, le titre, un bandeau dont le chiffre suit la page
+ouverte, et deux rubans. Il tient dans un bloc à la fin de la feuille de
+style.
 
 L'application s'installe depuis le navigateur et s'ouvre sans réseau
 (`sw.js`). Modifier `sw.js` ou un fichier qu'il garde (polices, icônes,
