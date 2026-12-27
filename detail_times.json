@@ -1359,7 +1359,7 @@
     "relaches": []
   },
   "https://i-ac.eu/fr/RDV-satellites_2027/601_vernissage": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "heure": "18:30",
     "image": "https://i-ac.eu/img/thumbs_cache/400x300_capture_d_e_cran_2026_12_14_a_15_53_52_2.jpg",
     "relaches": []
@@ -1370,10 +1370,6 @@
   },
   "https://le-sucre.eu/events/a-week-end-with-anetha/": {
     "fetched_at": "2026-10-31",
-    "time": "23:00"
-  },
-  "https://le-sucre.eu/events/after-plavace-5-ans-w-buhi/": {
-    "fetched_at": "2026-10-27",
     "time": "23:00"
   },
   "https://le-sucre.eu/events/algorave/": {
@@ -1578,10 +1574,6 @@
   },
   "https://le-sucre.eu/events/sublime-club/": {
     "fetched_at": "2026-12-03",
-    "time": "23:00"
-  },
-  "https://le-sucre.eu/events/views-10-ans/": {
-    "fetched_at": "2026-10-27",
     "time": "23:00"
   },
   "https://maisondeladanse.com/programmation/saison2026-2027/abonnez-vous": {
@@ -1795,7 +1787,7 @@
     ]
   },
   "https://maisondeladanse.com/programmation/saison2026-2027/hyperboles": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Maison de la danse - Grande salle",
     "seances": [
       [
@@ -1969,7 +1961,7 @@
     ]
   },
   "https://maisondeladanse.com/programmation/saison2026-2027/mermaids-sweat-your-prayers": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Maison de la danse - Grande salle",
     "seances": [
       [
@@ -2708,7 +2700,7 @@
   },
   "https://museedesconfluences.fr/sites/default/files/uploads/2026-12/duosegal_creditmahmoudahmoud.png": {
     "carte": "https://museedesconfluences.fr/sites/default/files/styles/card_desktop_2x/public/uploads/2026-12/duosegal_creditmahmoudahmoud.png",
-    "fetched_at": "2026-12-19"
+    "fetched_at": "2026-12-27"
   },
   "https://museedesconfluences.fr/sites/default/files/uploads/2026-12/immersive-maqam_ps21_scena_credit-matthew-max-fass.jpg": {
     "carte": "https://museedesconfluences.fr/sites/default/files/styles/card_desktop_2x/public/uploads/2026-12/immersive-maqam_ps21_scena_credit-matthew-max-fass.jpg",
@@ -2915,7 +2907,7 @@
     "time": "20:30"
   },
   "https://radiant-bellevue.fr/spectacles/camille-tissot/": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "seances": [
       [
         "2027-05-12",
@@ -3251,7 +3243,7 @@
     "time": "20:00"
   },
   "https://radiant-bellevue.fr/spectacles/king-gizzard-the-lizard-wizard/": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "seances": [
       [
         "2027-06-09",
@@ -3959,7 +3951,7 @@
     "time": "20:30"
   },
   "https://radiant-bellevue.fr/spectacles/noga-erez/": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "seances": [
       [
         "2027-05-28",
@@ -4268,16 +4260,6 @@
     "lieu": null,
     "seances": []
   },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/afterwork/concert-decouverte-1": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Grande Salle",
-    "seances": [
-      [
-        "2026-10-09",
-        null
-      ]
-    ]
-  },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/afterwork/concert-decouverte-4": {
     "fetched_at": "2026-12-26",
     "lieu": "Grande Salle",
@@ -4305,26 +4287,6 @@
       [
         "2027-03-06",
         "18:00"
-      ]
-    ]
-  },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/cine-concert/festival-lumiere-onl": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Grande Salle",
-    "seances": [
-      [
-        "2026-10-15",
-        null
-      ]
-    ]
-  },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/cine-concert/festival-lumiere-orgue": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Grande Salle",
-    "seances": [
-      [
-        "2026-10-17",
-        null
       ]
     ]
   },
@@ -4412,16 +4374,6 @@
       ]
     ]
   },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/concert/concert-caritatif": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Grande Salle",
-    "seances": [
-      [
-        "2026-10-21",
-        null
-      ]
-    ]
-  },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/concert/soiree-agnes-jaoui": {
     "fetched_at": "2026-10-31",
     "lieu": "Grande Salle",
@@ -4469,16 +4421,6 @@
       [
         "2027-02-02",
         "18:30"
-      ]
-    ]
-  },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/conference/odyssee-du-cerveau": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Grande Salle",
-    "seances": [
-      [
-        "2026-10-21",
-        null
       ]
     ]
   },
@@ -4598,16 +4540,6 @@
       ]
     ]
   },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/formation-invitee/collegium-1704": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Grande Salle",
-    "seances": [
-      [
-        "2026-10-03",
-        null
-      ]
-    ]
-  },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/formation-invitee/pygmalion": {
     "fetched_at": "2026-11-28",
     "lieu": "Grande Salle",
@@ -4683,7 +4615,7 @@
     ]
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/hors-murs/onl-opera-dijon": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Opéra de Dijon (21)",
     "seances": []
   },
@@ -4752,7 +4684,7 @@
     ]
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/jeunes-talents/quatuor-amae": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Auditorium de Lyon / Salle Proton-de-la-Chapelle",
     "seances": [
       [
@@ -4792,32 +4724,32 @@
     ]
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/beethoven-quatuors-cordes-1-13": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Grande Salle",
     "seances": []
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/beethoven-quatuors-cordes-2-11-14": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Grande Salle",
     "seances": []
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/beethoven-quatuors-cordes-3-16-8": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Grande Salle",
     "seances": []
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/beethoven-quatuors-cordes-4-10-7": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Grande Salle",
     "seances": []
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/beethoven-quatuors-cordes-5-9-12": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Grande Salle",
     "seances": []
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/beethoven-quatuors-cordes-6-15": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Grande Salle",
     "seances": []
   },
@@ -4941,28 +4873,8 @@
       ]
     ]
   },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/mozart-smetana": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Salle Molière (20 quai de Bondy 69005 Lyon)",
-    "seances": [
-      [
-        "2026-10-06",
-        null
-      ]
-    ]
-  },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/paris-prague": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Grande Salle",
-    "seances": [
-      [
-        "2026-10-20",
-        null
-      ]
-    ]
-  },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/quintette-contrebasse": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Salle Molière (20 quai de Bondy 69005 Lyon)",
     "seances": []
   },
@@ -4983,16 +4895,6 @@
       [
         "2027-01-12",
         "20:00"
-      ]
-    ]
-  },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/musique-chambre/so-british": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Salle Molière (20 quai de Bondy 69005 Lyon)",
-    "seances": [
-      [
-        "2026-10-13",
-        null
       ]
     ]
   },
@@ -5033,34 +4935,6 @@
       [
         "2026-11-02",
         null
-      ]
-    ]
-  },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/orchestre-national-lyon/gautier-capucon-simone-young": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Grande Salle",
-    "seances": [
-      [
-        "2026-10-01",
-        null
-      ],
-      [
-        "2026-10-02",
-        null
-      ]
-    ]
-  },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/orchestre-national-lyon/philippe-katerine-symphonique": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Grande Salle",
-    "seances": [
-      [
-        "2026-10-30",
-        "20:00"
-      ],
-      [
-        "2026-10-31",
-        "20:00"
       ]
     ]
   },
@@ -5105,7 +4979,7 @@
     ]
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/orgue/petit-concert-orgue-3": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Grande Salle",
     "seances": []
   },
@@ -5116,16 +4990,6 @@
       [
         "2027-04-02",
         "20:00"
-      ]
-    ]
-  },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/pause-dejeuner/concert-decouverte-2": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Grande Salle",
-    "seances": [
-      [
-        "2026-10-22",
-        null
       ]
     ]
   },
@@ -5216,16 +5080,6 @@
       [
         "2027-02-01",
         "20:00"
-      ]
-    ]
-  },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/recital/nelson-goerner": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Grande Salle",
-    "seances": [
-      [
-        "2026-10-24",
-        null
       ]
     ]
   },
@@ -5380,7 +5234,7 @@
     ]
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/symphonique/mahler-symphonie-9": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Grande Salle",
     "seances": []
   },
@@ -5472,22 +5326,8 @@
       ]
     ]
   },
-  "https://www.auditorium-lyon.com/fr/saison-2026-27/symphonique/schumann-beethoven": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Grande Salle",
-    "seances": [
-      [
-        "2026-10-08",
-        null
-      ],
-      [
-        "2026-10-10",
-        null
-      ]
-    ]
-  },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/symphonique/strauss-elektra": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Grande Salle",
     "seances": []
   },
@@ -5554,7 +5394,7 @@
     ]
   },
   "https://www.auditorium-lyon.com/fr/saison-2026-27/visite-guidee-1": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Auditorium de Lyon",
     "seances": []
   },
@@ -5737,6 +5577,11 @@
     "fetched_at": "2026-12-26",
     "genre": null,
     "time": "15:00"
+  },
+  "https://www.bourse-du-travail.com/le-grand-soir-de-l-annee-bourse-du-travail-lyon-445137.html": {
+    "fetched_at": "2026-12-27",
+    "genre": "Humour",
+    "time": "20:00"
   },
   "https://www.bourse-du-travail.com/le-grand-soir-de-l-annee-plateau-d-humoristes-pour-le-reveillon-445137.html": {
     "fetched_at": "2026-12-26",
@@ -7098,7 +6943,7 @@
   },
   "https://www.croix-rousse.com/wp-content/uploads/2026/05/32.-Chapitelles-1080x1080-1-768x768.png": {
     "affiche": "https://www.croix-rousse.com/wp-content/uploads/2026/05/32.-Chapitelles-1080x1080-1-768x768.png.webp",
-    "fetched_at": "2026-12-19"
+    "fetched_at": "2026-12-27"
   },
   "https://www.croix-rousse.com/wp-content/uploads/2026/05/Affaires-familiales-1080x1080-1-768x768.png": {
     "affiche": "https://www.croix-rousse.com/wp-content/uploads/2026/05/Affaires-familiales-1080x1080-1-768x768.png.webp",
@@ -7262,7 +7107,7 @@
   },
   "https://www.croix-rousse.com/wp-content/uploads/2026/06/Soirée-afro-électro-3-1.png": {
     "affiche": "https://www.croix-rousse.com/wp-content/uploads/2026/06/Soirée-afro-électro-3-1.png.webp",
-    "fetched_at": "2026-12-19"
+    "fetched_at": "2026-12-27"
   },
   "https://www.croix-rousse.com/wp-content/uploads/2026/06/Table-ronde-faire-famille-768x768.png": {
     "affiche": "https://www.croix-rousse.com/wp-content/uploads/2026/06/Table-ronde-faire-famille-768x768.png.webp",
@@ -7390,17 +7235,6 @@
     ],
     "titre": "Breton fait l'mur !"
   },
-  "https://www.mba-lyon.fr/fr/fiche-programmation/carte-blanche-dalila-belaza-choregraphe": {
-    "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-08/carte_blanche_dalila_belaza_cpierre-gondard_-16-2.jpg?h=06de3612&itok=VrTYEqNu",
-    "fetched_at": "2026-10-27",
-    "seances": [
-      [
-        "2026-10-31",
-        "11:00"
-      ]
-    ],
-    "titre": "Carte blanche à Dalila Belaza, chorégraphe"
-  },
   "https://www.mba-lyon.fr/fr/fiche-programmation/carte-blanche-jean-francois-sivadier": {
     "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-07/tout-est-calme-dans-les-hauteurs.jpg?h=9f27fa25&itok=J7K61Uus",
     "fetched_at": "2026-12-24",
@@ -7414,7 +7248,7 @@
   },
   "https://www.mba-lyon.fr/fr/fiche-programmation/carte-blanche-macha-makeieff": {
     "affiche": "https://www.mba-lyon.fr/sites/mba/files/styles/crop_1920_530/public/medias/images/2026-07/zone-dattente.jpg?h=11343d86&itok=7A28uTY9",
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "seances": [
       [
         "2027-01-23",
@@ -7935,7 +7769,7 @@
     "time": null
   },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/concert/dracula": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Opéra de Lyon",
     "seances": [],
     "time": null
@@ -7953,7 +7787,7 @@
     "time": "16:00"
   },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/concert/ivan-ayon-rivas-michele-delia": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Opéra de Lyon",
     "seances": [],
     "time": null
@@ -8072,7 +7906,7 @@
     "time": null
   },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/conference/go-maestro-26": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Amphi de l'Opéra de Lyon",
     "seances": [],
     "time": null
@@ -8096,7 +7930,7 @@
     "time": "18:30"
   },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/conference/peer-gynt-reflet-dune-adolescence": {
-    "fetched_at": "2026-12-23",
+    "fetched_at": "2026-12-27",
     "lieu": "Amphi de l'Opéra de Lyon",
     "seances": [],
     "time": null
@@ -8261,21 +8095,6 @@
     ],
     "time": "20:00"
   },
-  "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/atelier-la-marelle-decouverte-du-gamelan-avec-jean-pierre-goudard": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Amphi de l'Opéra de Lyon",
-    "seances": [
-      [
-        "2026-10-27",
-        "14:30"
-      ],
-      [
-        "2026-10-28",
-        "09:30"
-      ]
-    ],
-    "time": null
-  },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/atelier-utis-cloches-tubulaires-par-theo-girard": {
     "fetched_at": "2026-11-03",
     "lieu": "Amphi de l'Opéra de Lyon",
@@ -8383,12 +8202,6 @@
         "20:00"
       ]
     ],
-    "time": null
-  },
-  "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/eloge-du-peuple-savant": {
-    "fetched_at": "2026-10-27",
-    "lieu": "Amphi de l'Opéra de Lyon",
-    "seances": [],
     "time": null
   },
   "https://www.opera-lyon.com/fr/programmation/saison-2026-2027/opera-underground/et-lamour-dans-tout-ca": {
@@ -8944,7 +8757,7 @@
   },
   "https://www.transbordeur.fr/evenement/acid-arab-habibisly-07012027/": {
     "affiche": "https://www.transbordeur.fr/wp-content/uploads/2024/04/a-acidarab2-768x768.jpg",
-    "fetched_at": "2026-11-26",
+    "fetched_at": "2026-12-27",
     "image": null,
     "time": "19:00"
   },
@@ -9040,7 +8853,7 @@
   },
   "https://www.transbordeur.fr/evenement/birdpen-25052027/": {
     "affiche": "https://www.transbordeur.fr/wp-content/uploads/2026/11/a-birdpen-768x576.jpg",
-    "fetched_at": "2026-11-26",
+    "fetched_at": "2026-12-27",
     "image": null,
     "time": "19:00"
   },
