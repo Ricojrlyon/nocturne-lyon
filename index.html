@@ -1558,11 +1558,12 @@
   }
 
   /* ---------- menu volant : une icône par page, à portée de pouce ----------
-     Le même que sur *films et *musique : une pilule sombre légèrement
-     transparente, sans flou (coûteux au défilement). */
+     La pilule de verre de *musique : sombre, transparente, et floue pour que
+     les icônes restent lisibles sur les affiches (le préfixe : anciens iPhone). */
   .menu-volant {
     position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 48; transform: translateX(-50%);
-    display: flex; background: rgba(16, 23, 28, 0.8); border: 1px solid var(--rule-strong); border-radius: 999px;
+    display: flex; background: rgba(16, 23, 28, 0.5); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+    border: 1px solid var(--rule-strong); border-radius: 999px;
   }
   .mv {
     position: relative; display: grid; place-items: center; width: 58px; height: 46px; padding: 0;
@@ -1604,8 +1605,8 @@
   .calendrier {
     position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 48; transform: translateX(-50%);
     width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 90px); overflow-y: auto; padding: 14px 12px 12px;
-    /* La teinte du menu volant ; le flou évite que les titres se mêlent aux jours. */
-    background: rgba(16, 23, 28, 0.8); backdrop-filter: blur(7px); border: 1px solid var(--rule-strong); border-radius: 22px;
+    /* Plus sombre que le menu volant : ses chiffres sont petits. */
+    background: rgba(16, 23, 28, 0.8); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); border: 1px solid var(--rule-strong); border-radius: 22px;
     font-family: 'JetBrains Mono', monospace;
   }
   .cal-fond[hidden], .calendrier[hidden] { display: none; }
