@@ -1324,13 +1324,13 @@
   .sg-raye.sg-mot-long { font-size: min(clamp(36px, 4.6vw, 62px), calc((100vw - 330px) / var(--sg-signes) * 1.4)); overflow-wrap: anywhere; text-wrap: balance; }
   .sg-raye::after {
     content: attr(data-t); position: absolute; left: 0; top: 0; color: var(--sg-couleur); text-shadow: none;
-    clip-path: inset(100% 0 0 0); animation: sg-glitch 2.6s steps(1) infinite;
+    clip-path: inset(100% 0 0 0);
   }
+  .sg-raye.sg-saute::after { animation: sg-glitch 0.31s steps(1); }
   @keyframes sg-glitch {
-    0%, 86% { clip-path: inset(100% 0 0 0); }
-    88% { clip-path: inset(40% 0 45% 0); transform: translateX(-14px); }
-    91% { clip-path: inset(10% 0 70% 0); transform: translateX(12px); }
-    94% { clip-path: inset(70% 0 10% 0); transform: translateX(-6px); }
+    0% { clip-path: inset(40% 0 45% 0); transform: translateX(-14px); }
+    25% { clip-path: inset(10% 0 70% 0); transform: translateX(12px); }
+    50%, 100% { clip-path: inset(70% 0 10% 0); transform: translateX(-6px); }
   }
   .sg-sous {
     padding: 9px 14px; background: var(--sg-couleur); color: #161f25;
@@ -1633,11 +1633,9 @@
   /* Ouvert, l'étiquette de l'icône cacherait un jour. */
   .menu-volant .mv[data-page="calendrier"][aria-expanded="true"] .mv-nom { opacity: 0; }
   .carte-vue .db-familles { display: flex; flex-wrap: wrap; gap: 5px; font-family: 'JetBrains Mono', monospace; }
-  /* Au repos (classe posée en fin de page) : ce qui bouge sans fin se fige ;
-     le glitch et l'astérisque reprennent leur état normal. */
+  /* Le haut de la page sorti de l'écran (classe posée en fin de page) : tout se fige. */
   .sg-repos body::before, .sg-repos .sg-ruban div, .sg-repos .sg-liquide, .sg-repos .sg-bandeau::after,
-  .sg-repos .sg-autocollant, .sg-repos .sg-coords::before { animation-play-state: paused; }
-  .sg-repos .sg-raye::after, .sg-repos .wordmark .ast { animation: none; }
+  .sg-repos .sg-autocollant, .sg-repos .sg-coords::before, .sg-repos .wordmark .ast { animation-play-state: paused; }
 
   /* « Réduire les animations » : tout s'arrête, le glitch aussi */
   @media (prefers-reduced-motion: reduce) {
@@ -4663,27 +4661,19 @@ if ('serviceWorker' in navigator) {
   // Les expositions gonflaient « ce soir » : elles se comptent à part.
   const sorties = liste => liste.filter(o => !estExposition(o));
   const expos = n => n + ' expo' + (n > 1 ? 's' : '');
-  /* Le mouvement s'arrête après huit secondes et dès que le haut de la page
-     sort de l'écran, pour ménager le processeur ; il reprend quand on remonte. */
-  const MOUVEMENT_MS = 8000;
-  const enVue = new Set();
-  let minuteur;
-  const repos = oui => document.documentElement.classList.toggle('sg-repos', oui);
-  function animer() {
-    clearTimeout(minuteur);
-    repos(false);
-    minuteur = setTimeout(() => repos(true), MOUVEMENT_MS);
+  // Le haut de la page bouge tant qu'il se voit ; sorti de l'écran, il
+  // s'arrête, pour ménager le processeur. Le grand nombre saute de temps en
+  // temps : en animation permanente, il coûtait autant que tout le reste.
+  let sauts;
+  function bouger(oui) {
+    document.documentElement.classList.toggle('sg-repos', !oui);
+    clearInterval(sauts);
+    if (oui) sauts = setInterval(() => $('sgGros').classList.add('sg-saute'), 2600);
   }
-  animer();
+  $('sgGros').addEventListener('animationend', e => e.currentTarget.classList.remove('sg-saute'));
   if (typeof IntersectionObserver === 'function') {
-    const guetteur = new IntersectionObserver(entrees => {
-      const avant = enVue.size;
-      for (const e of entrees) e.isIntersecting ? enVue.add(e.target) : enVue.delete(e.target);
-      if (!enVue.size) { clearTimeout(minuteur); repos(true); }
-      else if (!avant) animer();
-    });
-    for (const e of document.querySelectorAll('#sgHaut')) guetteur.observe(e);
-  }
+    new IntersectionObserver(vus => bouger(vus[vus.length - 1].isIntersecting)).observe($('sgHaut'));
+  } else bouger(true);
 
   let rubansFaits = false;
   function rubans(aujourd, aVenir, ceSoir, exposDuJour, we) {
@@ -4696,8 +4686,6 @@ if ('serviceWorker' in navigator) {
     ecrire('sgRubanChiffres', (morceaux.join(' ✦ ') + ' ✦ ').repeat(8));
     const titres = [...new Set(ceSoir.map(o => (o.title || '').trim()).filter(Boolean))].slice(0, 14);
     ecrire('sgRubanSoir', ('ce soir ▸ ' + (titres.join(' ✦ ') || 'rien d’annoncé') + ' ✦ ').repeat(4));
-    // Le programme vient d'arriver : les huit secondes comptent d'ici.
-    if (enVue.size) animer();
   }
 
   function maj() {

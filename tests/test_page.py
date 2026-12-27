@@ -505,7 +505,9 @@ class PageDonneesAbimees(unittest.TestCase):
 
 class PageMouvement(unittest.TestCase):
     """M5.1, décembre 2026 : les rubans et le bandeau bougeaient sans fin,
-    page immobile ou lue plus bas, et occupaient le processeur."""
+    même lus plus bas, et occupaient le processeur. Ils s'arrêtent hors de
+    l'écran ; visibles, ils bougent sans limite de durée, comme sur *films
+    (27/12/2026 : ils s'arrêtaient au bout de huit secondes, trop tôt)."""
 
     @classmethod
     def setUpClass(cls):
@@ -521,13 +523,19 @@ class PageMouvement(unittest.TestCase):
 
     def test_rien_ne_bouge_hors_de_l_ecran(self):
         self.assertEqual(self.releve["plus_bas"], 0)
+        self.assertEqual(self.releve["encore_plus_bas"], 0)
 
-    def test_le_haut_bouge_huit_secondes_puis_se_pose(self):
-        self.assertGreater(self.releve["retour_en_haut"], 5)
-        self.assertEqual(self.releve["apres_huit_secondes"], 0)
-        self.assertEqual(self.releve["apres_un_filtre"], 0)
-        # Le glitch ne reste pas figé au milieu de son effet.
-        self.assertEqual(self.releve["glitch_cache"], "inset(100% 0px 0px)")
+    def test_le_haut_bouge_tant_qu_il_se_voit(self):
+        en_haut = self.releve["retour_en_haut"]
+        self.assertGreater(en_haut, 5)
+        self.assertEqual(self.releve["apres_douze_secondes"], en_haut)
+        self.assertEqual(self.releve["apres_un_filtre"], en_haut)
+
+    def test_le_grand_nombre_saute_puis_se_repose(self):
+        # Permanente, son animation coûtait autant que toutes les autres.
+        en_douze_secondes, plus_bas = self.releve["sauts"]
+        self.assertIn(en_douze_secondes, (3, 4, 5))
+        self.assertEqual(plus_bas, 0)
 
 
 class PageRecherche(unittest.TestCase):

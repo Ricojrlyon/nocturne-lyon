@@ -851,8 +851,8 @@
       await pause(700);
       res.carte = [lis('annonce'), norme(document.querySelector('.ct-compte').textContent)];
     } else if (SCENARIOS === 'mouvement') {
-      // M5.1 : ce qui bouge sans fin s'arrête hors de l'écran, puis huit
-      // secondes après le retour en haut ; un filtre ne le relance pas.
+      // Le haut de la page bouge tant qu'il se voit, sans limite de durée,
+      // et s'arrête hors de l'écran (M5.1).
       const sansFin = () => document.getAnimations().filter(a => a.playState === 'running'
         && a.effect.getComputedTiming().iterations === Infinity).length;
       const aller = async y => { scrollTo({ top: y, behavior: 'instant' }); await pause(700); };
@@ -860,12 +860,22 @@
       res.plus_bas = sansFin();
       await aller(0);
       res.retour_en_haut = sansFin();
-      await pause(8200);
-      res.apres_huit_secondes = sansFin();
+      // Le grand nombre saute environ toutes les 2,6 secondes, et plus du
+      // tout une fois sorti de l'écran.
+      let sauts = 0;
+      const nombre = document.getElementById('sgGros');
+      nombre.addEventListener('animationstart', () => { sauts++; });
+      await pause(12000);
+      res.sauts = [sauts];
+      res.apres_douze_secondes = sansFin();
       await periode('weekend');
       await pause(500);
       res.apres_un_filtre = sansFin();
-      res.glitch_cache = getComputedStyle(document.getElementById('sgGros'), '::after').clipPath;
+      await aller(3000);
+      res.encore_plus_bas = sansFin();
+      sauts = 0;
+      await pause(3000);
+      res.sauts.push(sauts);
     } else if (SCENARIOS === 'expositions') {
       // Lot 2 (décembre 2026) : les expositions, sur un fil à elles.
       res.jours = {};
