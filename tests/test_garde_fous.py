@@ -12,6 +12,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
+import aggregate
 from tests.outils import RACINE, atelier, evenement
 
 J = date(2026, 10, 1)
@@ -314,6 +315,31 @@ class GardeFous(unittest.TestCase):
         self.assertNotIn("reprises", fil)
         self.assertNotIn("PANNE", journal)
         self.assertEqual(fil["lieux_des_collecteurs"][PETITE], [])
+
+    def test_une_maintenance_annoncee_prolonge_la_reprise(self):
+        # Décembre 2026 : la fédération de volley, fermée du 25 décembre à
+        # « début 2027 ». Reprise au-delà de sept jours, jusqu'à la date
+        # dite, comprise ; les autres salles gardent la règle des sept jours.
+        depuis = (J - timedelta(days=20)).isoformat()
+        for fin, reprise in ((J, True), (J - timedelta(days=1), False)):
+            with atelier(J) as a, mock.patch.dict(
+                    aggregate.REPRISES_PROLONGEES, {"HEAT": fin.isoformat()}, clear=True):
+                a.veille(VEILLE, reprises={"HEAT": depuis, "TNG": depuis})
+                a.lancer(normales(HEAT=panne, TNG=lambda: []), agregateurs())
+                fil = a.publie()
+            lieux = {e["venue"] for e in fil["events"]}
+            self.assertEqual("HEAT" in lieux, reprise, fin)
+            self.assertEqual(fil.get("reprises") or {}, {"HEAT": depuis} if reprise else {})
+            self.assertNotIn("TNG", lieux)
+
+    def test_les_reprises_prolongees_nomment_de_vraies_salles(self):
+        # Un nom mal écrit ne prolongerait rien, en silence.
+        lieux = json.loads((RACINE / "lieux.json").read_text(encoding="utf-8"))["lieux"]
+        noms = {l["nom"] for l in lieux}
+        for lieu, fin in aggregate.REPRISES_PROLONGEES.items():
+            self.assertIn(lieu, noms)
+            self.assertEqual(aggregate.canonical_venue_name(lieu), lieu)
+            date.fromisoformat(fin)
 
     def test_petite_salle_en_panne_depuis_sept_jours_n_est_plus_reprise(self):
         with atelier(J) as a:

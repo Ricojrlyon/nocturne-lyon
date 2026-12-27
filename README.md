@@ -30,11 +30,13 @@ lance `aggregate.py`, qui :
 5. écrit `events.json`, que la page lit.
 
 **Garde-fous.** Une salle qui tombe sous le quart de ce qu'elle annonçait
-la veille garde son programme de la veille, sept jours au plus ; un fil
-qui perd plus d'un quart de ses événements n'est pas publié (trois jours
-au plus) ; si tout échoue, le fichier précédent reste en place. Pour une
-perte réelle (salle fermée), la case « Forcer la publication » d'un
-lancement à la main publie ce qui a été relevé.
+la veille garde son programme de la veille, sept jours au plus (davantage
+si la source annonce une longue maintenance, voir `REPRISES_PROLONGEES`
+dans `aggregate.py`) ; un fil qui perd plus d'un quart de ses événements
+n'est pas publié (trois jours au plus) ; si tout échoue, le fichier
+précédent reste en place. Pour une perte réelle (salle fermée), la case
+« Forcer la publication » d'un lancement à la main publie ce qui a été
+relevé.
 
 **Alertes.** Une salle en panne depuis plus d'une nuit ouvre une issue
 GitHub (`alertes.py`), qui envoie un e-mail et se ferme quand la salle

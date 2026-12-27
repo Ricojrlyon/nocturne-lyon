@@ -313,6 +313,16 @@ EFFONDREMENT_PLANCHER = 10
 # un scraper mort peupler le fil de fantômes pendant des mois.
 REPRISE_JOURS_MAX = 7
 
+# Une source qui ANNONCE une longue maintenance : ses salles restent reprises
+# jusqu'à ce jour inclus, au lieu de sept jours. Une fois la date passée ou
+# la source revenue, la ligne ne sert plus et se retire.
+REPRISES_PROLONGEES = {
+    # La fédération de volley (ffvbbeach.org), fermée depuis le 25 décembre
+    # 2026 : « de retour début 2027 au plus tard ».
+    "Gymnase Mado Bonnet": "2027-01-31",
+    "Gymnase René Baillieu": "2027-01-31",
+}
+
 # Les salles et agrégateurs ABANDONNÉS pendant ce passage - en panne depuis
 # REPRISE_JOURS_MAX jours, ils ne sont plus repris. Noté pour l'état des
 # sources (_ecrire_l_etat), que lit l'alerte des salles en panne.
@@ -654,7 +664,8 @@ def _reprendre(unique: List[Event], chemin: Path,
                      - date.fromisoformat(depuis)).days
         except ValueError:
             depuis, jours = today_iso, 0
-        if jours >= REPRISE_JOURS_MAX:
+        if (jours >= REPRISE_JOURS_MAX
+                and today_iso > REPRISES_PROLONGEES.get(lieu, "")):
             abandons.append((lieu, depuis, jours))
             continue
         journal[lieu] = depuis
@@ -1163,8 +1174,12 @@ def _garde_fou_des_salles(unique: List[Event], out: Path, today_iso: str,
                     "[garde-fou] PANNE : " + detail(pannes) + ".\n"
                     "Le collecteur de ces petites salles a levé, ou n'a rien "
                     "rendu : elles gardent\n"
-                    "leurs événements de la veille, %d jours au plus."
-                    % REPRISE_JOURS_MAX)
+                    "leurs événements de la veille, %d jours au plus%s."
+                    % (REPRISE_JOURS_MAX,
+                       "".join(", ou jusqu'au %s pour %s"
+                               % (REPRISES_PROLONGEES[lieu], lieu)
+                               for lieu, _, _ in pannes
+                               if lieu in REPRISES_PROLONGEES)))
             print("[garde-fou] %d + %d repris → %d après dédup"
                   % (avant_reprise, len(repris), len(unique)))
         for lieu, depuis, jours in abandons:
@@ -1463,6 +1478,8 @@ def _ecrire_l_etat(report: list, en_panne: dict, reprises: dict,
         "en_echec": en_echec,
         "reprises": dict(sorted(reprises.items())),
         "abandons": sorted(_ABANDONS),
+        "prolongees": {lieu: fin for lieu, fin in REPRISES_PROLONGEES.items()
+                       if lieu in reprises and fin >= today_iso},
     }
     try:
         Path(chemin).write_text(json.dumps(etat, ensure_ascii=False, indent=1),

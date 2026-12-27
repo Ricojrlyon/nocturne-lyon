@@ -49,6 +49,20 @@ class Decisions(unittest.TestCase):
         self.assertIn("**abandonnée**", actions[0][2])
         self.assertIn("quittent le site", actions[1][2])
 
+    def test_une_reprise_prolongee_dit_jusqu_a_quand(self):
+        ouvertes = {"HEAT": {"numero": 3, "depuis": "2026-10-10"}}
+        e = dict(etat(reprises={"HEAT": "2026-10-09"}), prolongees={"HEAT": "2026-11-30"})
+        (action,) = alertes.decider(e, ouvertes, {"HEAT"})
+        self.assertEqual(action[:2], ("modifier", 3))
+        self.assertIn("jour 17, prolongée jusqu'au 30 novembre 2026", action[2])
+        self.assertIn("Ce que ça veut dire : jusqu'au 30 novembre 2026, le site garde", action[2])
+        self.assertNotIn("7 jours", action[2])
+        # Le jour où elle s'arrête, le vrai nombre de jours.
+        fini = alertes.decider(etat(abandons=[["HEAT", "2026-09-15", 40]]), ouvertes, set())
+        self.assertEqual([a[0] for a in fini], ["modifier", "commenter"])
+        for a in fini:
+            self.assertIn("en panne depuis 40 jours", a[2])
+
     def test_tant_que_la_panne_dure_le_texte_est_recrit_sans_commentaire(self):
         ouvertes = {"HEAT": {"numero": 3, "depuis": "2026-10-24"}}
         actions = alertes.decider(etat(reprises={"HEAT": "2026-10-23"}), ouvertes, set())

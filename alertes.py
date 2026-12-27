@@ -60,16 +60,20 @@ def situations(etat: dict) -> dict:
     """{salle: situation} des salles en panne ce jour-là.
 
     Une situation dit si la salle est reprise de la veille (et depuis
-    quand), abandonnée ce jour-là, en échec (et pourquoi).
+    quand, et jusqu'à quand si sa reprise est prolongée), abandonnée ce
+    jour-là (après combien de jours), en échec (et pourquoi).
     """
     out: dict = {}
 
     def sit(salle):
-        return out.setdefault(_nom(salle), {"reprise": None, "abandon": None, "raison": None})
+        return out.setdefault(_nom(salle), {"reprise": None, "abandon": None, "raison": None,
+                                            "jours": None, "jusqu_au": None})
     for salle, depuis in (etat.get("reprises") or {}).items():
         sit(salle)["reprise"] = depuis
-    for salle, depuis, _jours in etat.get("abandons") or []:
-        sit(salle)["abandon"] = depuis
+    for salle, fin in (etat.get("prolongees") or {}).items():
+        sit(salle)["jusqu_au"] = fin
+    for salle, depuis, jours in etat.get("abandons") or []:
+        sit(salle).update(abandon=depuis, jours=jours)
     for source, info in (etat.get("en_echec") or {}).items():
         for salle in info.get("lieux") or [source]:
             sit(salle)["raison"] = info.get("raison")
@@ -79,15 +83,20 @@ def situations(etat: dict) -> dict:
 def corps(salle: str, s: dict | None, depuis: str, aujourd_hui: str,
           proprietaire: str) -> str:
     """Le texte de l'issue, en français simple."""
+    borne = "pendant %d jours" % JOURS_MAX
     if s is None:
         etat = "toujours absente du site : son collecteur ne rend plus rien"
     elif s["abandon"]:
         etat = ("**abandonnée** : en panne depuis %d jours, elle n'est plus reprise "
-                "et ses événements quittent le site" % JOURS_MAX)
+                "et ses événements quittent le site" % s["jours"])
     elif s["reprise"]:
         jours = (date.fromisoformat(aujourd_hui) - date.fromisoformat(s["reprise"])).days + 1
-        etat = ("reprise de la veille, jour %d sur %d : le site montre encore "
-                "son programme d'avant la panne" % (jours, JOURS_MAX))
+        duree = "jour %d sur %d" % (jours, JOURS_MAX)
+        if s["jusqu_au"]:
+            borne = "jusqu'au %s" % _jour(s["jusqu_au"])
+            duree = "jour %d, prolongée %s" % (jours, borne)
+        etat = ("reprise de la veille, %s : le site montre encore "
+                "son programme d'avant la panne" % duree)
     else:
         etat = "en échec, sans rien à reprendre"
     raison = (s or {}).get("raison") or "son programme a fondu (liste vide ou très courte)"
@@ -96,13 +105,13 @@ def corps(salle: str, s: dict | None, depuis: str, aujourd_hui: str,
         "- Dernier passage : %s.\n"
         "- État : %s.\n"
         "- Raison relevée : %s.\n\n"
-        "Ce que ça veut dire : pendant %d jours, le site garde le programme "
+        "Ce que ça veut dire : %s, le site garde le programme "
         "de la veille de cette salle ; au-delà, il le retire. Si le site de la "
         "salle est seulement en panne, il n'y a rien à faire. S'il a changé "
         "(nouvelle adresse, nouvelle présentation), son collecteur est à "
         "réparer.\n\n"
         "Cette issue se ferme seule quand la salle revient."
-        % (proprietaire, salle, _jour(depuis), _jour(aujourd_hui), etat, raison, JOURS_MAX))
+        % (proprietaire, salle, _jour(depuis), _jour(aujourd_hui), etat, raison, borne))
 
 
 def decider(etat: dict, ouvertes: dict, presentes: set,
@@ -142,7 +151,7 @@ def decider(etat: dict, ouvertes: dict, presentes: set,
             actions.append(("commenter", issue["numero"],
                             "@%s : %s est en panne depuis %d jours. Elle n'est plus "
                             "reprise : ses événements quittent le site à ce passage."
-                            % (proprietaire, salle, JOURS_MAX)))
+                            % (proprietaire, salle, s["jours"])))
     return actions
 
 
