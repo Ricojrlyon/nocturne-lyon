@@ -145,7 +145,7 @@
       45.76044,
       4.85733
     ],
-    "seen_at": "2026-12-23"
+    "seen_at": "2026-12-30"
   },
   "Bibliothèque du 3e Lacassagne": {
     "arr": "3e",
@@ -724,6 +724,16 @@
     ],
     "seen_at": "2026-11-14"
   },
+  "Hot Club de Lyon": {
+    "arr": "1er",
+    "checked_at": "2026-12-30",
+    "confidence": "high",
+    "pos": [
+      45.76566,
+      4.83196
+    ],
+    "seen_at": "2026-12-30"
+  },
   "Hôtel 71": {
     "arr": "2e",
     "checked_at": "2026-08-26",
@@ -806,7 +816,7 @@
       45.74237,
       4.90885
     ],
-    "seen_at": "2026-12-23"
+    "seen_at": "2026-12-30"
   },
   "Jardin Gilibert (géré par la MJC Confluence)": {
     "arr": null,
@@ -1638,7 +1648,7 @@
       45.73721,
       4.86804
     ],
-    "seen_at": "2026-12-23"
+    "seen_at": "2026-12-30"
   },
   "Médiathèque du Bachut, Lyon 8e": {
     "arr": "8e",
@@ -2242,7 +2252,7 @@
       45.76585,
       4.867
     ],
-    "seen_at": "2026-12-03"
+    "seen_at": "2026-12-30"
   },
   "Théâtre du Lyon": {
     "arr": "5e",
@@ -2493,7 +2503,7 @@
     "arr": null,
     "checked_at": "2026-09-16",
     "confidence": "failed",
-    "seen_at": "2026-12-23"
+    "seen_at": "2026-12-30"
   },
   "île Égalité": {
     "arr": "Villeurbanne",
